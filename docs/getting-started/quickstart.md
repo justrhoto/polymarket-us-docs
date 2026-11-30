@@ -6,6 +6,12 @@
 
 > Make your first API request in minutes.
 
+[Get started with ChatGPT
+](https://chat.openai.com/?hints=search\&q=Read%20from%20https%3A%2F%2Fdocs.polymarket.us%2Fgetting-started%2Fquickstart%20so%20I%20can%20ask%20questions%20about%20it.)
+
+[Get started with Claude
+](https://claude.ai/new?q=Read%20from%20https%3A%2F%2Fdocs.polymarket.us%2Fgetting-started%2Fquickstart.md%20so%20I%20can%20ask%20questions%20about%20it.)
+
 > [!TIP]
 >
 > **Now through EOY, get a 70% taker rebate and our lowest API pricing**
