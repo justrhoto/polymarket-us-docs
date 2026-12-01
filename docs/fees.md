@@ -461,6 +461,25 @@ Both examples assume a single fill and a Tier 4 taker coefficient of `0.0695`. T
 * **Buyer (taker):** 100 × 0.25 × \[0.0695 × 0.75 + 0.06 × 0.75^4] = \$1.777734375 → **−\$1.78**
 * **Seller (maker):** 0.03 × 100 × 0.25 × 0.75 = \$0.5625 → **−\$0.56**
 
+## Deposit Fees
+
+A deposit fee applies when a Participant funds their account using one of the payment methods listed below. The fee is calculated as a percentage of the gross deposit amount, deducted at the time of funding, and the net amount is credited to the Participant's account. Deposit fees apply equally to all Participants.
+
+| Payment Method | Deposit Fee (% of deposit amount) |
+| - | - |
+| Debit or credit card (including Apple Pay) | 2.00% |
+| PayPal | 2.00% |
+| Cash App Pay¹ | 2.00% |
+| Stablecoin | 0.05% |
+
+¹ The Cash App Pay deposit fee applies once Cash App Pay is made available as a funding method.
+
+Deposit fees apply to deposits made on or after December 1, 2026. The applicable deposit fee is deducted from the deposit amount, and the fee and the net amount to be credited are displayed to the Participant before the Participant confirms the deposit.
+
+**First deposit waiver:** The deposit fee is waived on each Participant’s first deposit to its account, regardless of payment method or deposit amount. Deposit fees apply to all later deposits made using the payment methods listed above.
+
+**Example:** A Participant who deposits \$100.00 by debit card pays a \$2.00 deposit fee, and \$98.00 is credited to the Participant's account.
+
 ## FAQ
 
 ### Are fees deducted from my balance automatically?

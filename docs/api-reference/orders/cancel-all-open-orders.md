@@ -4,7 +4,7 @@
 
 # Cancel All Open Orders
 
-> Cancel all open orders, optionally filtered by market slugs
+> Submit asynchronous cancellation requests for all open orders, optionally filtered by market slugs. Confirm final states on the private order stream. If this request errors, some cancellations may still have been accepted.
 
 
 
@@ -32,7 +32,11 @@ paths:
       tags:
         - Orders
       summary: Cancel All Open Orders
-      description: Cancel all open orders, optionally filtered by market slugs
+      description: >-
+        Submit asynchronous cancellation requests for all open orders,
+        optionally filtered by market slugs. Confirm final states on the private
+        order stream. If this request errors, some cancellations may still have
+        been accepted.
       operationId: OrdersService_CancelOpenOrders
       requestBody:
         description: Request to cancel all open orders
@@ -43,7 +47,9 @@ paths:
               $ref: '#/components/schemas/CancelOpenOrdersRequest'
       responses:
         '200':
-          description: Open orders canceled successfully
+          description: >-
+            All matching cancellation requests accepted for asynchronous
+            processing
           content:
             application/json:
               schema:
@@ -74,8 +80,10 @@ components:
           type: array
           items:
             type: string
-          description: List of canceled order IDs
-      description: Response containing canceled order IDs
+          description: >-
+            Order IDs accepted for asynchronous cancellation. Confirm final
+            states on the private order stream.
+      description: Response containing order IDs accepted for cancellation
   securitySchemes:
     X-PM-Access-Key:
       type: apiKey

@@ -18,7 +18,10 @@ info:
 servers:
   - url: https://api.polymarket.us
     description: Production server
-security: []
+security:
+  - X-PM-Access-Key: []
+    X-PM-Timestamp: []
+    X-PM-Signature: []
 tags:
   - name: IncentivesService
 paths:
@@ -60,12 +63,36 @@ paths:
             type: string
       responses:
         '200':
-          description: A successful response.
+          description: Incentive earnings
           content:
             application/json:
               schema:
                 $ref: >-
                   #/components/schemas/gateway.incentives.v1.GetIncentivesEarnedResponse
+        '400':
+          description: Invalid incentives request
+          content:
+            application/json:
+              schema: {}
+        '401':
+          description: Missing or invalid API key authentication
+        '429':
+          description: Rate limit exceeded
+        '500':
+          description: Incentives request failed
+          content:
+            application/json:
+              schema: {}
+        '503':
+          description: Incentives service temporarily unavailable
+          content:
+            application/json:
+              schema: {}
+        '504':
+          description: Incentives request timed out
+          content:
+            application/json:
+              schema: {}
 components:
   schemas:
     gateway.incentives.v1.GetIncentivesEarnedResponse:
@@ -89,6 +116,24 @@ components:
           type: string
         status:
           type: string
+  securitySchemes:
+    X-PM-Access-Key:
+      type: apiKey
+      in: header
+      name: X-PM-Access-Key
+      description: Your API key ID (UUID). Generate it at polymarket.us/developer.
+    X-PM-Timestamp:
+      type: apiKey
+      in: header
+      name: X-PM-Timestamp
+      description: >-
+        Unix timestamp in milliseconds. Must be within 30 seconds of server
+        time.
+    X-PM-Signature:
+      type: apiKey
+      in: header
+      name: X-PM-Signature
+      description: Base64-encoded Ed25519 signature of timestamp + method + path.
 
 ````
 

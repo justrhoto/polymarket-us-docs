@@ -107,7 +107,7 @@ Cancel all open orders, optionally filtered by market.
 
 ```python theme={null}
 result = client.orders.cancel_all()
-print(f"Canceled: {result['canceledOrderIds']}")
+print(f"Accepted for cancellation: {result['canceledOrderIds']}")
 
 # Or cancel for a specific market
 result = client.orders.cancel_all({"slugs": ["btc-100k-2025"]})

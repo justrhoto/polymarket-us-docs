@@ -24,14 +24,14 @@ https://api.polymarket.us
 
 | Method | Endpoint | Auth | Description |
 | - | - | - | - |
-| `GET` | `/v1/incentives` | Required | Get incentive programs |
+| `GET` | `/v1/incentives` | None | Get incentive programs |
 | `GET` | `/v1/incentives/earnings` | Required | Get your incentive earnings |
 
 > [!WARNING]
 >
-> **Authentication**
+> **Authentication Required for Earnings**
 >
-> Both endpoints require API key authentication — see the [Authentication guide](https://docs.polymarket.us/api-reference/authentication.md).
+> `/v1/incentives` is public. `/v1/incentives/earnings` requires API key authentication — see the [Authentication guide](https://docs.polymarket.us/api-reference/authentication.md).
 
 ## Get Incentive Programs
 
@@ -199,6 +199,17 @@ GET /v1/incentives/earnings?start_date=2026-03-21&market_slug=aec-nba-bos-nyk-20
 | `marketSlug` | string | Market identifier |
 | `date` | string | Reward date in Eastern Time (`YYYY-MM-DD`) |
 | `status` | string | Payout disposition: `PAID`, `PENDING`, or `SKIPPED` |
+
+## Error Responses
+
+| Status | Meaning | Client action |
+| - | - | - |
+| `400` | Invalid request or query parameter | Correct the request before retrying |
+| `401` | Missing or invalid authentication on `/v1/incentives/earnings` | Rebuild the signed authentication headers |
+| `429` | Rate limit exceeded | Retry with backoff |
+| `500` | The incentives request failed internally | Retry with backoff; contact support if it persists |
+| `503` | The incentives service is temporarily unavailable | Retry with backoff |
+| `504` | The incentives request timed out | Retry with backoff |
 
 ## Rate Limits
 

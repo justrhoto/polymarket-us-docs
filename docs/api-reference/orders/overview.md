@@ -65,12 +65,13 @@ Up to 20 orders per call.
 | `POST` | `/v1/orders/batched/cancel` | Cancel up to 20 specific orders by ID |
 | `POST` | `/v1/orders/batched/modify` | Modify up to 20 existing orders (each forwarded to the exchange as a cancel-replace) |
 
-Note: `/v1/orders/open/cancel` cancels **all** of your open orders (optionally filtered by market). Use `/v1/orders/batched/cancel` when you want to cancel a specific list of order IDs.
+Note: `/v1/orders/open/cancel` submits cancellations for **all** of your open orders (optionally filtered by market). Use `/v1/orders/batched/cancel` when you want to cancel a specific list of order IDs.
 
 > [!WARNING]
 >
-> **Batched responses do not confirm per-entry success.**
+> **Cancellation responses do not confirm final state.**
 >
+> * A successful `/v1/orders/open/cancel` response lists orders accepted for asynchronous cancellation. If it returns an error, some cancels may still have been accepted; reconcile open orders and the private order stream before retrying.
 > * Gateway validation is atomic: if any entry fails request-shape checks (missing `orderId`, batch > 20, etc.), the whole batch is rejected with `400`.
 > * The exchange processes entries independently. An unknown `orderId` in a batched cancel or modify is silently ignored.
 > * `canceledOrderIds` and `modifiedOrderIds` echo the request; they do not certify that each ID was acted on. For real outcomes, subscribe to the [Private WebSocket order stream](https://docs.polymarket.us/api-reference/websocket/private.md) and watch for `EXECUTION_TYPE_REPLACE`, `EXECUTION_TYPE_CANCELED`, and `EXECUTION_TYPE_REJECTED`.

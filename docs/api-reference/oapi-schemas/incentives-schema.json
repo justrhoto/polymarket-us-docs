@@ -19,16 +19,51 @@
     "/v1/incentives": {
       "get": {
         "summary": "Get Incentive Programs",
-        "description": "Returns active and historical incentive programs grouped by market.",
+        "description": "Returns active and historical incentive programs grouped by market. This endpoint is public and requires no authentication.",
         "operationId": "IncentivesService_ListIncentives",
         "responses": {
           "200": {
-            "description": "A successful response.",
+            "description": "Incentive programs",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/gateway.incentives.v1.ListIncentivesResponse"
                 }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid incentives request",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Incentives request failed",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Incentives service temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "504": {
+            "description": "Incentives request timed out",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           }
@@ -159,7 +194,8 @@
         ],
         "tags": [
           "Incentives"
-        ]
+        ],
+        "security": []
       }
     },
     "/v1/incentives/earnings": {
@@ -169,12 +205,50 @@
         "operationId": "IncentivesService_GetIncentivesEarned",
         "responses": {
           "200": {
-            "description": "A successful response.",
+            "description": "Incentive earnings",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/gateway.incentives.v1.GetIncentivesEarnedResponse"
                 }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid incentives request",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key authentication"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Incentives request failed",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Incentives service temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "504": {
+            "description": "Incentives request timed out",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           }
@@ -369,6 +443,33 @@
           }
         }
       }
+    },
+    "securitySchemes": {
+      "X-PM-Access-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-PM-Access-Key",
+        "description": "Your API key ID (UUID). Generate it at polymarket.us/developer."
+      },
+      "X-PM-Timestamp": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-PM-Timestamp",
+        "description": "Unix timestamp in milliseconds. Must be within 30 seconds of server time."
+      },
+      "X-PM-Signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-PM-Signature",
+        "description": "Base64-encoded Ed25519 signature of timestamp + method + path."
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "X-PM-Access-Key": [],
+      "X-PM-Timestamp": [],
+      "X-PM-Signature": []
+    }
+  ]
 }

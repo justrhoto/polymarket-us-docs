@@ -15,9 +15,11 @@ Build on the world's largest prediction market.
 
 ## Developer Quickstart
 
-Make your first API request in minutes. Learn the basics of the Polymarket US platform, fetch market data, place orders, and redeem winning positions.
+Set up your API keys, find a market, and place your first order.
 
 [Get Started →](https://docs.polymarket.us/getting-started/quickstart.md)
+
+Read-only balance check
 
 ```typescript TypeScript theme={null}
 import { PolymarketUS } from 'polymarket-us';
@@ -27,42 +29,30 @@ const client = new PolymarketUS({
   secretKey: process.env.POLYMARKET_SECRET_KEY,
 });
 
-const order = await client.orders.create({
-  marketSlug: 'chiefs-super-bowl-lx',
-  intent: 'ORDER_INTENT_BUY_LONG',
-  type: 'ORDER_TYPE_LIMIT',
-  price: { value: '0.55', currency: 'USD' },
-  quantity: 100,
-  tif: 'TIME_IN_FORCE_GOOD_TILL_CANCEL',
-});
+const { balances = [] } = await client.account.balances();
+console.log(`Balance entries: ${balances.length}`);
 ```
 
 ```python Python theme={null}
 import os
 from polymarket_us import PolymarketUS
 
-client = PolymarketUS(
+with PolymarketUS(
     key_id=os.environ["POLYMARKET_KEY_ID"],
     secret_key=os.environ["POLYMARKET_SECRET_KEY"],
-)
-
-order = client.orders.create({
-    "marketSlug": "chiefs-super-bowl-lx",
-    "intent": "ORDER_INTENT_BUY_LONG",
-    "type": "ORDER_TYPE_LIMIT",
-    "price": {"value": "0.55", "currency": "USD"},
-    "quantity": 100,
-    "tif": "TIME_IN_FORCE_GOOD_TILL_CANCEL",
-})
+) as client:
+    response = client.account.balances()
+    balances = response.get("balances", [])
+    print(f"Balance entries: {len(balances)}")
 ```
 
 ## Get Familiar with Polymarket US
 
 Learn the fundamentals, explore our APIs, and start building on the world's largest prediction market.
 
-> [card] [Quickstart](https://docs.polymarket.us/getting-started/quickstart.md)
+> [card] [Get Started](https://docs.polymarket.us/getting-started/quickstart.md)
 >
-> Set up your environment and make your first API call in minutes.
+> Find a market and place your first order with the API.
 
 > [card] [Core Concepts](https://docs.polymarket.us/concepts/events-and-markets.md)
 >

@@ -108,7 +108,7 @@ Cancel all open orders, optionally filtered by market.
 
 ```typescript theme={null}
 const result = await client.orders.cancelAll();
-console.log(`Canceled: ${result.canceledOrderIds}`);
+console.log(`Accepted for cancellation: ${result.canceledOrderIds}`);
 
 // Or cancel for a specific market
 const result = await client.orders.cancelAll({ slugs: ['btc-100k-2025'] });
