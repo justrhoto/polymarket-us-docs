@@ -18,14 +18,18 @@ Subscribe to real-time market data updates including order book depth, instrumen
 
 **Service:** `polymarket.v1.MarketDataSubscriptionAPI`
 
-The service provides two streaming methods:
+The service provides two streaming methods.
 
-1. **`CreateMarketDataSubscription`** - Server-side streaming with fixed symbols at subscription time
-2. **`BiDirectionalStreamMarketData`** - Bidirectional streaming with dynamic symbol management
+| Method | Use it for |
+| - | - |
+| [`CreateMarketDataSubscription`](#createmarketdatasubscription) | A fixed list of symbols, or all instruments with new listings picked up automatically (excluding combos) |
+| [`BiDirectionalStreamMarketData`](#bidirectionalstreammarketdata) | Adding and removing symbols on an open stream without reconnecting |
+
+Both methods use the [shared message reference](#shared-message-reference) for update fields, book entries, price and quantity encoding, statistics, and instrument states.
 
 ```protobuf theme={null}
 service MarketDataSubscriptionAPI {
-    // Server-side streaming - symbols fixed at subscription time
+    // Server-side streaming - named symbols or all instruments
     rpc CreateMarketDataSubscription(CreateMarketDataSubscriptionRequest)
         returns (stream CreateMarketDataSubscriptionResponse);
 
@@ -35,29 +39,27 @@ service MarketDataSubscriptionAPI {
 }
 ```
 
-> [!TIP]
->
-> **When to use which method:**
->
-> * Use `CreateMarketDataSubscription` for simple subscriptions where symbols are known upfront
-> * Use `BiDirectionalStreamMarketData` when you need to dynamically add/remove symbols without reconnecting
+## CreateMarketDataSubscription
 
-## Request Parameters
+Use `CreateMarketDataSubscription` for a fixed list of named symbols or an all-instrument subscription. All-instrument subscriptions follow new listings while the stream stays open; combos are excluded.
 
-### CreateMarketDataSubscriptionRequest
+### Request Parameters
+
+#### CreateMarketDataSubscriptionRequest
 
 | Field | Type | Required | Description |
 | - | - | - | - |
-| `symbols` | `list[str]` | No | List of symbols to subscribe to. Empty list subscribes to all instruments. |
+| `symbols` | `list[str]` | No | List of symbols to subscribe to. `[]` or `["*"]` subscribes to all instruments except combos and picks up new listings while the stream is open. |
 | `unaggregated` | `bool` | No | If `True`, receive raw order book. If `False` (default), receive aggregated book by price level. |
-| `depth` | `int` | No | Number of price levels to include in order book. Default: `10` |
+| `depth` | `int` | No | Number of price levels to include on each side of the book. `0` (default) includes every level. |
 | `snapshot_only` | `bool` | No | If `True`, receive only initial snapshot then close stream. If `False` (default), receive continuous updates. |
+| `ignore_not_found` | `bool` | No | If `True`, symbols that do not exist are left out and the stream serves the rest. If `False` (default), an unknown symbol ends the stream with `NOT_FOUND`. |
 
 > [!WARNING]
 >
-> **Symbol Limit**: Each gRPC stream is limited to **1000 symbols maximum**. If you need more than 1000 symbols, prefer `symbols=[]` (full universe) or one [bidirectional](#bidirectional-streaming) stream — extra `CreateMarketDataSubscription` streams count against the **20** concurrent-stream budget. Do not burst-open tens of streams. See [Streaming Best Practices](https://docs.polymarket.us/streaming-endpoints/streaming-best-practices.md).
+> **Symbol Limit**: A request can name at most **50,000** symbols; a longer list fails with `INVALID_ARGUMENT` (`at most 50000 symbols per subscription`). Every extra `CreateMarketDataSubscription` stream counts against your firm's concurrent-stream limit. For how many streams to open and when to use `symbols=[]`, see [Streaming Best Practices](https://docs.polymarket.us/streaming-endpoints/streaming-best-practices.md#market-data-streams).
 
-### Example Request
+#### Example Request
 
 ```python theme={null}
 from polymarket.v1 import marketdatasubscription_pb2
@@ -73,17 +75,24 @@ request = marketdatasubscription_pb2.CreateMarketDataSubscriptionRequest(
 # Subscribe to all symbols
 request = marketdatasubscription_pb2.CreateMarketDataSubscriptionRequest(
     symbols=[],  # Empty = all symbols
-    depth=20
+    depth=10
 )
 ```
 
-## Response Messages
+### Subscription behavior
+
+* **New listings:** All-instrument subscriptions (`symbols=[]` or `["*"]`) automatically pick up newly listed instruments while open, so there is no need to unsubscribe and resubscribe. Combos remain excluded.
+* **Opening snapshots:** Snapshots arrive per symbol. Live updates for one symbol can arrive before the opening snapshot for another. Track initialization separately for each symbol rather than waiting for every opening snapshot before processing updates.
+* **Slow readers:** If your client reads more slowly than updates arrive, it receives the latest book for each symbol when it catches up, and the intermediate updates for that symbol are skipped. If a server send on `CreateMarketDataSubscription` remains blocked by client flow control for five minutes, the stream closes with `UNAVAILABLE`. This five-minute rule does not apply to `BiDirectionalStreamMarketData`. Keep the receive loop running. After a disconnect, reconnect and create a new subscription.
+* **Unknown symbols:** By default, a request containing an unknown symbol ends with `NOT_FOUND`, even if books for valid symbols arrive first. Handle the status code rather than matching error-message text. Set `ignore_not_found` to leave unknown symbols out and keep the stream open for the rest.
+
+### Response Messages
 
 The stream returns `CreateMarketDataSubscriptionResponse` messages with two possible event types:
 
-### 1. Heartbeat Messages
+#### 1. Heartbeat Messages
 
-Keep-alive messages to confirm connection is active.
+Keep-alive messages to confirm connection is active. The server sends one every 30 seconds, whether or not updates are flowing.
 
 ```python theme={null}
 if response.HasField('heartbeat'):
@@ -94,9 +103,9 @@ if response.HasField('heartbeat'):
 >
 > If you stop receiving heartbeats, the connection may be stale. Consider reconnecting.
 
-### 2. Market Data Updates
+#### 2. Market Data Updates
 
-Real-time market data changes.
+Real-time market data changes. See the [shared message reference](#shared-message-reference) for update fields, book entries and statistics.
 
 ```python theme={null}
 if response.HasField('update'):
@@ -107,165 +116,7 @@ if response.HasField('update'):
     print(f"Offers: {len(update.offers)}")
 ```
 
-## Update Message Structure
-
-### Fields
-
-| Field | Type | Description |
-| - | - | - |
-| `symbol` | `str` | Instrument symbol (e.g., "tec-nfl-sbw-2026-02-08-kc") |
-| `bids` | `list[BookEntry]` | Bid side of order book (buy orders) |
-| `offers` | `list[BookEntry]` | Offer/ask side of order book (sell orders) |
-| `state` | `InstrumentState` | Current trading state of instrument (optional) |
-| `stats` | `InstrumentStats` | Market statistics (optional) |
-| `transact_time` | `Timestamp` | Server timestamp of update |
-| `book_hidden` | `bool` | If `True`, order book is hidden |
-| `price_scale` | `int64` | Number of decimal places for price (optional; included for wildcard subscriptions) |
-| `quantity_scale` | `int64` | Number of decimal places for quantity (optional; included for wildcard subscriptions) |
-
-> [!TIP]
->
-> **Instrument State Tracking:**
-> The `state` field in `MarketDataUpdate` is optional and should not be relied upon for tracking instrument state changes. The preferred approach is to use `ListInstruments` to get and cache the initial state for each instrument, then subscribe to the **instrument state change subscription** for real-time state updates.
-
-### BookEntry Structure
-
-Each price level in the order book contains:
-
-| Field | Type | Description |
-| - | - | - |
-| `px` | `int64` | **Price as integer** (divide by price\_scale) |
-| `qty` | `int64` | Aggregate quantity at this price level |
-
-> [!WARNING]
->
-> **Price Representation:**
-> All prices are `int64` values. Divide by the instrument's `price_scale` to get the decimal value.
->
-> `price_scale` varies by instrument. Query instrument metadata to get the correct value.
->
-> ```python theme={null}
-> px = bid.px / price_scale # Convert from price representation
-> print(f"${px:.4f}")
-> ```
-
-### InstrumentStats Structure
-
-Market statistics include:
-
-| Field | Type | Description |
-| - | - | - |
-| `last_trade_px` | `int64` | Last trade price (÷ price\_scale) |
-| `last_trade_qty` | `int64` | Quantity of the most recent trade. Populated after any trade executes on the instrument. |
-| `open_px` | `int64` | Opening price (÷ price\_scale) |
-| `high_px` | `int64` | High price of session (÷ price\_scale) |
-| `low_px` | `int64` | Low price of session (÷ price\_scale) |
-| `close_px` | `int64` | Closing price (÷ price\_scale) |
-| `shares_traded` | `int64` | Total volume traded |
-| `open_interest` | `int64` | Current open interest |
-| `notional_traded` | `int64` | Total notional value traded |
-| `settlement_px` | `int64` | Settlement/resolution price (÷ price\_scale). Only populated when instrument state is `CLOSED`, `TERMINATED`, or `EXPIRED`. |
-| `settlement_set_time` | `Timestamp` | Timestamp when the settlement price was set. Only populated when instrument is in a settled state (`CLOSED`, `TERMINATED`, or `EXPIRED`). |
-| `settlement_preliminary` | `bool` | If `true`, settlement price may still change (awaiting final approval). If `false`, settlement is final and positions will be resolved at this price. |
-| `settlement_price_calculation_method` | `string` | Method used to calculate the settlement price. See below for values. |
-| `settlement_price_calculation_text` | `string` | Free-form text describing the outcome that determined the settlement (e.g., "Buffalo Bills win", "Kansas City Chiefs win"). |
-
-> [!NOTE]
->
-> Stats fields use protobuf `oneof`, so they may not always be present. Always check with `HasField()` before accessing.
->
-> ```python theme={null}
-> if update.HasField('stats') and update.stats.HasField('last_trade_px'):
->     last_px = update.stats.last_trade_px / price_scale
-> ```
-
-#### Settlement Fields
-
-**Settlement Price Calculation Methods:**
-
-| Value | Description |
-| - | - |
-| `SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1` | Settlement via event resolution. This is the primary method for Polymarket event markets. |
-| Other methods | Used for daily settlement of futures-style products (VWAP-based). These can be ignored for event markets. |
-
-> [!TIP]
->
-> For Polymarket event markets, `settlement_price_calculation_method` will be `SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1`. If you see a different method, you can treat it as a daily mark rather than final resolution.
-
-**Example: Settled Market (YES wins)**
-
-```json theme={null}
-{
-  "symbol": "aec-nfl-buf-kc-2026-01-26",
-  "state": "INSTRUMENT_STATE_EXPIRED",
-  "stats": {
-    "settlement_px": 1000,
-    "settlement_set_time": "2026-01-27T03:42:11Z",
-    "settlement_preliminary": false,
-    "settlement_price_calculation_method": "SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1",
-    "settlement_price_calculation_text": "Buffalo Bills win"
-  }
-}
-```
-
-In this example, `settlement_px = 1000` with a `price_scale` of 1000 equals \$1.00 (YES won, Buffalo won the game).
-
-**Example: Settled Market (NO wins)**
-
-```json theme={null}
-{
-  "symbol": "aec-nfl-buf-kc-2026-01-26",
-  "state": "INSTRUMENT_STATE_EXPIRED",
-  "stats": {
-    "settlement_px": 0,
-    "settlement_preliminary": false,
-    "settlement_price_calculation_method": "SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1",
-    "settlement_price_calculation_text": "Kansas City Chiefs win"
-  }
-}
-```
-
-In this example, `settlement_px = 0` equals \$0.00 (NO won, Kansas City won so Buffalo did not win).
-
-## Instrument States
-
-> [!TIP]
->
-> **Preferred approach:** Use `ListInstruments` to get and cache the initial state for each instrument, then subscribe to the instrument state change stream for ongoing state updates. The `state` field on `MarketDataUpdate` is now optional.
-
-### Primary State Flow
-
-| State                                               | Value | Description |
-| - | - | - |
-| `INSTRUMENT_STATE_PENDING` | 8 | Initial state for a newly created instrument which has not yet begun trading. |
-| `INSTRUMENT_STATE_OPEN` | 1 | In this state, the instrument is open for continuous order entry and matching. |
-| `INSTRUMENT_STATE_CLOSED` | 0 | In this state, orders can not be entered, modified, or canceled, and no matching occurs. Any existing Day orders will be expired. |
-| `INSTRUMENT_STATE_EXPIRED` | 4 | An instrument moves to this state when its Expiration Date/Time is reached. In this state, any resting orders are expired and no new orders can be entered. |
-| `INSTRUMENT_STATE_TERMINATED` | 5 | When an instrument's Termination Date is reached, the order book is removed from the matching engine, orders are canceled, and positions are closed. Historical data will still remain in Polymarket US ledgers. |
-
-### Exception States
-
-| State                                               | Value | Description |
-| - | - | - |
-| `INSTRUMENT_STATE_SUSPENDED` | 3 | Orders can be canceled but no matching occurs, and no order entry or modification is allowed. |
-| `INSTRUMENT_STATE_HALTED` | 6 | This state is similar to SUSPENDED, with the exception that orders cannot be canceled. |
-
-### Other Possible States
-
-| State                                               | Value | Description |
-| - | - | - |
-| `INSTRUMENT_STATE_PREOPEN` | 2 | Orders can be entered and modified, but no matching occurs. When the instrument transitions to an OPEN state, the orders entered during PREOPEN will match at a single opening price that is automatically determined by an algorithm that is designed to maximize the volume traded at the open. |
-| `INSTRUMENT_STATE_MATCH_AND_CLOSE_AUCTION` | 7 | This state is similar to PREOPEN, with the exception that matching will occur upon the transition of this state to any other state. This state is useful if you want matching to occur at the end of the state, but you don't want the instrument to be open after. |
-
-```python theme={null}
-from polymarket.v1 import refdata_pb2
-
-# Get state name
-state_name = refdata_pb2.InstrumentState.Name(update.state)
-print(f"State: {state_name}")
-```
-
-## Complete Example (from stream.py)
+### Complete Example (from stream.py)
 
 This example matches the implementation from the Python examples repository:
 
@@ -397,8 +248,11 @@ class PolymarketStreamer:
             state_name = refdata_pb2.InstrumentState.Name(update.state)
             print(f"  State: {state_name}")
 
-            # Get price_scale from instrument metadata (via list_instruments API)
-            price_scale = self.get_price_scale(update.symbol)
+            # Most single-leg updates carry price_scale; otherwise use ListInstruments
+            if update.HasField('price_scale'):
+                price_scale = update.price_scale
+            else:
+                price_scale = self.get_price_scale(update.symbol)
 
             # Display order book
             if update.bids:
@@ -460,9 +314,11 @@ if __name__ == "__main__":
 
 ***
 
-## Bidirectional Streaming
+## BiDirectionalStreamMarketData
 
-The `BiDirectionalStreamMarketData` RPC allows you to dynamically add and remove symbols during the subscription lifetime without reconnecting.
+Use `BiDirectionalStreamMarketData` to add and remove symbols during the subscription lifetime without reconnecting. Set subscription options on the first subscribe request. Later subscribe and unsubscribe commands manage the active symbols, and the stream returns acknowledgments or subscription errors.
+
+Book updates use the same `MarketDataUpdate` fields described in the [shared message reference](#shared-message-reference).
 
 ### Request Messages
 
@@ -545,7 +401,7 @@ message SubscriptionAck {
     // Current list of all active symbols in this subscription (same
     // truncation rule, via active_symbol_count / active_symbols_truncated).
     repeated string active_symbols = 3;
-    // Scale information for added symbols (for wildcard subscriptions).
+    // Scale information for added symbols, including explicitly named symbols.
     // Omitted when symbols_added is truncated.
     repeated SymbolScales symbol_scales = 4;
     // Current count of active symbols in this subscription.
@@ -568,8 +424,8 @@ message SubscriptionAck {
 // Scale information for a symbol.
 message SymbolScales {
     string symbol = 1;
-    int64 price_scale = 2;      // Number of decimal places for price
-    int64 quantity_scale = 3;   // Number of decimal places for quantity
+    int64 price_scale = 2;      // Price multiplier; raw price / price_scale
+    int64 quantity_scale = 3;   // Quantity multiplier; 0 means 1
 }
 
 message SubscriptionError {
@@ -581,11 +437,16 @@ message SubscriptionError {
 
 ### Error Codes
 
+These are `subscription_error.error_code` values returned in the bidirectional stream.
+
 | Code | Description |
 | - | - |
-| `INVALID_SYMBOL` | Symbol does not exist or is not valid |
-| `ALREADY_SUBSCRIBED` | Already subscribed to the symbol |
-| `NOT_SUBSCRIBED` | Trying to unsubscribe from a symbol not in the subscription |
+| `INVALID_COMMAND` | Invalid subscription command. |
+| `INVALID_SYMBOL` | The symbol list resolves to empty. |
+| `UPSTREAM_UNAVAILABLE` | An unknown symbol causes the whole command to fail; this is not a per-symbol `INVALID_SYMBOL` error. |
+| `UNAVAILABLE` | The instrument cache is still loading. |
+| `ALREADY_SUBSCRIBED` | One or more symbols are already subscribed. New symbols in the same command are still added. |
+| `NOT_SUBSCRIBED` | Trying to unsubscribe from a symbol not in the subscription. |
 
 ### Python Example
 
@@ -740,6 +601,168 @@ func sendKeepalives(stream polymarketv1.MarketDataSubscriptionAPI_BiDirectionalS
 ```
 
 ***
+
+## Shared message reference
+
+Both streaming methods deliver book and statistics updates using `MarketDataUpdate`. Their response envelopes and subscription controls are documented in the method sections above.
+
+### Update Message Structure
+
+#### Fields
+
+| Field | Type | Description |
+| - | - | - |
+| `symbol` | `str` | Instrument symbol (e.g., "tec-nfl-sbw-2026-02-08-kc") |
+| `bids` | `list[BookEntry]` | Bid side of order book (buy orders) |
+| `offers` | `list[BookEntry]` | Offer/ask side of order book (sell orders) |
+| `state` | `InstrumentState` | Current trading state of instrument (optional) |
+| `stats` | `InstrumentStats` | Market statistics (optional) |
+| `transact_time` | `Timestamp` | Server timestamp of update |
+| `book_hidden` | `bool` | If `True`, order book is hidden |
+| `price_scale` | `int64` | Price multiplier: divide the raw price by `price_scale` (optional). On `CreateMarketDataSubscription`, usually present on single-leg updates and never on combos; on `BiDirectionalStreamMarketData`, present for any instrument the server knows and also listed in the subscribe acknowledgment's `symbol_scales`. When absent, use the instrument's `price_scale` from `ListInstruments`. |
+| `quantity_scale` | `int64` | Quantity multiplier: divide the raw quantity by `quantity_scale`, treating `0` as `1` (optional). Present under the same conditions as `price_scale`. |
+
+> [!TIP]
+>
+> **Instrument State Tracking:**
+> The `state` field in `MarketDataUpdate` is optional and should not be relied upon for tracking instrument state changes. The preferred approach is to use `ListInstruments` to get and cache the initial state for each instrument, then subscribe to the **instrument state change subscription** for real-time state updates.
+
+#### BookEntry Structure
+
+Each price level in the order book contains:
+
+| Field | Type | Description |
+| - | - | - |
+| `px` | `int64` | **Price as integer** (divide by price\_scale) |
+| `qty` | `int64` | Aggregate quantity at this price level |
+
+> [!WARNING]
+>
+> **Price Representation:**
+> All prices are `int64` values. Divide by the instrument's `price_scale` to get the decimal value.
+>
+> `price_scale` varies by instrument. Query instrument metadata to get the correct value.
+>
+> ```python theme={null}
+> px = bid.px / price_scale # Convert from price representation
+> print(f"${px:.4f}")
+> ```
+
+#### InstrumentStats Structure
+
+Market statistics include:
+
+| Field | Type | Description |
+| - | - | - |
+| `last_trade_px` | `int64` | Last trade price (÷ price\_scale) |
+| `last_trade_qty` | `int64` | Quantity of the most recent trade. Populated after any trade executes on the instrument. |
+| `open_px` | `int64` | Opening price (÷ price\_scale) |
+| `high_px` | `int64` | High price of session (÷ price\_scale) |
+| `low_px` | `int64` | Low price of session (÷ price\_scale) |
+| `close_px` | `int64` | Closing price (÷ price\_scale) |
+| `shares_traded` | `int64` | Total volume traded |
+| `open_interest` | `int64` | Current open interest |
+| `notional_traded` | `int64` | Total notional value traded |
+| `settlement_px` | `int64` | Settlement/resolution price (÷ price\_scale). Only populated when instrument state is `CLOSED`, `TERMINATED`, or `EXPIRED`. |
+| `settlement_set_time` | `Timestamp` | Timestamp when the settlement price was set. Only populated when instrument is in a settled state (`CLOSED`, `TERMINATED`, or `EXPIRED`). |
+| `settlement_preliminary` | `bool` | If `true`, settlement price may still change (awaiting final approval). If `false`, settlement is final and positions will be resolved at this price. |
+| `settlement_price_calculation_method` | `string` | Method used to calculate the settlement price. See below for values. |
+| `settlement_price_calculation_text` | `string` | Free-form text describing the outcome that determined the settlement (e.g., "Buffalo Bills win", "Kansas City Chiefs win"). |
+
+> [!NOTE]
+>
+> Stats fields use protobuf `oneof`, so they may not always be present. Always check with `HasField()` before accessing.
+>
+> ```python theme={null}
+> if update.HasField('stats') and update.stats.HasField('last_trade_px'):
+>     last_px = update.stats.last_trade_px / price_scale
+> ```
+
+##### Settlement Fields
+
+**Settlement Price Calculation Methods:**
+
+| Value | Description |
+| - | - |
+| `SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1` | Settlement via event resolution. This is the primary method for Polymarket event markets. |
+| Other methods | Used for daily settlement of futures-style products (VWAP-based). These can be ignored for event markets. |
+
+> [!TIP]
+>
+> For Polymarket event markets, `settlement_price_calculation_method` will be `SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1`. If you see a different method, you can treat it as a daily mark rather than final resolution.
+
+**Example: Settled Market (YES wins)**
+
+```json theme={null}
+{
+  "symbol": "aec-nfl-buf-kc-2026-01-26",
+  "state": "INSTRUMENT_STATE_EXPIRED",
+  "stats": {
+    "settlement_px": 1000,
+    "settlement_set_time": "2026-01-27T03:42:11Z",
+    "settlement_preliminary": false,
+    "settlement_price_calculation_method": "SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1",
+    "settlement_price_calculation_text": "Buffalo Bills win"
+  }
+}
+```
+
+In this example, `settlement_px = 1000` with a `price_scale` of 1000 equals \$1.00 (YES won, Buffalo won the game).
+
+**Example: Settled Market (NO wins)**
+
+```json theme={null}
+{
+  "symbol": "aec-nfl-buf-kc-2026-01-26",
+  "state": "INSTRUMENT_STATE_EXPIRED",
+  "stats": {
+    "settlement_px": 0,
+    "settlement_preliminary": false,
+    "settlement_price_calculation_method": "SETTLEMENT_PRICE_CALCULATION_METHOD_EVENT_TIER_1",
+    "settlement_price_calculation_text": "Kansas City Chiefs win"
+  }
+}
+```
+
+In this example, `settlement_px = 0` equals \$0.00 (NO won, Kansas City won so Buffalo did not win).
+
+### Instrument States
+
+> [!TIP]
+>
+> **Preferred approach:** Use `ListInstruments` to get and cache the initial state for each instrument, then subscribe to the instrument state change stream for ongoing state updates. The `state` field on `MarketDataUpdate` is now optional.
+
+#### Primary State Flow
+
+| State                                               | Value | Description |
+| - | - | - |
+| `INSTRUMENT_STATE_PENDING` | 8 | Initial state for a newly created instrument which has not yet begun trading. |
+| `INSTRUMENT_STATE_OPEN` | 1 | In this state, the instrument is open for continuous order entry and matching. |
+| `INSTRUMENT_STATE_CLOSED` | 0 | In this state, orders can not be entered, modified, or canceled, and no matching occurs. Any existing Day orders will be expired. |
+| `INSTRUMENT_STATE_EXPIRED` | 4 | An instrument moves to this state when its Expiration Date/Time is reached. In this state, any resting orders are expired and no new orders can be entered. |
+| `INSTRUMENT_STATE_TERMINATED` | 5 | When an instrument's Termination Date is reached, the order book is removed from the matching engine, orders are canceled, and positions are closed. Historical data will still remain in Polymarket US ledgers. |
+
+#### Exception States
+
+| State                                               | Value | Description |
+| - | - | - |
+| `INSTRUMENT_STATE_SUSPENDED` | 3 | Orders can be canceled but no matching occurs, and no order entry or modification is allowed. |
+| `INSTRUMENT_STATE_HALTED` | 6 | This state is similar to SUSPENDED, with the exception that orders cannot be canceled. |
+
+#### Other Possible States
+
+| State                                               | Value | Description |
+| - | - | - |
+| `INSTRUMENT_STATE_PREOPEN` | 2 | Orders can be entered and modified, but no matching occurs. When the instrument transitions to an OPEN state, the orders entered during PREOPEN will match at a single opening price that is automatically determined by an algorithm that is designed to maximize the volume traded at the open. |
+| `INSTRUMENT_STATE_MATCH_AND_CLOSE_AUCTION` | 7 | This state is similar to PREOPEN, with the exception that matching will occur upon the transition of this state to any other state. This state is useful if you want matching to occur at the end of the state, but you don't want the instrument to be open after. |
+
+```python theme={null}
+from polymarket.v1 import refdata_pb2
+
+# Get state name
+state_name = refdata_pb2.InstrumentState.Name(update.state)
+print(f"State: {state_name}")
+```
 
 ## Next Steps
 

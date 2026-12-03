@@ -301,13 +301,13 @@ The fields are identical to the start response — including `sdkKey`, which is 
 | 400 | INVALID\_ARGUMENT | Missing or invalid field | Fix the request |
 | 401 | UNAUTHENTICATED | Invalid/expired token | Refresh the token |
 | 403 | PERMISSION\_DENIED | Firm lacks KYC API access | Contact the onboarding team |
-| 409 | ALREADY\_EXISTS | Participant already has approved KYC | Fetch via `GET /v1/kyc/status` |
+| 409 | ALREADY\_EXISTS | Participant already has an approved or in-progress KYC evaluation | Fetch via `GET /v1/kyc/status` |
 | 429 | — | Throttled at the edge before reaching the API | Retry with backoff (honor `Retry-After`) |
 | 500 | INTERNAL | Gateway error | Retry with exponential backoff |
 
 > [!NOTE]
 >
-> **`external_id` is idempotent.** Re-submitting `POST /v1/kyc/start` for a participant who already passed KYC returns `409 ALREADY_EXISTS`. Handle it by fetching the existing status rather than treating it as an error.
+> **`external_id` is idempotent.** Re-submitting `POST /v1/kyc/start` for a participant whose KYC is approved or still in progress returns `409 ALREADY_EXISTS`. Get the current state with `GET /v1/kyc/status` instead. You can re-submit after a rejection.
 
 **Prefer [webhooks](https://docs.polymarket.us/partners/onboarding/kyc/webhooks.md) over polling.** As a fallback, poll `GET /v1/kyc/status` every 5–10 seconds for up to 5 minutes after DocV submission. For manual-review cases, poll on a longer cadence (e.g. every 30 minutes for up to 2 business days) and notify the participant asynchronously.
 

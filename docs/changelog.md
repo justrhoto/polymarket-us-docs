@@ -11,6 +11,50 @@
 * Add to any RSS reader using the URL: `https://docs.polymarket.us/changelog/rss.xml`
 * Slack has a built-in reader: use `/feed subscribe https://docs.polymarket.us/changelog/rss.xml`
 
+**December 3, 2026**
+
+Race to, highest-scoring quarter, winning margin and exact scores list as ASTATC
+
+Starting with markets created on December 3, 2026, these market types list under the **ASTATC** (Athletic Statistic Contract) product instead of **ATC**. Markets created before then keep their `atc-` ids and fields until they settle. Moneylines and half, quarter, period and inning winners stay ATC.
+
+| League | Markets |
+| - | - |
+| NBA | race to points (including the Neither Team leg), highest-scoring quarter, winning margin (as NFL and CFB exact margins already are) |
+| NCAA basketball (men's and women's) | race to points |
+| Soccer | exact score, first-half exact score |
+
+**Institutional API:**
+
+| Field | Before | From December 3 |
+| - | - | - |
+| instrument id, `metadata.product_id`, `event_attributes.event_id` | `atc-nba-tor-ny-2026-12-03-race50-tor` | `astatc-nba-tor-ny-2026-12-03-race50-tor` |
+| `metadata.instrument_product` | `atc` | `astatc` |
+| `metadata.instrument_product_series` | `atc-nba` | `astatc-nba` |
+| `metadata.clearing_sym` | `ATC-BASKETBALL` | `ASTATC-BASKETBALL` |
+| `metadata.cftc_product_desc` | `Athletic Tie Contracts` | `Athletic Statistic Contracts` |
+
+Soccer exact-score ids also get a shorter token, to keep ids within 50 characters:
+
+| Market | Before | From December 3 |
+| - | - | - |
+| Exact score | `atc-<game>-exact-score-2-1` | `astatc-<game>-es-2-1` |
+| First-half exact score | `atc-<game>-fh-exact-score-other` | `astatc-<game>-fh-es-other` |
+
+* **Unchanged:** the legs of each market, `metadata.outcome_strike`, `metadata.market_sport_type`, `metadata.event_id` (no product prefix), participants, titles, rules and settlement.
+* **What to do:** find a market type by `market_sport_type`, not by the `atc-` prefix, the `atc-<league>` series or the id token. Until the last ATC-listed market of these types settles, both prefixes appear for the same market type.
+
+**Retail API:** market slugs follow the instrument ids, so markets of these types created from December 3 have `astatc-` slugs. Titles, outcomes and `marketSportType` do not change.
+
+**December 2, 2026**
+
+Upcoming: SearchTrades page cap
+
+Effective during the planned maintenance window on **Thursday, December 3, 2026, 6:00–8:00 AM ET**, `SearchTrades` responses will be capped at **1,000 trades per page**.
+
+* Requests with `page_size` up to `5000` remain accepted.
+* **Pagination:** pass `next_page_token` as the next request's `page_token` until the API returns `NotFound` with the message `No entries found for the given search criteria`.
+* **Action required:** check that your client does not stop on a short page or wait for an empty token. `SearchTradesResponse` has no EOF field, and the last nonempty page still carries a `next_page_token`. Stopping early can silently omit trades. See [Search trades](https://docs.polymarket.us/api-reference/report/search-trades.md).
+
 **November 25, 2026**
 
 Orders v2

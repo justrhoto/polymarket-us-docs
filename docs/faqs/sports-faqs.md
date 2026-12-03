@@ -34,7 +34,7 @@ Settlement is delayed if the official result is under review. If no official res
 
 ### What is “last fair market price” and how does it differ from the last traded price?
 
-Last fair market price (LFMP) is the prevailing fair market price on the Exchange at a specified moment in time, typically the moment an official announcement is made (e.g. a cancellation, walkover, or no-contest). It is **not** the last traded price at market close. Markets may remain open for a period after an announcement, and trades that occur during this window are executed at the trader’s own risk. The settlement price reflects LFMP at the time of the announcement, not any prices that print afterward. Traders are responsible for monitoring official announcements prior to and during trading.
+Last fair market price (LFMP) is what the market was worth just before the event that triggered LFMP became known, such as a cancellation, walkover, or no-contest. It is **not** the last traded price at market close. See [Last Fair Market Price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md) for how it is set, with examples. Markets may remain open for a period after an announcement, and trades that occur during this window are executed at the trader’s own risk. The settlement price reflects LFMP as of just before the news, not any prices that print afterward. Traders are responsible for monitoring official announcements prior to and during trading.
 
 ### How do ties and draws work?
 
@@ -82,11 +82,11 @@ Settlement depends on whether the game has reached the **official game threshold
 
 * **Threshold reached at the time of stoppage.** The official result at the time of stoppage governs settlement for all markets.
 * **Threshold not reached and game completed before expiration.** The official final result governs settlement.
-* **Threshold not reached and game not completed before expiration.** All Contracts settle at last fair market prices.
+* **Threshold not reached and game not completed before expiration.** Contracts already decided by completed play settle on that play. All other Contracts settle at last fair market prices.
 
 ### What if a game is canceled and never replayed?
 
-If a game is canceled and not rescheduled before the Contract’s expiration date, the Contract settles at last fair market prices as of the time the cancellation was officially announced. This includes games abandoned or suspended mid-play without the governing body declaring an official result.
+If a game is canceled and not rescheduled before the Contract’s expiration date, the Contract settles at last fair market prices, as of just before the cancellation first became known. This includes games abandoned or suspended mid-play without the governing body declaring an official result; for those, the price is taken from the moment play stopped. See [Last Fair Market Price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md).
 
 ### What if a participant withdraws?
 

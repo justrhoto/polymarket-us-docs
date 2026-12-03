@@ -12,9 +12,23 @@ New Exchange and Clearing notices, each tagged and linked to its PDF on polymark
 
 * Add the feed to any RSS reader: `https://docs.polymarket.us/notices-and-filings/rss.xml`
 
+**November 26, 2026**
+
+[Exchange Notification - Emergency Rule\_Utah](https://polymarketexchange.com/files/notices/Exchange%20Notification%20-%20Emergency%20Rule_Utah%20\(2026.11.26\).pdf)
+
 **November 23, 2026**
 
+**Exchange**
+
 [Maintenance Window 11\_24\_2026](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Maintenance%20Window%2011_24_2026%20\(2026.11.23\).pdf)
+
+**Clearing**
+
+[Modification to Rule 5.4 (Investment and Use of Clearing Member Account Assets)](https://polymarketexchange.com/files/clearing-notices/Clearinghouse%20Notice%20-%20Modification%20to%20Rule%205.4%20\(Investment%20and%20Use%20of%20Clearing%20Member%20Account%20Assets\)%20\(2026.11.23\).pdf)
+
+**November 21, 2026**
+
+[Fee Change for API Takers](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Fee%20Change%20for%20API%20Takers%20\(2026.11.21\).pdf)
 
 **November 16, 2026**
 

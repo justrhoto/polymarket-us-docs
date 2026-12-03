@@ -93,7 +93,7 @@ A combo settles on its own symbol, the same way a regular instrument does, and i
 * its settlement price for a `SIDE_BUY` leg
 * `1 − settlement price` for a `SIDE_SELL` leg
 
-The combo settles at the product of those values. A leg that cannot resolve settles at its last fair market price, and the combo's value is multiplied by that price. See the [Combos FAQs](https://docs.polymarket.us/faqs/combos-faqs.md#how-does-the-payout-work-out-in-practice) for worked examples.
+The combo settles at the product of those values. A leg that cannot resolve settles at its [last fair market price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md), and the combo's value is multiplied by that price. See the [Combos FAQs](https://docs.polymarket.us/faqs/combos-faqs.md#how-does-the-payout-work-out-in-practice) for worked examples.
 
 **Does a combo settle as soon as one leg loses?**
 

@@ -225,6 +225,19 @@ SPR → SOCCER → MLS → mls-atl-clt-2026-03-22
 
 The same event supports both 3-way markets (ATC) and binary markets (AEC), plus totals (TSC).
 
+### Statistic Outcomes (ASTATC)
+
+ATC covers a 3-way result (home, tie, away) at the end of a game or period: full-game moneylines and half, quarter, period and inning winners. Markets on an in-game statistic are listed as **ASTATC (Athletic Statistic Contract)**, with the same group-exclusive legs:
+
+| Market | Instrument example |
+| - | - |
+| Race to points (NBA, NCAA basketball), with a Neither Team leg on higher NBA targets | `astatc-nba-tor-ny-2026-12-03-race50-tor`, `astatc-nba-tor-ny-2026-12-03-race100-none` |
+| NBA highest-scoring quarter | `astatc-nba-tor-ny-2026-12-03-hsq-q3` |
+| Winning margin (NBA; NFL and CFB exact margin) | `astatc-nba-tor-ny-2026-12-03-wm-tor-6-10` |
+| Soccer exact score, first-half exact score | `astatc-epl-ars-che-2026-12-06-es-2-1`, `astatc-epl-ars-che-2026-12-06-fh-es-other` |
+
+These instruments carry `instrument_product` `astatc`, `instrument_product_series` `astatc-<league>` and `clearing_sym` `ASTATC-<SUBCATEGORY>`. Markets listed before the switch keep their `atc-` ids until they settle, so filter on `market_sport_type` rather than the product prefix to find a market type.
+
 ## Complete Metadata Reference
 
 All metadata fields available on instruments:

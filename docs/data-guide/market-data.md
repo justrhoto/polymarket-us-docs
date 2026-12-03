@@ -92,31 +92,6 @@ curl -X GET "https://api.preprod.polymarketexchange.com/v1/orderbook/{symbol}" \
 
 For real-time updates, use the gRPC [Market Data Stream](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md).
 
-### Subscribe to Market Data
-
-```python theme={null}
-import grpc
-from polymarket_pb2 import MarketDataRequest
-from polymarket_pb2_grpc import MarketDataServiceStub
-
-# Create channel with credentials
-channel = grpc.secure_channel(
-    'grpc.preprod.polymarketexchange.com:443',
-    grpc.ssl_channel_credentials()
-)
-
-stub = MarketDataServiceStub(channel)
-
-# Subscribe to symbols
-request = MarketDataRequest(
-    symbols=["aec-nfl-buf-nyj-2025-01-15", "aec-nba-bos-lal-2025-01-20"]
-)
-
-# Stream updates
-for update in stub.Subscribe(request, metadata=[('authorization', f'Bearer {token}')]):
-    print(f"Symbol: {update.symbol}, Bid: {update.bid}, Ask: {update.ask}")
-```
-
 ## Best Practices
 
 ### Rate Limits

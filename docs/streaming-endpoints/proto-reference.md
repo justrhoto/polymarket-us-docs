@@ -93,10 +93,11 @@ response_stream = stub.CreateMarketDataSubscription(request, metadata=metadata)
 
 | Field | Type | Description |
 | - | - | - |
-| `symbols` | `list[str]` | Symbols to subscribe to. Empty = all symbols. |
+| `symbols` | `list[str]` | Symbols to subscribe to. Empty or `["*"]` = all single-leg instruments. |
 | `unaggregated` | `bool` | If true, receive raw orders. If false, aggregated book. |
-| `depth` | `int` | Number of price levels. Default: 10 |
+| `depth` | `int` | Number of price levels per side. `0` (default) includes every level. |
 | `snapshot_only` | `bool` | If true, receive snapshot then close. |
+| `ignore_not_found` | `bool` | If true, unknown symbols are left out instead of ending the stream with `NOT_FOUND`. |
 
 ### Response Fields
 
@@ -120,8 +121,8 @@ elif response.HasField('update'):
 | `stats` | `InstrumentStats` | Market statistics |
 | `transact_time` | `Timestamp` | Server timestamp of update |
 | `book_hidden` | `bool` | If `True`, order book is hidden |
-| `price_scale` | `int64` | Decimal places for price (optional; wildcard subscriptions) |
-| `quantity_scale` | `int64` | Decimal places for quantity (optional; wildcard subscriptions) |
+| `price_scale` | `int64` | Price multiplier: divide the raw price by `price_scale` (optional; see [Market Data Stream](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md#shared-message-reference) for when it is set) |
+| `quantity_scale` | `int64` | Quantity multiplier: divide the raw quantity by `quantity_scale`, treating `0` as `1` (optional; same conditions as `price_scale`) |
 
 > [!TIP]
 >
@@ -197,7 +198,7 @@ REST equivalent: [`GET /v1/instruments/{symbol}/settlement`](https://docs.polyma
 
 ## Account Tiers
 
-Read the maker fee tier and the taker fee tier of an account. Requires the `read:accounts` scope and the existing [gRPC authentication](https://docs.polymarket.us/streaming-endpoints/authentication.md). No `x-participant-id` metadata is required.
+Read the maker fee tier and the taker fee tier of an account. Requires a bearer token with `read:accounts` scope. Include `x-participant-id` metadata with the participant ID, in the form `firms/YOUR_FIRM/users/YOUR_USER`. That participant must be authorized for the requested account. The metadata can be omitted if the access token's `participant_id` claim already selects that participant. See [gRPC authentication](https://docs.polymarket.us/streaming-endpoints/authentication.md).
 
 ### TierAPI
 
@@ -227,7 +228,7 @@ A missing or malformed account returns `InvalidArgument`. An account that the ca
 
 ### Python Usage
 
-Use the `channel` and the access `token` from the [gRPC overview](https://docs.polymarket.us/grpc-api/overview.md#authentication), and set `account` to the account to read. Send the token in the `authorization` metadata.
+Use the `channel` and the access `token` from the [gRPC overview](https://docs.polymarket.us/grpc-api/overview.md#authentication), set `account` to the account to read, and set `participant_id` to the participant ID. Send the token in the `authorization` metadata and the participant ID in the `x-participant-id` metadata.
 
 ```python theme={null}
 from polymarket.us.tier.v1 import (
@@ -235,7 +236,10 @@ from polymarket.us.tier.v1 import (
     tier_api_pb2_grpc,
 )
 
-metadata = [("authorization", f"Bearer {token}")]
+metadata = [
+    ("authorization", f"Bearer {token}"),
+    ("x-participant-id", participant_id),
+]
 
 stub = tier_api_pb2_grpc.TierAPIStub(channel)
 request = get_account_tiers_request_pb2.GetAccountTiersRequest(account=account)
@@ -244,7 +248,9 @@ response = stub.GetAccountTiers(request, metadata=metadata)
 print(response.maker_tier, response.taker_tier)
 ```
 
-REST equivalent: [`GET /v1/tier/account-tiers`](https://docs.polymarket.us/institutional/tier/overview), using the same token and scope.
+If you receive `403` or `PermissionDenied`, check that a participant is selected and is authorized for the requested account. Having `read:accounts` scope alone does not establish account access.
+
+REST equivalent: [`GET /v1/tier/account-tiers`](https://docs.polymarket.us/institutional/tier/overview), using the same token, scope, and participant selection.
 
 ***
 

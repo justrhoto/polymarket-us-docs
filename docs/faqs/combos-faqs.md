@@ -50,15 +50,7 @@ Occasionally a leg cannot resolve to Yes or No at all. The usual reasons are tha
 
 ### What happens to that leg?
 
-It settles at its last fair market price (LFMP). The leg is not removed from your combo. It is assigned a fair price, and your payout is multiplied by that price.
-
-### What is last fair market price?
-
-Last fair market price is the prevailing fair market price on the exchange at a specified moment in time, typically the moment an official announcement is made, such as a cancellation, walkover, or no-contest.
-
-### Who decides the price?
-
-That price is determined by the Settlement Committee. Its decisions are final.
+It settles at its last fair market price (LFMP). The leg is not removed from your combo. It is assigned a fair price, and your payout is multiplied by that price. See [Last Fair Market Price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md) for how that price is set.
 
 ### Can a leg at LFMP rescue a combo that already has a losing leg?
 

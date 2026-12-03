@@ -12,7 +12,7 @@
 | - | - | - |
 | `GET` | `/v1/tier/account-tiers` | Get the maker fee tier and the taker fee tier of an account |
 
-Requires a bearer token with `read:accounts` scope. No `x-participant-id` header is required. See [Authentication](https://docs.polymarket.us/trader-guide/authentication.md).
+Requires a bearer token with `read:accounts` scope. Include `x-participant-id` with the participant ID, in the form `firms/YOUR_FIRM/users/YOUR_USER`. That participant must be authorized for the requested account. The header can be omitted if the access token's `participant_id` claim already selects that participant. See [Authentication](https://docs.polymarket.us/trader-guide/authentication.md) and [Finding Your Participant ID](https://docs.polymarket.us/trader-guide/accounts-identity.md#finding-your-participant-id).
 
 ## Query Parameters
 
@@ -35,8 +35,11 @@ For the fee schedule and how tiers are set, see [Fee Schedule](https://docs.poly
 
 ```bash theme={null}
 curl 'https://api.prod.polymarketexchange.com/v1/tier/account-tiers?account=firms/YOUR_FIRM/accounts/YOUR_ACCOUNT' \
-  -H "Authorization: Bearer $ACCESS_TOKEN"
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "x-participant-id: $PARTICIPANT_ID"
 ```
+
+Set `PARTICIPANT_ID` to the participant ID, for example `firms/YOUR_FIRM/users/YOUR_USER`.
 
 Example response:
 
@@ -46,6 +49,10 @@ Example response:
   "takerTier": 2
 }
 ```
+
+## Troubleshooting
+
+If you receive `403` or `PermissionDenied`, check that a participant is selected and is authorized for the requested account. Having `read:accounts` scope alone does not establish account access.
 
 For gRPC, see [Account Tiers](https://docs.polymarket.us/streaming-endpoints/proto-reference.md#account-tiers).
 

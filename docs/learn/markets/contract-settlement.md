@@ -20,7 +20,7 @@ When a market resolves:
 
 Some markets include predefined settlement terms that differ from the standard \$1/\$0 structure. When alternative settlement applies, Polymarket Clearing follows the terms in the market's rules, shown under **Market Rules** on the market page.
 
-These terms determine how all positions are processed for that specific market.
+These terms determine how all positions are processed for that specific market. A common example is settlement at the [last fair market price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md) when an event cannot produce a result.
 
 ## Finality of Settlement
 

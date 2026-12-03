@@ -16,7 +16,7 @@ Market rules begin with the **resolution criteria**. The criteria describe the c
 
 * This market will resolve to Yes if the candidate wins the election.
 * If Team A wins, the market will resolve to "Team A".
-* If the game is canceled and not rescheduled before the market expires, this market will settle at the last fair market price.
+* If the game is canceled and not rescheduled before the market expires, this market will settle at the [last fair market price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md).
 
 ## Qualifying Requirements
 

@@ -90,6 +90,7 @@
 | [Market Clarification](docs/learn/markets/clarifications.md) | Learn how Polymarket US uses clarifications to explain market rules |
 | [Market Resolution](docs/learn/markets/market-resolution.md) | Learn how Polymarket US determines outcomes for event contracts |
 | [Market Settlement](docs/learn/markets/contract-settlement.md) | Learn how Polymarket US and Polymarket Clearing settle and finalize event contracts after resolution |
+| [Last Fair Market Price](docs/learn/markets/last-fair-market-price.md) | How a market settles when its event cannot produce a result |
 
 ### Trading / Basics
 
@@ -607,8 +608,7 @@
 
 | Page | Description |
 | --- | --- |
-| [Data Guide Overview](docs/data-guide/overview.md) | Connect to the Polymarket Exchange for read-only market data consumption |
-| [Onboarding](docs/data-guide/onboarding.md) | Get started with the Polymarket Exchange API |
+| [Data Guide Overview](docs/data-guide/overview.md) | Explore market data, reference information, and reports, and choose the right access method |
 | [Candlestick Data](docs/data-guide/candlestick-data.md) | Generate candlestick data for market analysis and charting |
 | [Market Data](docs/data-guide/market-data.md) | Access real-time and historical market data from the Polymarket Exchange |
 | [Reference Data](docs/data-guide/reference-data.md) | Query instruments, symbols, and metadata from the Polymarket Exchange |

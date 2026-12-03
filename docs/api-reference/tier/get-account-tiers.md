@@ -4,7 +4,7 @@
 
 # Get account tiers
 
-> Read the maker fee tier and the taker fee tier of an account. Requires a bearer token with read:accounts scope; no x-participant-id header is needed. Returns 400 when account is missing or is not a valid account name, and 403 when the caller is not permitted to trade the account, also for an account that does not exist.
+> Read the maker fee tier and the taker fee tier of an account. Requires a bearer token with `read:accounts` scope. Include `x-participant-id` with the participant ID, in the form `firms/YOUR_FIRM/users/YOUR_USER`. That participant must be authorized for the requested account. The header can be omitted if the access token's `participant_id` claim already selects that participant. Returns 400 when account is missing or is not a valid account name, and 403 when the caller is not permitted to trade the account, also for an account that does not exist. If you receive `403` or `PermissionDenied`, check that a participant is selected and is authorized for the requested account. Having `read:accounts` scope alone does not establish account access.
 
 
 
@@ -30,10 +30,16 @@ paths:
       summary: Get account tiers
       description: >-
         Read the maker fee tier and the taker fee tier of an account. Requires a
-        bearer token with read:accounts scope; no x-participant-id header is
-        needed. Returns 400 when account is missing or is not a valid account
-        name, and 403 when the caller is not permitted to trade the account,
-        also for an account that does not exist.
+        bearer token with `read:accounts` scope. Include `x-participant-id` with
+        the participant ID, in the form `firms/YOUR_FIRM/users/YOUR_USER`. That
+        participant must be authorized for the requested account. The header can
+        be omitted if the access token's `participant_id` claim already selects
+        that participant. Returns 400 when account is missing or is not a valid
+        account name, and 403 when the caller is not permitted to trade the
+        account, also for an account that does not exist. If you receive `403`
+        or `PermissionDenied`, check that a participant is selected and is
+        authorized for the requested account. Having `read:accounts` scope alone
+        does not establish account access.
       operationId: TierAPI_GetAccountTiers
       parameters:
         - name: account

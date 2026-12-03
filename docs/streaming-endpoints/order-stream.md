@@ -33,7 +33,7 @@ service OrderEntryAPI {
 
 > [!NOTE]
 >
-> Unlike the [market data stream](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md), `CreateOrderSubscription` does **not** have a 1000-symbol-per-stream cap. An empty `symbols` list is all symbols for the requested accounts. A market-data list over 1000 is rejected with `INVALID_ARGUMENT` (`at most 1000 symbols per subscription`), not `RESOURCE_EXHAUSTED`. How many streams to open: [Streaming Best Practices](https://docs.polymarket.us/streaming-endpoints/streaming-best-practices.md).
+> `CreateOrderSubscription` accepts `symbols=[]` for all symbols in the requested accounts and has no per-stream symbol cap. [`CreateMarketDataSubscription`](https://docs.polymarket.us/streaming-endpoints/market-data-stream) also accepts `symbols=[]`, for all single-leg instruments. Its [50,000-symbol limit](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md#symbol-limit) applies to explicit symbol lists; a longer list is rejected with `INVALID_ARGUMENT`. See [Streaming Best Practices](https://docs.polymarket.us/streaming-endpoints/streaming-best-practices.md) for connection guidance.
 
 ### Example Request
 
