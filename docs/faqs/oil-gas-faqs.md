@@ -76,8 +76,6 @@ The switches expected through December 2026, if Chainlink keeps that timing:
 
 | Market | Expiring contract | Last trading day | Stream switches to the next month (ET) |
 | - | - | - | - |
-| WTI | December 2026 | Friday, November 20 | Thursday, November 19, 6:00 PM |
-| Natural gas | December 2026 | Wednesday, November 25 | Tuesday, November 24, 6:00 PM |
 | WTI | January 2027 | Monday, December 21 | Sunday, December 20, 6:00 PM |
 | Natural gas | January 2027 | Tuesday, December 29 | Monday, December 28, 6:00 PM |
 
@@ -108,12 +106,10 @@ A full-close holiday removes the session that closes on that date: no window run
 | March 26, 2027 | Good Friday |
 | December 24, 2027 | Christmas Day (observed) |
 
-On an early-close day, the session that closes on that date ends at the early close. 15-minute and 1-hour windows end by the early close, and no daily window is listed for that session. Windows start again at 6:15 PM ET on the next evening the market reopens. That is the same evening after most early closes, and the Sunday after a Friday early close or when a full-close holiday follows, as on December 24, 2026. `asset_next_window_start` gives the exact time. For example, on Thanksgiving, November 26, 2026, the last 15-minute window runs from 2:15 to 2:30 PM ET and the last 1-hour window from 1:00 to 2:00 PM ET. Early closes scheduled today:
+On an early-close day, the session that closes on that date ends at the early close. 15-minute and 1-hour windows end by the early close, and no daily window is listed for that session. Windows start again at 6:15 PM ET on the next evening the market reopens. That is the same evening after most early closes, and the Sunday after a Friday early close or when a full-close holiday follows, as on December 24, 2026. `asset_next_window_start` gives the exact time. For example, on Christmas Eve, December 24, 2026, the last 15-minute window runs from 1:30 to 1:45 PM ET and the last 1-hour window from 12:00 to 1:00 PM ET. Early closes scheduled today:
 
 | Date | Holiday | Early close (ET) |
 | - | - | - |
-| November 26, 2026 | Thanksgiving | 2:30 PM |
-| November 27, 2026 | Day after Thanksgiving | 2:45 PM |
 | December 24, 2026 | Christmas Eve | 1:45 PM |
 | January 18, 2027 | Martin Luther King Day | 2:30 PM |
 | February 15, 2027 | Presidents' Day | 2:30 PM |
@@ -138,15 +134,18 @@ Every window carries the start of the next window of the same length: `asset_nex
 
 ### How do Up/Down markets work?
 
-Each window is its own market. A window opens for trading at its start time, not before. The open value is published as the "price to beat" (`price_to_beat` on the Institutional API, `assetPriceTerms.priceToBeat` on the Retail API) once Chainlink has published it, usually about a minute after the start, so for roughly the first minute a window trades without a confirmed price to beat. This is by design. At the end time, the close value is taken the same way. The long side of the contract pays \$1.00 when the close is greater than or equal to the open; otherwise the short side pays.
+Each window is its own market. A window opens for trading at its start time, not before. The open value is published as the "price to beat" (`price_to_beat` on the Institutional API, `assetPriceTerms.priceToBeat` on the Retail API) once Chainlink has published it, usually about a minute after the start, so for roughly the first minute a window trades without a confirmed price to beat. This is by design. A [pending price to beat](#what-is-the-pending-price-to-beat), for display only, usually shows in the meantime. At the end time, the close value is taken the same way. The long side of the contract pays \$1.00 when the close is greater than or equal to the open; otherwise the short side pays.
 
 15-minute windows are listed about 12 hours ahead and 1-hour windows about 24 hours ahead, so at most about 48 fifteen-minute and 24 hourly windows per market are listed at a time. There are fewer when the listing horizon reaches the daily break, the weekend or a holiday.
 
 ### What is the pending price to beat?
 
-A window can show a pending price to beat before the confirmed one arrives: `pending_price_to_beat` on the Institutional API and `assetPriceTerms.pendingPriceToBeat` on the Retail API. It is Chainlink's report for exactly the window start as the exchange received it, rounded like the price to beat, and it usually appears 1 to 2 seconds after the window opens.
+It is an early view of the open value, for display only. About 1 to 2 seconds after a window starts, the window usually shows a pending price to beat: the mid price in Chainlink's data stream for the exact start time, rounded like the price to beat. Usually about a minute later, the confirmed price to beat arrives and is shown in its place.
 
-It is for display only. It can be absent, for example when Chainlink has no report for exactly the window start. In rare cases it can differ from the confirmed price to beat, and the window settles only on the confirmed price to beat. Show the confirmed price to beat when it is present, else the pending value labelled as pending. On the Retail API the pending field returns to `null` once `priceToBeat` is set. On the Institutional API the key stays on the instrument.
+* **It can be absent.** If Chainlink has no report for the exact start time, no pending value shows, and the window waits for the confirmed price to beat.
+* **It can differ from the confirmed price to beat in rare cases.** The window always settles on the confirmed price to beat, never on the pending one.
+
+On the Institutional API it is `pending_price_to_beat`; on the Retail API it is `assetPriceTerms.pendingPriceToBeat`. When the confirmed value arrives, the Retail field returns to `null`, but the Institutional key stays on the instrument. Show the confirmed value whenever it is present.
 
 ### How do the daily windows work?
 

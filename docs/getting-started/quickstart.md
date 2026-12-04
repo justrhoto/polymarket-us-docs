@@ -52,10 +52,9 @@ Copy prompt
 >
 > **Now through EOY, get a 70% taker rebate and our lowest API pricing**
 >
-> Through December 31, 2026, all API taker trades will have:
+> Through December 31, 2026, API traders have access to:
 >
-> * **70% taker rebate.** 70% of the taker fees you pay on orders for straight trades placed through the API will be rebated back. Combo rebates are coming soon.
-> * **API standard 0.0695 taker fee.** API taker trades will be charged a standard fee: `0.0695 × contracts × price × (1 − price)`, no matter your recent volume.
+> * **70% taker rebate.** All API taker trades use the standard taker fee coefficient Θ = 0.0695 in both the [straight](https://docs.polymarket.us/fees.md#standard-trading) and [combo fee equation](https://docs.polymarket.us/fees.md#taker-fees). 70% of the taker fees you pay on all API taker trades (straight and combos) will be rebated back.
 
 ## Before you start
 

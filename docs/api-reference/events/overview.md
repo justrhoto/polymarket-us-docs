@@ -85,6 +85,21 @@ WTI and natural gas price events have the same shape as gold and silver events: 
 
 See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) for the Institutional fields and [Oil and Gas FAQs](https://docs.polymarket.us/faqs/oil-gas-faqs.md) for the trading hours.
 
+### Equity Index Event Fields
+
+USA500, USA100, USA30 and JAPAN225 price events have the same shape as gold and silver events: one market per window, no participants and no game state. Their prices are in index points, so every Amount in `markets[].assetPriceTerms` carries an empty `currency`.
+
+| Field | Description |
+| - | - |
+| `category` | `finance` |
+| `seriesSlug` | Index, family and cadence: `usa500-updown-15m`, `usa500-updown-1h`, `usa500-updown-1d`, `usa100-updown-15m`, `usa100-updown-1h`, `usa100-updown-1d`, `usa30-updown-15m`, `usa30-updown-1h`, `usa30-updown-1d`, `japan225-updown-15m`, `japan225-updown-1h`, `japan225-updown-1d` |
+| `title` | The index and cadence, e.g. `USA500 Up or Down 15m`, `JAPAN225 Up or Down Hourly`, `USA30 Up or Down Daily` |
+| `tags` | Taxonomy tags such as `equities`, `finance`, `indices`, `recurring`, `up-or-down`, the window (`15M`, `1H`, `daily`), the index (`usa500`, `usa100`, `usa30` or `japan225`), `hide-from-new`, and `daily-close` on daily windows |
+| `markets[].subtitle` | The window, e.g. `Nov 30, 9:45AM - 10:00AM` (ET) or, for a daily, `Dec 1, 4:00PM - Dec 2, 4:00PM`. JAPAN225 prints Tokyo time with a label, e.g. `Dec 1, 10:00AM - 11:00AM JST` |
+| `markets[].assetPriceTerms` | Typed terms of the window, with `asset.assetClass` `ASSET_CLASS_EQUITY`, `priceDecimals` `2` and an empty `currency` on every Amount; see [Asset Price Market Fields](https://docs.polymarket.us/api-reference/market/overview.md#asset-price-market-fields) |
+
+See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) for the Institutional fields and [Equity Index FAQs](https://docs.polymarket.us/faqs/equity-index-faqs.md) for the trading hours.
+
 ### Volume & Liquidity
 
 | Field | Description |

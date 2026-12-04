@@ -50,8 +50,8 @@ paths:
           description: >-
             Assets in canonical <class>:<symbol> form
             (gateway.types.v1.AssetId), e.g. crypto:btc, commodity:gold,
-            commodity:silver, commodity:wti or commodity:natgas. Repeat the
-            query parameter to request multiple, e.g.
+            commodity:silver, commodity:wti, commodity:natgas or equity:usa500.
+            Repeat the query parameter to request multiple, e.g.
             ?assets=crypto:btc&assets=commodity:gold. At most 10; duplicates are
             deduped server-side.
           in: query
@@ -139,7 +139,9 @@ components:
         currency:
           type: string
           example: USD
-          description: ISO 4217 currency code every candle price is quoted in
+          description: >-
+            ISO 4217 currency code every candle price is quoted in. Empty for an
+            equity asset, whose prices are in index points.
         bucket:
           $ref: '#/components/schemas/gateway.asset_prices.v1.AssetPriceBucket'
         from:
@@ -173,11 +175,11 @@ components:
           type: string
           example: btc
           description: >-
-            Lower-case symbol within the class, e.g. btc, gold or wti. Matches
-            [a-z0-9-], at most 64 characters.
+            Lower-case symbol within the class, e.g. btc, gold, wti or usa500.
+            Matches [a-z0-9-], at most 64 characters.
       description: >-
         Identifies one priced asset. The canonical string form is class:symbol,
-        e.g. crypto:btc, commodity:gold or commodity:natgas.
+        e.g. crypto:btc, commodity:gold, commodity:natgas or equity:usa500.
     gateway.asset_prices.v1.AssetPriceBucket:
       type: string
       enum:
@@ -256,6 +258,7 @@ components:
       enum:
         - ASSET_CLASS_CRYPTO
         - ASSET_CLASS_COMMODITY
+        - ASSET_CLASS_EQUITY
       description: AssetClass namespaces asset symbols.
 
 ````

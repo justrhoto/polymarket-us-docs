@@ -26,7 +26,18 @@ There are no 5-minute windows, and no Above/Below, Price Range or One-Touch mark
 
 Every window settles on Chainlink's spot price data streams: [XAU/USD](https://data.chain.link/streams/xau-usd-forexprice-streams) (`XAU/USD-Streams-ForexPrice`) for gold and [XAG/USD](https://data.chain.link/streams/xag-usd-forexprice-streams) (`XAG/USD-Streams-ForexPrice`) for silver. Prices on other venues have no effect on settlement.
 
-The open value is the spot value Chainlink publishes for the window's start time, and the close value is the spot value it publishes for the window's end time. Unlike the crypto markets, these are **single spot values, not 60-second averages**. Gold prices are rounded to the nearest cent (2 decimals) and silver prices to three decimal places, rounding half up.
+The open value is the spot value Chainlink publishes for the window's start time, and the close value is the spot value it publishes for the window's end time. Unlike the crypto markets, these are **single spot values, not 60-second averages**.
+
+### How are prices rounded?
+
+Each window states its rounding in its rules. On the Retail API it carries the same number of decimal places in `assetPriceTerms.priceDecimals`. The Institutional API has no decimals key for gold and silver. The exchange rounds the published spot value half up.
+
+| Market | Decimals | Rounding |
+| - | - | - |
+| Gold | 2 (nearest cent) | 0.005 rounds up to 0.01 |
+| Silver | 3 | 0.0005 rounds up to 0.001 |
+
+The decimals are the same on 15-minute, 1-hour and daily windows. Show and compare every price of a window at those decimals, so the price you see is the price that settles.
 
 ### How do ties work?
 
@@ -63,12 +74,10 @@ The exchange's trade-day roll at 5:00 PM ET applies as on every other market.
 
 A holiday removes the session that closes on that date: no window runs from 6:15 PM ET the evening before the holiday to 5:00 PM ET on the holiday. The 6:15 PM ET session on the holiday itself still lists, because it belongs to the next trading day. A Monday holiday therefore also removes the Sunday-evening session and that Sunday's daily window.
 
-Holiday closures scheduled today. This is the exchange's listing calendar for gold and silver. It can differ from Chainlink's [market hours](https://docs.chain.link/data-streams/market-hours), which can still publish prices on a date when no window is listed:
+This is the exchange's listing calendar for gold and silver. It can differ from Chainlink's [market hours](https://docs.chain.link/data-streams/market-hours), which can still publish prices on a date when no window is listed. Holiday closures scheduled today:
 
 | Date | Holiday |
 | - | - |
-| November 11, 2026 | Veterans' Day |
-| November 26, 2026 | Thanksgiving |
 | December 25, 2026 | Christmas Day |
 | January 1, 2027 | New Year's Day |
 | January 18, 2027 | Martin Luther King Day |
@@ -103,7 +112,7 @@ Each window is its own market. A window opens for trading at its start time, not
 
 It is an early view of the open value, for display only. About 1 to 2 seconds after a window starts, the window usually shows a pending price to beat: the spot value in Chainlink's data stream for the exact start time. Usually about a minute later, the confirmed price to beat arrives and is shown in its place.
 
-* **It can be missing.** If Chainlink has no report for the exact start time, no pending value shows, and the window waits for the confirmed price to beat.
+* **It can be absent.** If Chainlink has no report for the exact start time, no pending value shows, and the window waits for the confirmed price to beat.
 * **It can differ from the confirmed price to beat in rare cases.** The window always settles on the confirmed price to beat, never on the pending one.
 
 On the Institutional API it is `pending_price_to_beat`; on the Retail API it is `assetPriceTerms.pendingPriceToBeat`. When the confirmed value arrives, the Retail field returns to `null`, but the Institutional key stays on the instrument. Show the confirmed value whenever it is present.

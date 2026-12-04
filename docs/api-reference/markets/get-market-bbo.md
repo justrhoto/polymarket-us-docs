@@ -126,8 +126,10 @@ components:
           description: The amount as a decimal string.
         currency:
           type: string
-          description: The currency code
-      description: Represents a monetary amount with its currency.
+          description: >-
+            Currency code, such as USD. Empty for a price of an equity asset,
+            which is in index points.
+      description: Represents a decimal amount with its currency.
       required:
         - value
         - currency

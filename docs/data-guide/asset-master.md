@@ -111,6 +111,7 @@ Where descriptors vary by event type:
 * **Crypto**: `btc-updown-15m-2026-09-21-0015z` (one 15-minute window), `btc-above-day-2026-09-21` (one daily ladder)
 * **Gold and silver**: `gold-updown-15m-2026-10-22-1630z` (one 15-minute window), `silver-updown-1d-2026-10-22-2215z` (one daily window)
 * **Oil and gas**: `natgas-updown-15m-2026-11-15-2315z` (one 15-minute window), `wti-updown-1d-2026-11-15-2315z` (one daily window)
+* **Equity indices**: `usa500-updown-15m-2026-11-30-1445z` (one 15-minute window), `japan225-updown-1h-2026-12-01-0100z` (one 1-hour window, 10:00 to 11:00 JST), `usa500-updown-1d-2026-12-01-2100z` (one daily window, 4:00 PM ET to 4:00 PM ET on the next trading day)
 * **Culture**: `oscars-2027-03-28`
 
 **Metadata Fields:**
@@ -118,7 +119,7 @@ Where descriptors vary by event type:
 * `event_id` - Unique event identifier (e.g., `nfl-hou-mia-2025-12-16`)
 * `event_start_time` - Event start timestamp (UTC)
 * `event_category` - Category code (e.g., `SPR`, `POL`, `CRY`, `FIN`)
-* `event_subcategory` - Subcategory code (e.g., `football`, `soccer`, `BTC`, `COMMODITY`, `uspres`)
+* `event_subcategory` - Subcategory code (e.g., `football`, `soccer`, `BTC`, `COMMODITY`, `INDICES`, `uspres`)
 
 **Example:** Event `mls-atl-clt-2026-03-22` with multiple products applied:
 
@@ -147,7 +148,7 @@ Where descriptors vary by event type:
 * **POL**: uspres, ushse, usstate, ussen, intlpol, legislate, cabinet, fedagency, uscrt
 * **CRY**: the asset symbol, e.g. BTC
 * **CUL**: movies, music, tv, video, awd, people, entertain
-* **FIN**: indices, forex, treasuries, bankruptcy, corpaction, earnings, ipo, commod, COMMODITY. `COMMODITY` (upper case) is the code the gold and silver spot price contracts and the WTI and natural gas futures price contracts use; `commod` is the older code for other commodity markets
+* **FIN**: indices, forex, treasuries, bankruptcy, corpaction, earnings, ipo, commod, COMMODITY, INDICES. `COMMODITY` (upper case) is the code the gold and silver spot price contracts and the WTI and natural gas futures price contracts use; `commod` is the older code for other commodity markets. `INDICES` (upper case) is the code the USA500, USA100, USA30 and JAPAN225 index value contracts use
 * **CLI**: weather, climate, geological, health, space
 * **GEO**: namer, eur, apac, mena, latam, ssa, conflict, unitednat
 * **MAC**: growth, inflation, monetary, employment, fiscal
@@ -163,6 +164,7 @@ Where descriptors vary by event type:
 * **ncaa**: cfb, cbb
 * **BTC**: btc-updown-15m, btc-updown-1h, btc-strike-hourly, btc-strike-daily, btc-strike-weekly, btc-range-hourly, btc-range-daily, btc-range-weekly, btc-hit-monthly (hand-listed Bitcoin markets use `btc`)
 * **COMMODITY**: gold-updown-15m, gold-updown-1h, gold-updown-1d, silver-updown-15m, silver-updown-1h, silver-updown-1d, wti-updown-15m, wti-updown-1h, wti-updown-1d, natgas-updown-15m, natgas-updown-1h, natgas-updown-1d
+* **INDICES**: usa500-updown-15m, usa500-updown-1h, usa500-updown-1d, usa100-updown-15m, usa100-updown-1h, usa100-updown-1d, usa30-updown-15m, usa30-updown-1h, usa30-updown-1d, japan225-updown-15m, japan225-updown-1h, japan225-updown-1d
 * **uspres**: usp, prm, pres
 
 ## Product
@@ -197,6 +199,10 @@ Products are templates that define types of tradable outcomes. The same product 
 | Silver Spot Price | CPAGSP | Single (Binary) | `cpagsp-silver-updown-15m-2026-10-22-1630z` | Silver Up/Down windows on the Chainlink XAG/USD spot stream. Clearing symbol `CPAGSP-COMMODITY`. See [Metals Schema](https://docs.polymarket.us/trader-guide/metals-schema.md) |
 | WTI Crude Oil Futures Price | CPWTIF | Single (Binary) | `cpwtif-wti-updown-15m-2026-11-15-2315z` | WTI Up/Down windows on the Chainlink US Oil futures mid price stream. Clearing symbol `CPWTIF-COMMODITY`. See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) |
 | Natural Gas Futures Price | CPNGF | Single (Binary) | `cpngf-natgas-updown-15m-2026-11-15-2315z` | Natural gas Up/Down windows on the Chainlink Natural Gas futures mid price stream. Clearing symbol `CPNGF-COMMODITY`. See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) |
+| USA500 Market Hours Index Value | IVCUSFHMH | Single (Binary) | `ivcusfhmh-usa500-updown-15m-2026-11-30-1445z` | USA500 Up/Down windows on the Chainlink US500/USD regular-hours index price stream, in index points. Clearing symbol `IVCUSFHMH-INDICES`. See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) |
+| USA100 Market Hours Index Value | IVCUSOHMH | Single (Binary) | `ivcusohmh-usa100-updown-15m-2026-11-30-1445z` | USA100 Up/Down windows on the Chainlink US100/USD regular-hours index price stream, in index points. Clearing symbol `IVCUSOHMH-INDICES`. See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) |
+| USA30 Market Hours Index Value | IVCUSTMH | Single (Binary) | `ivcustmh-usa30-updown-15m-2026-11-30-1445z` | USA30 Up/Down windows on the Chainlink US30/USD regular-hours index price stream, in index points. Clearing symbol `IVCUSTMH-INDICES`. See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) |
+| JAPAN225 Market Hours Index Value | IVCNKMH | Single (Binary) | `ivcnkmh-japan225-updown-1h-2026-12-01-0100z` | JAPAN225 Up/Down windows on the Chainlink 225.JP/JPY index price stream, in index points and Tokyo time. Clearing symbol `IVCNKMH-INDICES`. See [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md) |
 
 ### Product Reusability
 

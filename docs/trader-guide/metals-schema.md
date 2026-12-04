@@ -8,11 +8,22 @@
 
 This page documents the strongly-typed fields on the instrument that identify a gold or silver price market (product codes `cpausp`, "Gold Spot Price Contracts", and `cpagsp`, "Silver Spot Price Contracts"). **Do not parse the instrument symbol or slug** — symbol formats are not part of the public contract and may change. Identify markets using the fields below.
 
-Every gold and silver market settles on Chainlink's spot price data streams for XAU/USD and XAG/USD, not on a spot venue and not on an average. The Retail API exposes the same terms as the typed `assetPriceTerms` object; see [Asset Price Market Fields](https://docs.polymarket.us/api-reference/market/overview.md#asset-price-market-fields). The markets mirror the crypto Up/Down windows described in [Crypto Schema](https://docs.polymarket.us/trader-guide/crypto-schema.md). The differences are: the price source (Chainlink spot streams, category `FIN` and subcategory `COMMODITY` instead of `CRY`), a single spot value at each boundary instead of a 60-second average, trading opens at the window start instead of about 90 seconds before, `price_to_beat` arrives about a minute after the open instead of a few seconds, a display-only `pending_price_to_beat` usually arrives 1 to 2 seconds after the open, a daily `1d` window, trading hours with `metals_next_window_start`, and the `metals_*` field names.
+Every gold and silver market settles on Chainlink's spot price data streams for XAU/USD and XAG/USD, not on a spot venue and not on an average. The Retail API exposes the same terms as the typed `assetPriceTerms` object; see [Asset Price Market Fields](https://docs.polymarket.us/api-reference/market/overview.md#asset-price-market-fields).
+
+The windows work like the crypto Up/Down windows in [Crypto Schema](https://docs.polymarket.us/trader-guide/crypto-schema.md). The differences are:
+
+* The price source: Chainlink spot streams, with category `FIN` and subcategory `COMMODITY` in place of `CRY`.
+* A single spot value at each boundary in place of a 60-second average.
+* Trading opens at the window start, not about 90 seconds before.
+* `price_to_beat` arrives about a minute after the open, not a few seconds.
+* A display-only `pending_price_to_beat` usually arrives 1 to 2 seconds after the open.
+* A daily `1d` window.
+* Trading hours, with `metals_next_window_start` for the next open.
+* The field names: `metals_*` in place of `crypto_*`.
 
 > [!NOTE]
 >
-> Gold and silver Up/Down windows are listed in production from October 22, 2026, as announced in the [changelog](https://docs.polymarket.us/changelog.md).
+> Gold and silver Up/Down windows are listed in production from October 22, 2026, as announced in the [changelog](https://docs.polymarket.us/changelog.md). For the rules, trading hours and holiday calendar, see [Gold and Silver FAQs](https://docs.polymarket.us/faqs/metals-faqs.md).
 
 ## Section 1: Common Identifying Fields
 
@@ -40,7 +51,7 @@ The following fields appear on every gold and silver instrument. Together they i
 | `interval_start` | `metadata` | String (unix seconds) | Start of the window. |
 | `interval_end` | `metadata` | String (unix seconds) | End of the window, i.e. the settlement instant. |
 | `price_to_beat` | `metadata` | String (decimal) | The open value: the spot value at `interval_start`, with 2 decimals for gold and 3 for silver. Absent for about the first minute of the window; see Up/Down in Section 2. Settlement uses only this value. |
-| `pending_price_to_beat` | `metadata` | String (decimal) | Display only. A pending open value, with the same decimals as `price_to_beat`. Usually stamped 1 to 2 seconds after `interval_start`. Can be absent, and in rare cases differs from `price_to_beat`. Prefer `price_to_beat` whenever it is present. See Up/Down in Section 2. |
+| `pending_price_to_beat` | `metadata` | String (decimal) | Display only. A pending open value, with the same decimals as `price_to_beat`. Usually stamped 1 to 2 seconds after `interval_start`. Can be absent, and in rare cases differs from `price_to_beat`. Prefer `price_to_beat` whenever it is present. See [Pending Price to Beat](#pending-price-to-beat). |
 | `metals_settlement_price` | `metadata` | String (decimal) | The close value the window settled on, with the same decimals. Absent until resolution. Read the instrument state for completion, not this field. |
 | `metals_next_window_start` | `metadata` | String (unix seconds) | Start of the next window of the same length that the trading hours allow. Equal to `interval_end` while the market stays open; later than `interval_end` when trading closes after this window. For a daily window it is the start of the next listed daily. Absent when no window fits in the search range. |
 
@@ -97,13 +108,17 @@ All windows share the same contract attributes as crypto Up/Down: tick size `0.0
 
 The window trades without a `price_to_beat` for about its first minute. This is by design: the open value does not exist until Chainlink publishes it. Re-read the instrument after `interval_start` rather than assuming the value at listing.
 
-To show an open value sooner, the window usually gets a `pending_price_to_beat` 1 to 2 seconds after `interval_start`. It is the spot value in the Chainlink data stream report for exactly `interval_start`, rounded half up to the same decimals as `price_to_beat`. It has no relation to the `PENDING` instrument state. It is for display only:
+### Pending Price to Beat
 
-* **It can be absent.** If Chainlink has no report for exactly `interval_start`, no pending value is stamped and the window waits for `price_to_beat`. It is also absent if `price_to_beat` is stamped first.
-* **It can differ from `price_to_beat` in rare cases.** Settlement uses only `price_to_beat`.
-* **It stays on the instrument after `price_to_beat` arrives.** It is stamped at most once per window and never changed.
+A window can carry `pending_price_to_beat` before `price_to_beat` arrives. It is the spot value in the Chainlink data stream report for exactly `interval_start`, rounded half up to the same decimals as `price_to_beat`. It is for display only:
 
-Show `price_to_beat` whenever it is present. Otherwise show `pending_price_to_beat`, labelled as pending. Otherwise show no open value.
+* It is written at most once, usually 1 to 2 seconds after the window starts, and only while `price_to_beat` is absent. It is never changed or removed, so it stays on the instrument next to `price_to_beat`.
+* It can be absent, for example when Chainlink has no report for exactly the window start.
+* In rare cases it can differ from `price_to_beat`. The window settles only on `price_to_beat`, the DataStore value.
+* Show `price_to_beat` when it is present, else `pending_price_to_beat` labelled as pending, else no open value.
+* The key has no relation to the `PENDING` instrument state.
+
+The Retail API shows it as `assetPriceTerms.pendingPriceToBeat`. That field is `null` again once `priceToBeat` is set.
 
 ***
 

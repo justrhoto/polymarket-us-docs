@@ -551,8 +551,9 @@ components:
           type: string
           description: >-
             Reference index the market settles on, e.g. BRTI. Empty on commodity
-            markets (gold, silver, WTI and natural gas), which settle on a
-            Chainlink data stream.
+            markets (gold, silver, WTI and natural gas) and equity index markets
+            (USA500, USA100, USA30 and JAPAN225), which settle on a Chainlink
+            data stream.
         horizon:
           type: string
           description: Supply-side horizon slug. Display and grouping only.
@@ -577,22 +578,23 @@ components:
             - $ref: '#/components/schemas/gateway.types.v1.NullableAmount'
           description: >-
             Null until stamped: a few seconds after windowStart on crypto, about
-            a minute after it on commodity markets. Null on every market that is
-            not UP_DOWN.
+            a minute after it on commodity and equity index markets. Null on
+            every market that is not UP_DOWN.
         pendingPriceToBeat:
           allOf:
             - $ref: '#/components/schemas/gateway.types.v1.NullableAmount'
           description: >-
             Display only. A pending open price on commodity
-            (ASSET_CLASS_COMMODITY) UP_DOWN markets: the Chainlink price for
-            exactly windowStart, with the same decimals as priceToBeat. Set only
-            while priceToBeat is null: usually from 1 to 2 seconds after
-            windowStart until priceToBeat is stamped, then null again. Stays
-            null when Chainlink has no report for exactly windowStart, on assets
-            where a pending price is not shown, on every crypto market and on
-            every market that is not UP_DOWN. In rare cases it differs from
-            priceToBeat, and the market settles only on priceToBeat. Show
-            priceToBeat when it is set, else this value labelled as pending.
+            (ASSET_CLASS_COMMODITY) and equity index (ASSET_CLASS_EQUITY)
+            UP_DOWN markets: the Chainlink price for exactly windowStart, with
+            the same decimals as priceToBeat. Set only while priceToBeat is
+            null: usually from 1 to 2 seconds after windowStart until
+            priceToBeat is stamped, then null again. Stays null when Chainlink
+            has no report for exactly windowStart, on assets where a pending
+            price is not shown, on every crypto market and on every market that
+            is not UP_DOWN. In rare cases it differs from priceToBeat, and the
+            market settles only on priceToBeat. Show priceToBeat when it is set,
+            else this value labelled as pending.
         strike:
           allOf:
             - $ref: '#/components/schemas/gateway.types.v1.NullableAmount'
@@ -624,22 +626,23 @@ components:
           format: int32
           description: >-
             Decimal places every price of the market carries, e.g. 2 for BTC,
-            gold and WTI, 3 for silver, 4 for natural gas. Always read this
-            field: it can differ between assets, between market types of one
-            asset (for example 4 for SOL Up/Down), and between windows of one
-            asset, because a window keeps the decimals it was listed with. Show
-            prices at exactly this many places.
+            gold, WTI and the equity indices, 3 for silver, 4 for natural gas.
+            Always read this field: it can differ between assets, between market
+            types of one asset (for example 4 for SOL Up/Down), and between
+            windows of one asset, because a window keeps the decimals it was
+            listed with. Show prices at exactly this many places.
         assetName:
           type: string
           description: >-
             Display name of the asset, e.g. Gold, WTI or Natural Gas. Empty when
-            the asset has none: show the symbol.
+            the asset has none, as crypto and the equity indices: show the
+            symbol.
         priceUnit:
           type: string
           description: >-
             Unit one price is quoted per, e.g. oz for gold and silver, bbl for
             WTI, MMBtu for natural gas. Empty when the asset needs no unit, as
-            crypto.
+            crypto and the equity indices, which are in index points.
         nextWindowStart:
           type: string
           format: date-time
@@ -647,9 +650,10 @@ components:
           description: >-
             Start of the next window of this market's length that the asset's
             trading hours allow. Equals windowEnd on crypto windows. On
-            commodity markets it is later than windowEnd when trading closes
-            after this window (the daily break, the weekend or a holiday). Null
-            when unknown.
+            commodity and equity index markets it is later than windowEnd when
+            trading closes after this window (the daily break, the session
+            close, the Tokyo lunch break, the weekend or a holiday). Null when
+            unknown.
         contractMonth:
           type: string
           description: >-
@@ -662,7 +666,8 @@ components:
       description: >-
         Terms of a market settled against an external reference (index) price.
         Fields a market type does not use are null, never zero-filled. Prices
-        are decimal strings exactly as the supply side stamped them.
+        are decimal strings exactly as the supply side stamped them. An equity
+        asset quotes every price in index points, with an empty currency.
       nullable: true
     gateway.market.v1.SportsMarketType:
       type: string
@@ -776,8 +781,10 @@ components:
           description: The amount as a decimal string.
         currency:
           type: string
-          description: The currency code
-      description: Represents a monetary amount with its currency.
+          description: >-
+            Currency code, such as USD. Empty for a price of an equity asset,
+            which is in index points.
+      description: Represents a decimal amount with its currency.
       required:
         - value
         - currency
@@ -875,11 +882,11 @@ components:
           type: string
           example: btc
           description: >-
-            Lower-case symbol within the class, e.g. btc, gold or wti. Matches
-            [a-z0-9-], at most 64 characters.
+            Lower-case symbol within the class, e.g. btc, gold, wti or usa500.
+            Matches [a-z0-9-], at most 64 characters.
       description: >-
         Identifies one priced asset. The canonical string form is class:symbol,
-        e.g. crypto:btc, commodity:gold or commodity:natgas.
+        e.g. crypto:btc, commodity:gold, commodity:natgas or equity:usa500.
     gateway.types.v1.NullableAmount:
       type: object
       properties:
@@ -890,8 +897,10 @@ components:
           description: The amount as a decimal string.
         currency:
           type: string
-          description: The currency code
-      description: Represents a monetary amount with its currency.
+          description: >-
+            Currency code, such as USD. Empty for a price of an equity asset,
+            which is in index points.
+      description: Represents a decimal amount with its currency.
       required:
         - value
         - currency
@@ -1024,6 +1033,7 @@ components:
       enum:
         - ASSET_CLASS_CRYPTO
         - ASSET_CLASS_COMMODITY
+        - ASSET_CLASS_EQUITY
       description: AssetClass namespaces asset symbols.
     gateway.hubs.v1.HubStatus:
       type: string

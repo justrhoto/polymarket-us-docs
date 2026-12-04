@@ -239,7 +239,7 @@ The series are `gold-updown-15m`, `gold-updown-1h`, `gold-updown-1d`, `silver-up
 
 > [!NOTE]
 >
-> `/v1/refdata/instruments` serves a cached copy of each instrument. Metadata that is written after an instrument is listed, such as `price_to_beat`, `pending_price_to_beat` (commodity windows only) and the settlement price fields on crypto and commodity Up/Down windows, can take up to an hour to appear in its response. Read the final settlement from [`GET /v1/instruments/{symbol}/settlement`](https://docs.polymarket.us/institutional/settlement/overview), which reads the exchange live, and fresh prices to beat from the Retail market endpoints (`assetPriceTerms.priceToBeat` and `assetPriceTerms.pendingPriceToBeat`).
+> `/v1/refdata/instruments` serves a cached copy of each instrument. Metadata that is written after an instrument is listed, such as `price_to_beat`, `pending_price_to_beat` (commodity and equity index windows only) and the settlement price fields on crypto, commodity and equity index Up/Down windows, can take up to an hour to appear in its response. Read the final settlement from [`GET /v1/instruments/{symbol}/settlement`](https://docs.polymarket.us/institutional/settlement/overview), which reads the exchange live, and fresh prices to beat from the Retail market endpoints (`assetPriceTerms.priceToBeat` and `assetPriceTerms.pendingPriceToBeat`).
 
 ### Filtering Oil and Gas Instruments
 
@@ -259,6 +259,25 @@ curl -X POST "https://api.preprod.polymarketexchange.com/v1/refdata/instruments"
 ```
 
 The series are `wti-updown-15m`, `wti-updown-1h`, `wti-updown-1d`, `natgas-updown-15m`, `natgas-updown-1h` and `natgas-updown-1d`. Identify each instrument from its `asset_market_type` metadata, and read its decimals from `asset_price_decimals`; see [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md). The cache note above applies to these instruments too: `price_to_beat`, `pending_price_to_beat`, `asset_contract_month` and `asset_settlement_price` can take up to an hour to appear in this response.
+
+### Filtering Equity Index Instruments
+
+USA500, USA100, USA30 and JAPAN225 instruments use category `FIN` and subcategory `INDICES`, with one clearing symbol per index: `IVCUSFHMH-INDICES` for USA500, `IVCUSOHMH-INDICES` for USA100, `IVCUSTMH-INDICES` for USA30 and `IVCNKMH-INDICES` for JAPAN225. Filter by clearing symbol and series to get one index and one window length, e.g. every 15-minute USA500 window:
+
+```bash theme={null}
+curl -X POST "https://api.preprod.polymarketexchange.com/v1/refdata/instruments" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "eventCategory": "FIN",
+    "clearingSym": "IVCUSFHMH-INDICES",
+    "eventSeries": "usa500-updown-15m",
+    "states": ["INSTRUMENT_STATE_OPEN"],
+    "pageSize": 1000
+  }'
+```
+
+The series are `usa500-updown-15m`, `usa500-updown-1h`, `usa500-updown-1d`, `usa100-updown-15m`, `usa100-updown-1h`, `usa100-updown-1d`, `usa30-updown-15m`, `usa30-updown-1h`, `usa30-updown-1d`, `japan225-updown-15m`, `japan225-updown-1h` and `japan225-updown-1d`. Identify each instrument from its `asset_market_type` and `asset_class` (`equity`) metadata, and read its decimals from `asset_price_decimals`; see [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md). The prices are in index points, not in a currency. The cache note above applies to these instruments too: `price_to_beat`, `pending_price_to_beat` and `asset_settlement_price` can take up to an hour to appear in this response.
 
 ### Combining Filters
 

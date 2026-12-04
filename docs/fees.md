@@ -10,11 +10,10 @@
 >
 > **70% taker rebates for API traders**
 >
-> Starting at 12:01 AM ET on Saturday, November 21, 2026, all taker trades placed through the Polymarket US API will be charged a standard taker fee coefficient of **0.0695** and receive a **70% rebate on those fees**. The program will run through December 31, 2026. **Tiered maker rebates will continue to be based on gross fee paid, not as a percentage of the post-rebate fee.**
+> Starting at 12:01 AM ET on Saturday, November 21, 2026, all taker trades placed through the Polymarket US API (straight and combos) will be charged a standard taker fee coefficient of **0.0695** and receive a **70% rebate on those fees**.
 >
-> * **70% taker rebate.** 70% of the taker fees you pay on orders for straight trades placed through the API will be rebated back. Combo rebates are coming soon.
-> * **Maker rebates still apply.** When your resting order is filled, you continue to earn a tiered rebate up to \~15% of the standard fee on that fill. More on tiered rebates [here](#maker-rebate-tiers).
-> * **API standard 0.0695 taker fee.** API taker trades will be charged a standard fee: `0.0695 × contracts × price × (1 − price)`, no matter your recent volume. Taker fee tiers for app and web traders are in the [table below](#taker-fee-tiers).
+> * **70% taker rebate.** All API taker trades use the standard taker fee coefficient Θ = 0.0695 in both the [straight](#standard-trading) and [combo fee equation](#taker-fees). 70% of the taker fees you pay on all API taker trades (straight and combos) will be rebated back.
+> * **Maker rebates still apply on straights.** When your resting order on a straight is filled, you continue to earn a tiered rebate up to \~15% of the standard fee on that fill. Combo fills do not earn maker rebates. More on tiered rebates [here](#maker-rebate-tiers).
 > * **Runs through December 31, 2026.** We intend to extend the program based on how it performs.
 
 > [!NOTE]
@@ -93,7 +92,7 @@ Maker rebates apply to standard trades and are credited at the fill. Combo fills
 
 #### Taker rebate tiers
 
-Taker rebates are a percentage of the taker fees you paid, including combo taker fees, and are paid weekly. Your taker rebate tier is set by your qualifying taker volume. See [How tiers are set](#how-tiers-are-set) for the calculation window.
+Taker rebates are a percentage of the taker fees you paid, including combo taker fees, and are paid daily. This includes the 70% API taker rebate. Your taker rebate tier is set by your qualifying taker volume. See [How tiers are set](#how-tiers-are-set) for the calculation window.
 
 | Taker tier | Qualifying taker volume | % Taker fee rebate |
 | - | - | - |
@@ -108,10 +107,10 @@ Taker rebates are a percentage of the taker fees you paid, including combo taker
 
 * Rebate tiers use volume over the preceding 30 completed calendar days in Eastern Time (ET), excluding the current day. Tiers are set daily at 12:00 AM ET and apply until the next midnight.
 * Maker rebate and taker rebate tiers are numbered and set independently. Your maker rebate tier (Tier 1 to Tier 4) uses maker volume only and your taker rebate tier (Tier 1 to Tier 6) uses taker volume only.
-* All complementary programs, including accelerations and overrides, continue to apply. Taker rebates are paid weekly.
+* All complementary programs, including accelerations and overrides, continue to apply. Taker rebates are paid daily.
 * **Accelerated Tier Placement**: A Participant may provide verifiable proof of their trailing-30-day notional trading volume on another prediction market and be assigned to the rebate tier corresponding to that volume.
 
-For example, qualifying taker volume of \$9.8 million for Monday gives a 5% rebate on Monday's taker fees. Qualifying taker volume of \$10.2 million for Tuesday gives a 10% rebate on Tuesday's taker fees. Each day uses its own tier; rebates are still paid weekly.
+For example, qualifying taker volume of \$9.8 million for Monday gives a 5% rebate on Monday's taker fees. Qualifying taker volume of \$10.2 million for Tuesday gives a 10% rebate on Tuesday's taker fees. Each day uses its own tier; rebates are paid daily.
 
 #### How volume is measured
 
@@ -337,7 +336,7 @@ Fee = C × p × [Θ × (1 - p) + 0.06 × (1 - p)^4]
 * **`p`** is the combo execution price in decimal dollars.
 * The curve applies to the combo execution as a whole, not separately to its component legs.
 
-Combo fills carry no maker rebate. A participant's taker rebate percentage is applied to the actual combo taker fee collected. Taker rebate tiers and payout cadence are unchanged.
+Combo fills carry no maker rebate. A participant's taker rebate percentage is applied to the actual combo taker fee collected. Combo taker rebates follow the same daily payout schedule.
 
 ### Combo Fee Schedule by Price
 

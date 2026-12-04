@@ -53,7 +53,7 @@ For example, a \$10.00 cash RFQ quoted to buy at `0.1296` sizes to 69.54 contrac
 
 69.55 contracts would cost more than \$10.00.
 
-Use the `buyQtyDecimal` and `sellQtyDecimal` reported on the quote instead of recomputing them. The fee actually charged is reported per fill in `commission_notional_collected`. [Taker rebates](https://docs.polymarket.us/fees.md#taker-rebate-tiers-from-october-19) are paid weekly and do not change the fee charged on the fill.
+Use the `buyQtyDecimal` and `sellQtyDecimal` reported on the quote instead of recomputing them. The fee actually charged is reported per fill in `commission_notional_collected`. [Taker rebates](https://docs.polymarket.us/fees.md#taker-rebate-tiers) are paid daily and do not change the fee charged on the fill.
 
 ## RFQ Orders on Drop Copy
 

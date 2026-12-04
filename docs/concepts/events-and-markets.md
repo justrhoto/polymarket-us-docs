@@ -41,7 +41,7 @@ Series: NFL 2025-26 Season
         └── Market: Total points over 47.5 (total)
 ```
 
-## Crypto, metals, oil and gas price markets
+## Crypto, metals, oil and gas, and equity index price markets
 
 Crypto price markets follow the same three levels, but the event is a time window or an expiry rather than a game. A series groups one asset, one market family and one cadence (for example `btc-updown-15m`); an Up/Down event holds a single market for one window, while an Above/Below or Price Range event holds one market per strike or bucket, all expiring at the same instant.
 
@@ -67,6 +67,14 @@ WTI and natural gas price markets use the same shape as gold and silver. A serie
 Series: natgas-updown-15m
   └── Event: natgas-updown-15m-2026-11-15-2315z (6:15 PM to 6:30 PM ET)
         └── Market: Natural Gas Up or Down 15m
+```
+
+USA500, USA100, USA30 and JAPAN225 price markets use the same shape. A series groups one index and one window length (for example `usa500-updown-15m`, `japan225-updown-1h`, `usa30-updown-1d`), and each event holds a single market for one window. 15-minute and 1-hour windows are listed only inside the regular session of each index's stock exchange: from 9:45 AM to 4:00 PM ET for USA500, USA100 and USA30, and from 9:15 to 11:30 and 12:45 to 15:15 Tokyo time for JAPAN225. Daily windows run from one trading day's close to the next. Their prices are in index points; see [Equity Index FAQs](https://docs.polymarket.us/faqs/equity-index-faqs.md).
+
+```
+Series: usa500-updown-15m
+  └── Event: usa500-updown-15m-2026-11-30-1445z (9:45 AM to 10:00 AM ET)
+        └── Market: USA500 Up or Down 15m
 ```
 
 Each market carries a typed `assetPriceTerms` object with the window, strike or range bounds, the reference price to beat and, once settled, the settlement price. See [Asset Price Market Fields](https://docs.polymarket.us/api-reference/market/overview.md#asset-price-market-fields).

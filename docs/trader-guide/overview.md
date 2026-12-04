@@ -66,7 +66,7 @@ Choose the right protocol for your use case:
 
 ### Schema
 
-Strongly-typed instrument fields for safely identifying sports, crypto, metals, oil and gas price markets without parsing symbols or slugs.
+Strongly-typed instrument fields for safely identifying sports, crypto, metals, oil and gas, and equity index price markets without parsing symbols or slugs.
 
 > [card] [Sports Schema](https://docs.polymarket.us/trader-guide/sports-schema.md)
 >
@@ -82,7 +82,7 @@ Strongly-typed instrument fields for safely identifying sports, crypto, metals, 
 
 > [card] [Asset Up/Down Schema](https://docs.polymarket.us/trader-guide/asset-updown-schema.md)
 >
-> Identify WTI and natural gas price markets via instrument metadata
+> Identify WTI, natural gas and equity index price markets via instrument metadata
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

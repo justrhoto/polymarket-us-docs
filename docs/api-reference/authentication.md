@@ -10,10 +10,10 @@
 >
 > **Now through EOY, get a 70% taker rebate and our lowest API pricing**
 >
-> Through December 31, 2026, get a 70% rebate back on taker fees and our lowest taker pricing on Polymarket US via API - no minimum volume required. Offer applies to straight trades, with combos coming soon.
+> Through December 31, 2026, get a 70% rebate back on taker fees and our lowest taker pricing on Polymarket US via API - no minimum volume required. The taker rebate applies to all API taker trades (straight and combos).
 >
-> * **0.0695 taker coefficient.** Fee before rebate = `0.0695 × contracts × price × (1 − price)`
-> * **Maker rebates still apply.** Filled resting orders earn tiered rebates of up to about 15% of the standard fee. We calculate maker rebates using the gross fee before the taker rebate.
+> * **70% taker rebate.** All API taker trades use the standard taker fee coefficient Θ = 0.0695 in both the [straight](https://docs.polymarket.us/fees.md#standard-trading) and [combo fee equation](https://docs.polymarket.us/fees.md#taker-fees). 70% of the taker fees you pay on all API taker trades (straight and combos) will be rebated back.
+> * **Maker rebates still apply on straights.** When your resting order on a straight is filled, you continue to earn a tiered rebate up to \~15% of the standard fee on that fill. Combo fills do not earn maker rebates. More on tiered rebates [here](https://docs.polymarket.us/fees.md).
 
 Authenticated endpoints - trading, portfolio, and WebSocket - require an API key. Public endpoints like market data and events don't need one.
 
