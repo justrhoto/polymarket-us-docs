@@ -24,8 +24,8 @@ Requires a bearer token with `read:accounts` scope. Include `x-participant-id` w
 
 | Field | Description |
 | - | - |
-| `makerTier` | Maker fee tier of the account, from 1 to 9. Tier 1 is the default tier. |
-| `takerTier` | Taker fee tier of the account, from 1 to 9. Tier 1 is the default tier. |
+| `makerTier` | Maker fee tier of the account, from 1 to 4. Tier 1 is the default tier. |
+| `takerTier` | Taker fee tier of the account, from 1 to 4. Tier 1 is the default tier. |
 
 The caller must be permitted to trade the account. Otherwise the call returns `403`, also for an account that does not exist. A missing or malformed `account` returns `400`.
 

@@ -223,8 +223,8 @@ A missing or malformed account returns `InvalidArgument`. An account that the ca
 
 | Field | Type | Description |
 | - | - | - |
-| `maker_tier` | `uint32` | Maker fee tier of the account, from 1 to 9. Tier 1 is the default tier. |
-| `taker_tier` | `uint32` | Taker fee tier of the account, from 1 to 9. Tier 1 is the default tier. |
+| `maker_tier` | `uint32` | Maker fee tier of the account, from 1 to 4. Tier 1 is the default tier. |
+| `taker_tier` | `uint32` | Taker fee tier of the account, from 1 to 4. Tier 1 is the default tier. |
 
 ### Python Usage
 

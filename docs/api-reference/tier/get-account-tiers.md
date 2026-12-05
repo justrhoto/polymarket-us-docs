@@ -67,13 +67,13 @@ components:
           type: integer
           format: int64
           description: >-
-            Maker fee tier of the account, from 1 to 9. Tier 1 is the default
+            Maker fee tier of the account, from 1 to 4. Tier 1 is the default
             tier.
         takerTier:
           type: integer
           format: int64
           description: >-
-            Taker fee tier of the account, from 1 to 9. Tier 1 is the default
+            Taker fee tier of the account, from 1 to 4. Tier 1 is the default
             tier.
   securitySchemes:
     bearerAuth:
