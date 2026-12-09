@@ -153,7 +153,7 @@ The window trades without a `price_to_beat` for about its first minute. This is 
 | Lifecycle | As for WTI and natural gas, without `asset_contract_month`: created `PENDING` and held `CLOSED` until the window starts, `pending_price_to_beat` about 1 to 2 seconds after the open, `price_to_beat` once Chainlink has written the opening value to its DataStore (usually about a minute after the open), last trade at the close, and `asset_settlement_price` at resolution. A window whose value is missing is held, never settled on a fallback value; see [Equity Index FAQs](https://docs.polymarket.us/faqs/equity-index-faqs.md). |
 | Structure | One instrument per event. `outcome_strike` is `"0.0"`; both `interval_start` and `interval_end` are set. |
 
-Each index window's `instrument_rules` names the stream, the two instants and the rounding, says that the value is in index points and is not the index administrator's official level, and links the product terms: `IVCUSFHMH.pdf` (USA500), `IVCUSOHMH.pdf` (USA100), `IVCUSTMH.pdf` (USA30) or `IVCNKMH.pdf` (JAPAN225) at `https://polymarketexchange.com/files/product-terms/`. USA100 rules add a third paragraph, a non-affiliation disclaimer, quoted in [Equity Index FAQs](https://docs.polymarket.us/faqs/equity-index-faqs.md#how-are-equity-index-contracts-settled).
+Each index window's `instrument_rules` names the stream, the two instants and the rounding, says that the value is in index points and is not the index administrator's official level, and links the product terms: `IVCUSFHMH.pdf` (USA500), `IVCUSOHMH.pdf` (USA100), `IVCUSTMH.pdf` (USA30) or `IVCNKMH.pdf` (JAPAN225) at `https://polymarketexchange.com/files/product-terms/`.
 
 ### Pending Price to Beat
 

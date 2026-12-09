@@ -41,9 +41,7 @@ The open value is the value in the stream's mid field for the window's exact sta
 
 Chainlink's data provider calculates each value from the prices of the stocks in the index. **It is not the official level published by the index's administrator, including its official opening or closing level.** Only values published while the stream marks the market as open count. Values from other sources have no effect on settlement.
 
-Each window's rules state these terms in two paragraphs and link the product terms: [USA500](https://polymarketexchange.com/files/product-terms/IVCUSFHMH.pdf), [USA100](https://polymarketexchange.com/files/product-terms/IVCUSOHMH.pdf), [USA30](https://polymarketexchange.com/files/product-terms/IVCUSTMH.pdf) and [JAPAN225](https://polymarketexchange.com/files/product-terms/IVCNKMH.pdf). JAPAN225 rules state every time in Tokyo time (JST). USA100 rules end with a third paragraph:
-
-> QCX LLC d/b/a Polymarket US is not affiliated with, and has no ownership interest in or control over, any of the Sources referenced herein. Polymarket US is not affiliated with Nasdaq and neither Nasdaq nor any of its affiliates sponsor or endorse Polymarket US or its products in any way. Neither this Contract, nor any other Contract on Polymarket US, is sponsored, endorsed, sold or promoted by Nasdaq.
+Each window's rules state these terms and link the product terms: [USA500](https://polymarketexchange.com/files/product-terms/IVCUSFHMH.pdf), [USA100](https://polymarketexchange.com/files/product-terms/IVCUSOHMH.pdf), [USA30](https://polymarketexchange.com/files/product-terms/IVCUSTMH.pdf) and [JAPAN225](https://polymarketexchange.com/files/product-terms/IVCNKMH.pdf). JAPAN225 rules state every time in Tokyo time (JST).
 
 ### What unit are the values in?
 

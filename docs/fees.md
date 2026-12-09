@@ -14,11 +14,19 @@
 >
 > * **70% taker rebate.** All API taker trades use the standard taker fee coefficient Θ = 0.0695 in both the [straight](#standard-trading) and [combo fee equation](#taker-fees). 70% of the taker fees you pay on all API taker trades (straight and combos) will be rebated back.
 > * **Maker rebates still apply on straights.** When your resting order on a straight is filled, you continue to earn a tiered rebate up to \~15% of the standard fee on that fill. Combo fills do not earn maker rebates. More on tiered rebates [here](#maker-rebate-tiers).
-> * **Runs through December 31, 2026.** We intend to extend the program based on how it performs.
+> * **Runs through December 31, 2026.**
 
 > [!NOTE]
 >
-> Effective exchange-wide from 09:45 PM ET, Wednesday, November 25, 2026.
+> **Upcoming combo taker fee change: 1:00 PM ET on Thursday, December 10, 2026**
+>
+> The [combo taker fee](#combo-taker-fees) adds one term:
+>
+> `0.60 × p^8 × C × p × (1 - p)`
+>
+> * `p` is the combo trade price (0.90 for 90¢) and `C` is the number of contracts.
+> * It applies to every combo taker fill, buy or sell, at every taker tier.
+> * Until then, the current combo fees below stay in effect.
 
 ## Taker fee rates
 
@@ -323,6 +331,10 @@ Fee = 0.03 × C × p × (1 - p)
 For example, 100 contracts filled at \$0.10 incur a maker fee of `0.03 × 100 × 0.10 × 0.90` = **\$0.27**.
 
 ### Taker Fees
+
+> [!NOTE]
+>
+> From **1:00 PM ET on Thursday, December 10, 2026**, the combo taker fee adds one term: `0.60 × p^8 × C × p × (1 - p)`. See the [upcoming change notice](#upcoming-combo-taker-fee-change). The formula, table and examples below apply until then.
 
 The combo taker fee is:
 
