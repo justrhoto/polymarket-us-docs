@@ -12,6 +12,12 @@ New Exchange and Clearing notices, each tagged and linked to its PDF on polymark
 
 * Add the feed to any RSS reader: `https://docs.polymarket.us/notices-and-filings/rss.xml`
 
+**December 9, 2026**
+
+[Modifications to the Sequential Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Sequential%20Incentive%20Program%20\(2026.12.09\).pdf)
+
+[Modifications to the Deposit Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Deposit%20Incentive%20Program%20\(2026.12.09\).pdf)
+
 **December 3, 2026**
 
 **Clearing**
@@ -21,6 +27,10 @@ New Exchange and Clearing notices, each tagged and linked to its PDF on polymark
 **Exchange**
 
 [Liquidity Provider Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Liquidity%20Provider%20Program%20\(2026.12.03\).pdf)
+
+**Exchange**
+
+[Amendment Liquidity Provider Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amendment%20Liquidity%20Provider%20Program%20\(2026.12.03\).pdf)
 
 **December 2, 2026**
 

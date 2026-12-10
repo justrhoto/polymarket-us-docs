@@ -8,25 +8,33 @@
 
 You can withdraw your cash balance in the app to:
 
-* Debit card
+* Debit cards
 * Bank transfer (ACH)
-* Apple Pay (iPhone, if you've deposited with Apple Pay)
-* PayPal or Venmo (an account you've deposited with)
-* USDC to a crypto wallet (iPhone, where available)
+* Apple Pay
+* PayPal
+* Venmo
+* USDC to a crypto wallet
 
 Wire withdrawals aren't available in the app. Contact support if you need one.
 
-Here's how card, bank, and wire withdrawals compare:
+Withdrawals have to go to an account in your name.
 
-| Withdrawal Method | Typical Arrival | Best For | Notes |
-| - | - | - | - |
-| Debit Card | 3–4 business days | Small withdrawals | Funds return to the same card used for deposit |
-| Bank Transfer (ACH) | 3–4 business days | Medium withdrawals | Funds return to the same bank account used for deposit |
-| Wire Transfer | 1 business day | Large withdrawals | Not available in the app; contact support |
+To withdraw to PayPal or Venmo, you'll first need a completed deposit from that same account. Until then it won't be available as a withdrawal option.
+
+There's no fee to withdraw. Most deposits can be withdrawn right away, but some deposits need to clear first, usually within 1–3 business days.
+
+## When Your Withdrawal Arrives
+
+* **Bank transfer (ACH):** usually 1–3 business days.
+* **Debit card:** usually within minutes.
+* **Apple Pay:** usually within minutes.
+* **PayPal and Venmo:** usually within minutes.
+* **USDC:** usually within minutes.
+* **Wire:** contact support.
 
 > [!NOTE]
 >
-> Withdrawals are only available for deposits that have **fully cleared**, which typically takes 3–4 business days. This includes instant buying power and any proceeds from trading activity tied to that deposit.
+> All withdrawals are subject to review.
 
 ***
 
@@ -46,11 +54,7 @@ Tap **Send to** to open your payout methods. If you haven't picked one yet, tap 
 
 **4. Choose withdrawal method**
 
-Choose where to send your funds, such as your debit card, bank account (ACH), Apple Pay, PayPal, or Venmo.
-
-> [!NOTE]
->
-> Withdrawals must return to the **original funding source** used for deposit. This ensures accurate fund routing.
+Choose where to send your funds, such as your debit card, bank account (ACH), Apple Pay, PayPal, Venmo, or a crypto wallet (USDC).
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

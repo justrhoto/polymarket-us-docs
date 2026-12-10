@@ -18,7 +18,7 @@
 
 > [!NOTE]
 >
-> **Upcoming combo taker fee change: 1:00 PM ET on Thursday, December 10, 2026**
+> **Upcoming combo taker fee change: 1:00 PM ET on Friday, December 11, 2026**
 >
 > The [combo taker fee](#combo-taker-fees) adds one term:
 >
@@ -26,6 +26,7 @@
 >
 > * `p` is the combo trade price (0.90 for 90¢) and `C` is the number of contracts.
 > * It applies to every combo taker fill, buy or sell, at every taker tier.
+> * The [70% API taker rebate](#api-taker-rebate-program) applies to the full combo taker fee, including this term.
 > * Until then, the current combo fees below stay in effect.
 
 ## Taker fee rates
@@ -334,7 +335,7 @@ For example, 100 contracts filled at \$0.10 incur a maker fee of `0.03 × 100 ×
 
 > [!NOTE]
 >
-> From **1:00 PM ET on Thursday, December 10, 2026**, the combo taker fee adds one term: `0.60 × p^8 × C × p × (1 - p)`. See the [upcoming change notice](#upcoming-combo-taker-fee-change). The formula, table and examples below apply until then.
+> From **1:00 PM ET on Friday, December 11, 2026**, the combo taker fee adds one term: `0.60 × p^8 × C × p × (1 - p)`. See the [upcoming change notice](#upcoming-combo-taker-fee-change). The formula, table and examples below apply until then.
 
 The combo taker fee is:
 
@@ -478,12 +479,13 @@ A deposit fee applies when a Participant funds their account using one of the pa
 
 | Payment Method | Deposit Fee (% of deposit amount) |
 | - | - |
-| Debit or credit card (including Apple Pay) | 2.00% |
+| Debit or credit card (including Apple Pay, Google Pay and Link) | 2.00% |
 | PayPal | 2.00% |
 | Cash App Pay¹ | 2.00% |
-| Stablecoin | 0.05% |
 
 ¹ The Cash App Pay deposit fee applies once Cash App Pay is made available as a funding method.
+
+No deposit fee applies to deposits made by bank transfer (ACH), Venmo, USDC or wire transfer.
 
 Deposit fees apply to deposits made on or after December 1, 2026. The applicable deposit fee is deducted from the deposit amount, and the fee and the net amount to be credited are displayed to the Participant before the Participant confirms the deposit.
 

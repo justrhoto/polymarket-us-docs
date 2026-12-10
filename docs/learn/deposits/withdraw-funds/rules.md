@@ -6,37 +6,21 @@
 
 > Withdrawals follow strict rules to meet compliance requirements
 
-## Funds in Flight
+## When You Can Withdraw Your Funds
 
-Deposits may appear in your balance before they fully clear. These are called **funds in flight** and cannot be withdrawn until they are fully cleared. You can still trade while funds are in flight.
+Most deposits can be withdrawn right away, before they finish processing. You can trade with them right away too.
 
-Here's how long each funding method typically takes to fully clear:
+* **Credit card, Apple Pay, Google Pay, Link, PayPal, Venmo and USDC:** within minutes.
+* **Bank transfer (ACH) or debit card:** usually within minutes. Some bank transfers and debit card deposits need to clear first, usually in 1–3 business days.
+* **Wire transfer:** once the wire is received and verified, usually within 1 business day.
 
-| Funding Method | Processing Time | Notes |
-| - | - | - |
-| Debit Card | 3–4 business days | Funds must fully clear before withdrawal |
-| Bank Transfer (ACH) | 3–4 business days | Funds must fully clear before withdrawal |
-| Wire Transfer | 1 business day | Withdrawals available after confirmation |
-
-## Original Funding Source
-
-All withdrawals must return to the **same payment method** used for deposit. Funds cannot be redirected to **new or third-party accounts**.
-
-If your deposit method is no longer active, contact **Polymarket US Support**.
-
-## First-In-First-Out (FIFO)
-
-Withdrawals are processed in the **order deposits were made**.
-
-**Example**: If you deposit \$100 by debit card and later \$200 by bank transfer (ACH), your first \$100 withdrawn will return to your debit card.
-
-This rule ensures compliance with **anti-money-laundering (AML) regulations**.
+All withdrawals are subject to review before they're sent. Bonus funds can't be withdrawn.
 
 ## Summary
 
-* Deposits must fully clear before they can be withdrawn
-* Withdrawals return only to the original funding source
-* First-In-First-Out (FIFO) applies to every withdrawal
+* Most deposits can be withdrawn right away; some deposits need to clear first
+* All withdrawals are subject to review
+* Bonus funds can't be withdrawn
 
 Need help? See [Troubleshooting](https://docs.polymarket.us/learn/deposits/withdraw-funds/troubleshooting.md) for common issues.
 

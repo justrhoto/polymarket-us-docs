@@ -58,7 +58,7 @@
 | Page | Description |
 | --- | --- |
 | [Create an Account](docs/learn/get-started/signup.md) | Learn how to create your Polymarket US account, verify your identity, and complete Know Your Customer (KYC) securely |
-| [Fund Your Account](docs/learn/get-started/fund-account.md) | Learn how to fund your Polymarket US account with a debit card, bank transfer (ACH), Apple Pay, PayPal, Venmo, USDC, or wire transfer |
+| [Fund Your Account](docs/learn/get-started/fund-account.md) | Learn how to fund your Polymarket US account |
 | [Browse Markets](docs/learn/get-started/browse.md) | Learn how to browse active market categories on Polymarket |
 | [Place a Trade](docs/learn/get-started/place-order.md) | Learn how to place your first trade on Polymarket |
 | [Monitor Your Positions](docs/learn/get-started/portfolio.md) | Learn how to view your portfolio and track open positions |
@@ -69,7 +69,7 @@
 
 | Page | Description |
 | --- | --- |
-| [Overview](docs/learn/deposits/deposit-methods/overview.md) | Deposit with a debit card, bank transfer (ACH), Apple Pay, PayPal, Venmo, USDC, or wire transfer |
+| [Overview](docs/learn/deposits/deposit-methods/overview.md) | Deposit with a debit or credit card, bank transfer (ACH), Apple Pay, Google Pay, Link, PayPal, Venmo, USDC, or wire transfer |
 | [Debit Card](docs/learn/deposits/deposit-methods/debit-card.md) | Deposit instantly using a debit card |
 | [Bank Transfer (ACH)](docs/learn/deposits/deposit-methods/bank-transfer.md) | Deposit using a bank transfer (ACH) via Aeropay |
 | [Wire Transfer](docs/learn/deposits/deposit-methods/wire-transfer.md) | Fund your account by wire transfer |

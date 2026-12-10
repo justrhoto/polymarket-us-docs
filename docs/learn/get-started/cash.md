@@ -6,18 +6,20 @@
 
 > Learn how your cash balance works, including deposits, withdrawals, and available funds
 
-Your **cash balance** is the money not tied to open positions or open orders. You can use it to trade or withdraw back to your original deposit source.
+Your **cash balance** is the money not tied to open positions or open orders. You can use it to trade or withdraw to an account in your name.
 
 ## How It Works
 
-* Deposits appear as cash
-* Proceeds from sales or resolved markets return automatically to cash
+* Deposits appear as cash. Card and PayPal deposits are added after the 2% processing fee; for example, a \$100 card deposit adds \$98.
+* Proceeds from sales or resolved markets return automatically to cash\*
 * Withdrawals can be made only from your cash balance
-* Deposits must fully clear before you can withdraw them, and promotional credits can't be withdrawn
+* Most deposits can be withdrawn right away. Some bank transfers and debit card deposits need to clear first, usually in 1–3 business days. Promotional credits can't be withdrawn.
 
-## Regulatory Requirement
+\*Except in the event bonus credits were used to make the trade, in which case proceeds will refill the bonus credits first and any remaining proceeds become cash
 
-Withdrawals must return to the same account or payment method used for the deposit, as required under anti-money-laundering (AML) rules.
+## Withdrawal Review
+
+All withdrawals are subject to review.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -12,10 +12,10 @@ Current incentive programs may include:
 
 | Program | Applies to | Requirement |
 | - | - | - |
-| **[Deposit Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Deposit%20Incentive%20Program%20\(2026.09.18\).pdf)** | Deposit-based credits | Make the applicable qualifying deposit |
-| **[Refer-A-Friend Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Refer-A-Friend%20Incentive%20Program%20\(2026.08.26\).pdf)** | Fixed referral credits | Referred friend onboards and makes a qualifying deposit; both Participants receive a credit |
-| **[Sequential Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Sequential%20Incentive%20Program%20\(2026.10.08\).pdf)** | Daily credits | Deposit and satisfy daily engagement requirements |
-| **[Deposit and Trading Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Deposit%20and%20Trading%20Incentive%20Program%20\(2026.08.24\).pdf)** | Credits for qualifying deposit and trading activity | Make a qualifying deposit and/or satisfy trading activity requirements |
+| **[Deposit Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Deposit%20Incentive%20Program%20\(2026.10.26\).pdf)** | Deposit-based credits | Make the applicable qualifying deposit |
+| **[Refer-A-Friend Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Refer-A-Friend%20Incentive%20Program%20\(2026.10.26\).pdf)** | Fixed referral credits | Referred friend onboards and makes a qualifying deposit; both Participants receive a credit |
+| **[Sequential Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Sequential%20Incentive%20Program%20\(2026.10.26\).pdf)** | Daily credits | Deposit and satisfy daily engagement requirements |
+| **[Deposit and Trading Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Deposit%20and%20Trading%20Incentive%20Program%20\(2026.10.26\).pdf)** | Credits for qualifying deposit and trading activity | Make a qualifying deposit and/or satisfy trading activity requirements |
 
 Polymarket US may withhold, cancel, or reverse incentives in cases of suspected fraud, abuse, manipulation, self-dealing, self-referral, coordinated activity, or other activity inconsistent with the applicable program terms or Polymarket US rules.
 
@@ -71,18 +71,22 @@ A Participant qualifies only for the campaign presented to them.
 
 Active campaigns:
 
-| Campaign | Qualifying Deposit | Incentive Credit |
+| Campaign | Requirement | Incentive Credit |
 | - | - | - |
-| Campaign A | Deposit at least \$1,000 | Receive \$250 |
-| Campaign B | Deposit at least \$500 | Receive \$100 |
-| Campaign C | Deposit at least \$250 | Receive \$50 |
-| Campaign D | Deposit at least \$100 | Receive \$25 |
-| Campaign E | Deposit at least \$50 | Receive \$10 |
-| Campaign F | Deposit at least \$500 | Receive \$250 |
-| Campaign G | Deposit at least \$250 | Receive \$100 |
-| Campaign H | Deposit at least \$100 | Receive \$50 |
-| Campaign I | Deposit at least \$50 | Receive \$25 |
-| Campaign J | Deposit at least \$25 | Receive \$10 |
+| Campaign A | Trade at least \$250 | Receive \$50 per day |
+| Campaign B | Trade at least \$100 | Receive \$20 per day |
+| Campaign C | Trade at least \$50 | Receive \$10 per day |
+| Campaign D | Trade at least \$25 | Receive \$5 per day |
+| Campaign E | Trade at least \$100 | Receive \$100 per day |
+| Campaign F | Trade at least \$50 | Receive \$50 per day |
+| Campaign G | Trade at least \$25 | Receive \$25 per day |
+| Campaign H | Trade at least \$25 | Receive \$15 per day |
+| Campaign I | Trade at least \$15 | Receive \$10 per day |
+| Campaign J | Deposit at least \$500 | Receive \$250 |
+| Campaign K | Deposit at least \$250 | Receive \$100 |
+| Campaign L | Deposit at least \$100 | Receive \$50 |
+| Campaign M | Deposit at least \$50 | Receive \$25 |
+| Campaign N | Deposit at least \$25 | Receive \$10 |
 
 Participants are eligible for a campaign based on their prior deposit and trading activity.
 

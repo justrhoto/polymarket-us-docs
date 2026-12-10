@@ -4,11 +4,15 @@
 
 # Why can't I withdraw my funds?
 
-In most cases, your deposit is still processing. Deposits must fully clear before they can be withdrawn, which typically takes **3–4 business days**. Business days do not include weekends or holidays.
+Most deposits can be withdrawn right away. If you can't withdraw, it's usually one of these:
 
-When you deposit, we may credit some or all of it as instant buying power so you can trade right away. Instant buying power has a cap, so part of a larger deposit may only become available once it clears. To withdraw the original deposit or any proceeds from instant buying power, the funds must fully clear.
+* **A deposit is still clearing.** Some bank transfers and debit card deposits need to clear before that amount can be withdrawn. This usually takes 1–3 business days, not counting weekends or holidays. The rest of your balance isn't held.
+* **Your money is in open orders or positions.** Only your cash balance can be withdrawn. Cancel open orders or sell positions to free it up.
+* **It's bonus funds.** Promotional credits can't be withdrawn, but profits you make with them can. See [Why can't I withdraw my promotional credit?](https://docs.polymarket.us/learn/faq/withdraw-promo.md)
+* **Your withdrawal is in review.** All withdrawals are subject to review before they're sent.
+* **PayPal or Venmo isn't showing.** You need a completed deposit from that PayPal or Venmo account before you can withdraw to it.
 
-If your deposit is still pending after **5 business days**, contact support.
+If a deposit still hasn't cleared after **4 business days**, or your withdrawal has been in review for more than **3 business days**, contact support.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

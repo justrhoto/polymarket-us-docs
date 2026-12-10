@@ -4,29 +4,14 @@
 
 # Fund Your Account
 
-> Learn how to fund your Polymarket US account with a debit card, bank transfer (ACH), Apple Pay, PayPal, Venmo, USDC, or wire transfer
+> Learn how to fund your Polymarket US account
 
-You can fund your Polymarket account in the app using:
+You can fund your account in the app with a bank transfer (ACH), Venmo, USDC, wire transfer, debit or credit card, Apple Pay, Google Pay, Link or PayPal.
 
-* Debit card
-* Bank transfer (ACH)
-* Apple Pay (iPhone)
-* PayPal
-* Venmo
-* USDC (iPhone, where available)
-* Wire transfer
-
-Here's how card, bank, and wire deposits compare:
-
-| Funding Method | Daily Limit | Processing Time | Best For |
-| - | - | - | - |
-| Debit Card | \$50,000 | 3–4 business days | Small deposits |
-| Bank Transfer (ACH) | \$50,000 | 3–4 business days | Medium deposits |
-| Wire Transfer | \$5,000 minimum, no max | 1 business day | Large deposits |
-
-> [!NOTE]
->
-> Deposits other than wire transfers may be credited with instant buying power while the deposit is processing. Withdrawals are available once the deposit has fully cleared.
+* **Free:** bank transfer (ACH), Venmo, USDC and wire transfer.
+* **2% processing fee:** debit or credit card, Apple Pay, Google Pay, Link and PayPal. The fee is shown before you confirm.
+* Your first deposit is always free, whatever method you use.
+* Most deposits are available to trade right away, and most can be withdrawn right away too. Some bank transfers and debit deposits need to clear first, usually in 1–3 business days.
 
 ***
 
@@ -44,9 +29,15 @@ Tap **Deposit** on your Portfolio page. If you haven't made a deposit yet, your 
 
 Tap **Pay with** (or **Add payment method** if you haven't added one yet), then choose a saved payment method or add a new one, such as **Add Card**, **Add bank**, or **Wire transfer**.
 
+**4. Review and confirm**
+
+Enter the amount. If your method has a processing fee, it shows under the amount. Tap **Deposit** to confirm.
+
 > [!NOTE]
 >
 > All deposits must come from accounts in **your own name** and may be subject to verification checks.
+
+For fees, how each method compares and when you can withdraw, see [Deposit Methods: Overview](https://docs.polymarket.us/learn/deposits/deposit-methods/overview.md).
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
