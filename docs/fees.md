@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.polymarket.us/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.polymarket.us/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -18,7 +26,7 @@
 
 > [!NOTE]
 >
-> **Upcoming combo taker fee change: 1:00 PM ET on Friday, December 11, 2026**
+> **Upcoming combo taker fee change: 1:00 PM ET on Thursday, December 17, 2026**
 >
 > The [combo taker fee](#combo-taker-fees) adds one term:
 >
@@ -335,7 +343,7 @@ For example, 100 contracts filled at \$0.10 incur a maker fee of `0.03 × 100 ×
 
 > [!NOTE]
 >
-> From **1:00 PM ET on Friday, December 11, 2026**, the combo taker fee adds one term: `0.60 × p^8 × C × p × (1 - p)`. See the [upcoming change notice](#upcoming-combo-taker-fee-change). The formula, table and examples below apply until then.
+> From **1:00 PM ET on Thursday, December 17, 2026**, the combo taker fee adds one term: `0.60 × p^8 × C × p × (1 - p)`. See the [upcoming change notice](#upcoming-combo-taker-fee-change). The formula, table and examples below apply until then.
 
 The combo taker fee is:
 
