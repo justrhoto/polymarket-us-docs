@@ -210,6 +210,14 @@ paths:
             items:
               type: integer
               format: int32
+        - name: hasImportantUpdate
+          description: >-
+            When true, only markets with an important_update
+            (`importantUpdate`). False or unset applies no filter
+          in: query
+          required: false
+          schema:
+            type: boolean
       responses:
         '200':
           description: List of markets
@@ -466,6 +474,15 @@ components:
           type: boolean
           description: Whether this market is combo-enabled
           nullable: true
+        importantUpdate:
+          type: string
+          nullable: true
+          description: >-
+            A short human-readable note about this market to read before trading
+            it. Does not change contract terms; the rule text still governs
+            settlement. Used sparingly. Absent when the market has none. Plain
+            text. See [Important Market
+            Updates](/trader-guide/important-market-updates).
       description: Market information and configuration
     gateway.market.v1.ImageDisplayType:
       type: string

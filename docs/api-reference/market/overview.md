@@ -43,6 +43,7 @@ The Market API provides access to market information, pricing, and settlement da
 | `active` | Whether market is accepting orders |
 | `closed` | Whether market has closed |
 | `archived` | Whether market is archived |
+| `importantUpdate` | A short human-readable note about this market to read before trading it. Does not change contract terms; the rule text still governs settlement. Used sparingly. Absent when the market has none. See [Important Market Updates](https://docs.polymarket.us/trader-guide/important-market-updates.md) |
 
 ### Pricing Fields
 
@@ -141,6 +142,7 @@ GET /v1/markets?active=true&categories=sports&limit=50
 | `active` | boolean | Filter markets by active trading status. `true` returns only markets currently accepting orders, `false` returns inactive markets |
 | `closed` | boolean | Filter markets by closed status. `true` returns only markets that have closed (resolved or expired), `false` returns open markets |
 | `archived` | boolean | Filter markets by archived status. `true` returns only archived/hidden markets, `false` excludes archived markets from results |
+| `hasImportantUpdate` | boolean | `true` returns only markets that carry an `importantUpdate`. `false` or unset applies no filter. See [Important Market Updates](https://docs.polymarket.us/trader-guide/important-market-updates.md) |
 
 ### Category & Type Filters
 

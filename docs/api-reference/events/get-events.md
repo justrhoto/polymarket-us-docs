@@ -381,6 +381,17 @@ paths:
           required: false
           schema:
             type: boolean
+        - name: hasImportantUpdate
+          description: >-
+            When true, only events with a market that has an important_update
+            (`importantUpdate`). A list request returns only each game's main
+            market, so the flagged market may not be included: use GET
+            /v1/markets?hasImportantUpdate=true to list the flagged markets.
+            False or unset applies no filter
+          in: query
+          required: false
+          schema:
+            type: boolean
       responses:
         '200':
           description: List of events
@@ -886,6 +897,15 @@ components:
           type: boolean
           description: Whether this market is combo-enabled
           nullable: true
+        importantUpdate:
+          type: string
+          nullable: true
+          description: >-
+            A short human-readable note about this market to read before trading
+            it. Does not change contract terms; the rule text still governs
+            settlement. Used sparingly. Absent when the market has none. Plain
+            text. See [Important Market
+            Updates](/trader-guide/important-market-updates).
       description: Market information and configuration
     gateway.market.v1.EventState:
       type: object

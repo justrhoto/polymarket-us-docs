@@ -189,6 +189,14 @@ curl -X POST "https://api.preprod.polymarketexchange.com/v1/refdata/metadata" \
 
 Note: For instrument-specific metadata (participant names, event details, etc.), use the `/v1/refdata/instruments` endpoint which includes a `metadata` field in each instrument object.
 
+### Important updates in instrument metadata
+
+An instrument's `metadata` can carry an `important_update` key: a short human-readable note about the market to read before trading it. It does not change contract terms; the instrument's rule text still governs settlement.
+
+The key is absent or empty when the market has none, and we add updates sparingly rather than flagging every change. The text can be added, changed or removed while the market trades, so re-read reference data to pick up changes.
+
+If an instrument has an `important_update`, read it before you start or resume quoting that instrument. The exchange does not halt the book. See [Important Market Updates](https://docs.polymarket.us/trader-guide/important-market-updates.md); the markets that carry one now are listed on the [Important Market Updates](https://docs.polymarket.us/important-market-updates.md) tab of the changelog.
+
 ## Instrument Lifecycle
 
 Instruments follow the primary lifecycle: PENDING → OPEN → CLOSED → EXPIRED → TERMINATED. Instruments may also be SUSPENDED or HALTED during their lifecycle.

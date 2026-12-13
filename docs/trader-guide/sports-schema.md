@@ -31,6 +31,10 @@ The following fields appear on every sports instrument. Together they uniquely d
 | `outcome_strike` | `metadata` | String (numeric) | The handicap or threshold for the market. Unsigned magnitude — the side the contract pays out on is encoded by `long_participant_id`. For a Cleveland +3.5 spread, this is `"3.5"`. For an over/under total of 4.5, this is `"4.5"`. Empty/`"0.0"` for moneylines. Not numeric on some yes/no player markets, where it carries the player's code: `basketball_player_double_double`, `basketball_player_triple_double` and the `football_player_most_*` markets. |
 | `long_participant_id` | `metadata` | String | Globally unique ID of the side the contract pays out on (e.g. `mlb-cle`). Only populated on individual game markets (moneylines, spreads, totals, props) — do not rely on it for futures. |
 
+> [!NOTE]
+>
+> Any instrument, sports or not, can also carry an `important_update` key in `metadata`: a short human-readable note about the market to read before trading it. It does not change contract terms, is not an identifying field, is used sparingly, and is absent or empty on most instruments. See [Important Market Updates](https://docs.polymarket.us/trader-guide/important-market-updates.md).
+
 ### `outcome_type` Enum
 
 The market structure of a sports instrument.

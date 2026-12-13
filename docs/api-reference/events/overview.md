@@ -139,6 +139,7 @@ GET /v1/events?active=true&categories=sports&limit=50
 | `gameId` | integer | Filter by game ID |
 | `ended` | boolean | Filter by ended status |
 | `live` | boolean | Filter live events |
+| `hasImportantUpdate` | boolean | `true` returns only events with a market that carries an `importantUpdate`. A list request returns only each game's main market, so the flagged market may not be included: use `GET /v1/markets?hasImportantUpdate=true` to list the flagged markets, or `GET /v1/events/slug/{slug}` for all of an event's markets. `false` or unset applies no filter. See [Important Market Updates](https://docs.polymarket.us/trader-guide/important-market-updates.md) |
 
 ### Date Filters
 

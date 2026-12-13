@@ -19,6 +19,18 @@ agent:
 * Add to any RSS reader using the URL: `https://docs.polymarket.us/changelog/rss.xml`
 * Slack has a built-in reader: use `/feed subscribe https://docs.polymarket.us/changelog/rss.xml`
 
+**December 12, 2026**
+
+Important market updates
+
+A market can now carry an **important update**: a short note we attach when something about the market needs explaining before you trade it. We add them sparingly and do not flag everything, so a market with no important update may still have changed in the ordinary course. See [Important Market Updates](https://docs.polymarket.us/trader-guide/important-market-updates.md) for handling, and the [Important Market Updates](https://docs.polymarket.us/important-market-updates.md) tab for the markets that carry one now.
+
+* **What it isn't:** an important update does not change contract terms. Each instrument's rule text still governs settlement.
+* **Institutional API:** the `important_update` key in the instrument's `metadata` (List Instruments). Absent or empty when the market has none.
+* **Retail API:** the `importantUpdate` field on every market object, including `GET /v1/markets` and the markets nested in `GET /v1/events`. Absent when the market has none.
+* **Filter:** `hasImportantUpdate=true` on `GET /v1/markets` returns only markets with an update; on `GET /v1/events` it returns only events with such a market, but a list request returns only each game's main market, so use `GET /v1/markets` to list the flagged markets themselves. `false` or unset applies no filter.
+* **Recommendation:** if a market has an important update, read it before you start or resume quoting that market. Treat changed text as unread. The exchange does not halt the book.
+
 **December 3, 2026**
 
 USA500, USA100, USA30 and JAPAN225 Up/Down markets
