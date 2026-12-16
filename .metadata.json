@@ -1,6 +1,6 @@
 {
   "source": "https://docs.polymarket.us/llms.txt",
-  "pageCount": 377,
+  "pageCount": 378,
   "skipped": [
     "https://docs.polymarket.us/developers-old/open-api/connect-wss.json"
   ],
@@ -305,6 +305,7 @@
     "docs/learn/trading/basics/place-order.md": "cb27a80362d5ef14a571f66df33463d3a2ba09307f05eae0a3948ee3cbc0a521",
     "docs/learn/trading/basics/sell-early.md": "53d45ba59e4609303794a4d7b214c399d619e106ce275252f21fb8f273af35c9",
     "docs/learn/trading/basics/spread.md": "3279d76379d5299bbffecf9776724995fdbe548b18469b22ac3972e070b03da9",
+    "docs/learn/trading/interest-on-open-positions.md": "fcd4bfd88637e89109d1ee2329d01bf90af5bccc5750fd7cfb885e11465494d5",
     "docs/learn/trading/prices-and-fees/odds-display.md": "ed7fb2728b5cfc43fa0f119688897bdbf1100719a6f4bf8b9ce60b648c63863c",
     "docs/learn/trading/prices-and-fees/price-slippage.md": "ef0251e3efe8e734cd9fb14f0ef7697280d083fb4ece555d8b2d6b5a0a68f222",
     "docs/market-structure/collateral-and-margin.md": "fdfee5d13b2bc8f292960188a750ac17fc1e0b5cb983aec5bc102f45237f41ca",
