@@ -26,7 +26,7 @@
     "/v1/rfqs": {
       "get": {
         "summary": "Get RFQs",
-        "description": "Returns RFQs matching the query filters.",
+        "description": "Returns RFQs matching the query filters. Follow each nonempty response cursor even when rfqs is empty or contains fewer items than limit. Stop only when cursor is empty or absent. See [RFQ pagination](/institutional/rfqs/overview#query-rfqs).",
         "operationId": "RFQAPI_GetRFQs",
         "responses": {
           "200": {
@@ -59,7 +59,8 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Opaque cursor from the preceding response. Pass it unchanged with the same filters, limit, and acting participant; omit it on the first request."
           },
           {
             "name": "rfqId",
@@ -701,7 +702,8 @@
             }
           },
           "cursor": {
-            "type": "string"
+            "type": "string",
+            "description": "Opaque continuation cursor. If nonempty, request the next page even when rfqs is empty; another matching RFQ is not guaranteed. An empty or absent cursor ends pagination."
           }
         }
       },

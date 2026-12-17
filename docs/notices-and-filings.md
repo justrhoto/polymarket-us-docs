@@ -46,6 +46,10 @@ New Exchange and Clearing notices, each tagged and linked to its PDF on polymark
 
 [Amendment Liquidity Provider Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amendment%20Liquidity%20Provider%20Program%20\(2026.12.03\).pdf)
 
+**Clearing**
+
+[Modifications to the Amendment to the Polymarket Clearing Rulebook - New Rule 5.1(k)](https://polymarketexchange.com/files/clearing-notices/Clearinghouse%20Notice%20-%20Modifications%20to%20the%20Amendment%20to%20the%20Polymarket%20Clearing%20Rulebook%20-%20New%20Rule%205.1\(k\)%20\(2026.12.03\).pdf)
+
 **December 2, 2026**
 
 [Amended Referral Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Referral%20Incentive%20Program%20\(2026.12.02\).pdf)

@@ -12,7 +12,7 @@ agent:
 
 # Get RFQs
 
-> Returns RFQs matching the query filters.
+> Returns RFQs matching the query filters. Follow each nonempty response cursor even when rfqs is empty or contains fewer items than limit. Stop only when cursor is empty or absent. See [RFQ pagination](/institutional/rfqs/overview#query-rfqs).
 
 
 
@@ -37,7 +37,11 @@ paths:
       tags:
         - RFQs
       summary: Get RFQs
-      description: Returns RFQs matching the query filters.
+      description: >-
+        Returns RFQs matching the query filters. Follow each nonempty response
+        cursor even when rfqs is empty or contains fewer items than limit. Stop
+        only when cursor is empty or absent. See [RFQ
+        pagination](/institutional/rfqs/overview#query-rfqs).
       operationId: RFQAPI_GetRFQs
       parameters:
         - name: limit
@@ -54,6 +58,10 @@ paths:
           required: false
           schema:
             type: string
+          description: >-
+            Opaque cursor from the preceding response. Pass it unchanged with
+            the same filters, limit, and acting participant; omit it on the
+            first request.
         - name: rfqId
           in: query
           required: false
@@ -97,6 +105,10 @@ components:
             $ref: '#/components/schemas/v1RFQ'
         cursor:
           type: string
+          description: >-
+            Opaque continuation cursor. If nonempty, request the next page even
+            when rfqs is empty; another matching RFQ is not guaranteed. An empty
+            or absent cursor ends pagination.
     v1RFQ:
       type: object
       properties:

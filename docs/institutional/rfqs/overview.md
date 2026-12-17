@@ -116,7 +116,11 @@ The response contains the new `rfqId`. A created RFQ starts in `RFQ_STATUS_OPEN`
 | `status` | `RFQ_STATUS_OPEN` or `RFQ_STATUS_CLOSED`. |
 | `userFilter` | `USER_FILTER_SELF` returns RFQs created by the caller. |
 
-The response has `rfqs` and an opaque `cursor`. An exact RFQ ID that is absent or not visible returns an empty `rfqs` array.
+The response has `rfqs` and an opaque `cursor`.
+
+To retrieve all matching RFQs, pass each nonempty response `cursor` unchanged into the next request, keeping the same filters, limit, and acting participant. Continue even if `rfqs` is empty or contains fewer items than `limit`. Stop only when the response `cursor` is empty (`""`) or absent. A nonempty cursor means pagination is not finished; it does not guarantee another matching RFQ.
+
+An exact RFQ ID that is absent or not visible returns an empty `rfqs` array.
 
 Each RFQ includes an optional price tick. An RFQ on a combo also includes the combo's ordered leg snapshot:
 

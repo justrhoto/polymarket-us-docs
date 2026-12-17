@@ -57,9 +57,9 @@ Your true maximum loss is 8,000, not 10,000. Collateral return recognizes this a
 
 ## Using Freed-Up Buying Power
 
-The 1,000 in freed-up buying power can be deployed into other markets (different events). This allows for more efficient capital utilization across your entire portfolio.
+The 1,000 in freed-up buying power can be used for additional orders in the same mutually exclusive event or in other events.
 
-However, you cannot use this freed-up buying power to increase your position in the same mutually exclusive event that generated the collateral return.
+Each order must pass the exchange's buying-power and margin checks, and your account must remain fully collateralized.
 
 ## Closing Offsetting Positions
 
@@ -83,7 +83,7 @@ This differs from position-by-position margining where each position is treated 
 
 * Collateral return only applies to mutually exclusive events where one outcome must occur
 * Your margin requirement is reduced by the smaller offsetting position size
-* Freed-up buying power can be used in other markets, not the same event
+* Freed-up buying power can be used in the same event or other events, subject to buying-power and margin checks
 * Closing offsetting positions requires returning the freed collateral
 * This is a portfolio margin optimization, not a reduction in actual risk
 
