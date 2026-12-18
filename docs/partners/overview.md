@@ -75,7 +75,7 @@ graph TD
 
 > [!NOTE]
 >
-> **Ready to onboard?** Contact [institutional@polymarket.us](mailto:institutional@polymarket.us) to begin. See [Partner Onboarding](https://docs.polymarket.us/partners/get-connected/onboarding.md) for what we need from you and what you'll receive.
+> **Ready to onboard?** Contact [institutional@polymarket.com](mailto:institutional@polymarket.com) to begin. See [Partner Onboarding](https://docs.polymarket.us/partners/get-connected/onboarding.md) for what we need from you and what you'll receive.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

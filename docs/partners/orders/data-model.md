@@ -18,7 +18,7 @@ agent:
 >
 > **BETA — SUBJECT TO CHANGE.** This API is in beta and may change without notice.
 
-`CreateVendorOrder` embeds the public `polymarket.v1.InsertOrderRequest`. The supported order shape for partner entry is intentionally narrow: **limit orders** with **fill-or-kill (FOK)** time in force and either a share quantity or a cash quantity such as “spend \$20.”
+`CreateVendorOrder` embeds the public `polymarket.v1.InsertOrderRequest`. The supported order shape for partner entry is intentionally narrow: **limit orders** with any [time in force](#time-in-force) the exchange supports, optionally post-only, and either a share quantity or a cash quantity such as “spend \$20.”
 
 The service validates populated fields against a fail-closed allowlist. Any field marked **Rejected if set** below causes `INVALID_ARGUMENT`, with the offending field named in the error. This prevents newly added public-order features from becoming available to partner callers unintentionally.
 
@@ -31,22 +31,22 @@ The service validates populated fields against a fail-closed allowlist. Any fiel
 | `order_qty` | `int64` | **Optional; exactly one quantity required** | Positive contract quantity in the instrument's fixed-point quantity scale. Set exactly one of `order_qty` and `cash_order_qty`. |
 | `symbol` | `string` | **Required** | Exchange symbol for the market. |
 | `price` | `int64` | **Required** | Positive YES limit price in the instrument's fixed-point price scale, including for an order expressing a NO position. |
-| `time_in_force` | `TimeInForce` | **Required** | Must be `TIME_IN_FORCE_FILL_OR_KILL`. Every other time-in-force value is rejected. |
+| `time_in_force` | `TimeInForce` | **Required** | `TIME_IN_FORCE_DAY`, `TIME_IN_FORCE_GOOD_TILL_CANCEL`, `TIME_IN_FORCE_IMMEDIATE_OR_CANCEL`, `TIME_IN_FORCE_GOOD_TILL_TIME`, or `TIME_IN_FORCE_FILL_OR_KILL`. An unset value is rejected. See [Time in force](#time-in-force). |
 | `clord_id` | `string` | **Required** | Your FIX tag-11 client order ID: 1–64 visible ASCII characters, unique across live orders for the participant. Echoed as `clOrdID` on Drop Copy and included in the Vendor Fees report. |
 | `account` | `string` | **Required** | The participant's DCM trading account from the KYC approval webhook. This is the sole customer identifier and the account used to match Drop Copy. |
 | `stop_price` | `int64` | **Rejected if set** | Stop and stop-limit orders are unsupported. |
 | `min_qty` | `int64` | **Rejected if set** | Minimum-quantity instructions are unsupported. |
 | `self_match_prevention_id` | `string` | **Rejected if set** | Custom self-match prevention identifiers are unsupported. |
 | `quote` | `string` | **Rejected if set** | Quote-linked orders are unsupported. |
-| `all_or_none` | `bool` | **Rejected if set** | Use FOK for the supported all-or-cancel execution behavior. |
+| `all_or_none` | `bool` | **Rejected if set** | Use `TIME_IN_FORCE_FILL_OR_KILL` for all-or-cancel execution behavior. |
 | `session_id` | `string` | **Rejected if set** | The service derives submission context. Do not copy a session from another API call. |
 | `user` | `string` | **Rejected if set** | The service derives the submitting participant from the authenticated firm's relationship to `account`. |
 | `client_account_id` | `string` | **Rejected if set** | Use `account` as the account identifier. |
 | `client_participant_id` | `string` | **Rejected if set** | The service derives the participant associated with `account`. |
-| `participate_dont_initiate` | `bool` | **Rejected if set** | Post-only behavior is unsupported. |
+| `participate_dont_initiate` | `bool` | **Optional** | Set `true` for a post-only order. The exchange rejects a post-only order that would match on entry. Use it with a resting time in force. |
 | `cash_order_qty` | `int64` | **Optional; exactly one quantity required** | Positive USD principal in the instrument's fixed-point price scale. On BUY, this is YES principal; on SELL, it is complementary NO collateral—not target proceeds. Set exactly one of `cash_order_qty` and `order_qty`. |
 | `strict_limit` | `bool` | **Rejected if set** | Strict-limit behavior is unsupported. |
-| `good_till_time` | `Timestamp` | **Rejected if set** | Non-default `good_till_time` is unsupported and rejected. |
+| `good_till_time` | `Timestamp` | **Required for `TIME_IN_FORCE_GOOD_TILL_TIME`** | The time at which the order expires. It must be in the future. Rejected with any other time in force. |
 | `best_limit` | `bool` | **Rejected if set** | Best-limit pricing is unsupported. |
 | `immediately_executable_limit` | `bool` | **Rejected if set** | Immediately-executable-limit behavior is unsupported. |
 | `self_match_prevention_instruction` | `SelfMatchPreventionInstruction` | **Rejected if set** | Custom self-match prevention instructions are unsupported. |
@@ -57,6 +57,20 @@ The service validates populated fields against a fail-closed allowlist. Any fiel
 > [!NOTE]
 >
 > In proto3, scalar fields at their default value are not populated on the wire. “Rejected if set” means do not send a non-default value for that field. Construct the supported request directly rather than reusing a broad public-order object.
+
+## Time in force
+
+| `time_in_force` | Behavior |
+| - | - |
+| `TIME_IN_FORCE_FILL_OR_KILL` | Fills immediately in full, or is cancelled with no fill. |
+| `TIME_IN_FORCE_IMMEDIATE_OR_CANCEL` | Fills what it can immediately and cancels the rest. It never rests. |
+| `TIME_IN_FORCE_DAY` | Rests until it fills, you cancel it, or the trading day closes. |
+| `TIME_IN_FORCE_GOOD_TILL_CANCEL` | Rests until it fills or you cancel it. |
+| `TIME_IN_FORCE_GOOD_TILL_TIME` | Rests until it fills, you cancel it, or `good_till_time` passes. |
+
+Add `participate_dont_initiate = true` to a resting order to make it post-only. The exchange rejects a post-only order that would match against the book on entry, so the order can only rest and provide liquidity.
+
+A resting order is accepted as soon as the exchange creates it; `CreateVendorOrder` does not wait for it to fill. Follow its fills, cancellation, or expiry on [Drop Copy](https://docs.polymarket.us/streaming-endpoints/dropcopy-stream.md), and [cancel it](https://docs.polymarket.us/partners/orders/create-order.md#cancelling-an-order) through the standard order-entry API.
 
 ## Outcomes and prices
 
@@ -208,7 +222,7 @@ Do not set `order.user` or `order.session_id`. The service authenticates your fi
 
 > [card] [CreateVendorOrder](https://docs.polymarket.us/partners/orders/create-order.md)
 >
-> See complete YES, NO, cash-BUY, and cash-SELL order examples.
+> See complete YES, NO, cash-BUY, cash-SELL, and resting order examples.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

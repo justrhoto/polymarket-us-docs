@@ -81,13 +81,13 @@ The participant is identified **only by `order.account`**. Use the DCM trading a
 
 | Status | Meaning |
 | - | - |
-| `VENDOR_ORDER_STATUS_ACCEPTED` | The exchange durably accepted the order — including an order that matched immediately or was cancelled under fill-or-kill. Acceptance does not mean the order is resting or filled; learn execution outcomes from Drop Copy. The vendor fee is recorded against the order. **Terminal.** |
+| `VENDOR_ORDER_STATUS_ACCEPTED` | The exchange durably accepted the order — including an order that is resting, matched immediately, or was cancelled under fill-or-kill or immediate-or-cancel. Acceptance does not mean the order is filled; learn execution outcomes from Drop Copy. The vendor fee is recorded against the order. **Terminal.** |
 | `VENDOR_ORDER_STATUS_REJECTED` | The order was rejected. Nothing was recorded and no fee accrues. **Terminal.** |
 | `VENDOR_ORDER_STATUS_PENDING` | The service could not establish the durable exchange outcome before its deadline. No collectible vendor fee exists yet. **Durable, but not terminal.** |
 
 > [!NOTE]
 >
-> **`ACCEPTED` means durable acceptance, not an execution state.** The service does not report acceptance based on submission alone, but an accepted order may have rested, matched immediately, or been cancelled under FOK. Track fills and other execution outcomes on [Drop Copy](https://docs.polymarket.us/streaming-endpoints/dropcopy-stream.md). An order the exchange rejects asynchronously after submission is returned as `REJECTED`, not as a phantom accepted order.
+> **`ACCEPTED` means durable acceptance, not an execution state.** The service does not report acceptance based on submission alone, but an accepted order may be resting, may have matched immediately, or may have been cancelled under FOK or IOC. The service does not wait for a resting order to fill. Track fills and other execution outcomes on [Drop Copy](https://docs.polymarket.us/streaming-endpoints/dropcopy-stream.md). An order the exchange rejects asynchronously after submission is returned as `REJECTED`, not as a phantom accepted order.
 >
 > If you reconnect Drop Copy with an old `resume_token`, the stream replays older executions before it delivers this order's reports. See [Knowing you are caught up](https://docs.polymarket.us/streaming-endpoints/streaming-best-practices.md#knowing-you-are-caught-up).
 
@@ -223,6 +223,42 @@ The exchange divides the \$20.00 cash quantity by the \$0.20 complement, so the 
 >
 > On a SELL, `cash_order_qty = 2_000` does not mean “sell enough to receive \$20.00.” It means spend \$20.00 of complementary NO collateral.
 
+### Resting limit orders
+
+Use `TIME_IN_FORCE_GOOD_TILL_CANCEL`, `TIME_IN_FORCE_DAY`, or `TIME_IN_FORCE_GOOD_TILL_TIME` for an order that rests on the book until it fills, is cancelled, or expires. This post-only order buys 100 shares at \$0.45 and expires in one hour if it has not filled:
+
+```python theme={null}
+from datetime import datetime, timedelta, timezone
+from google.protobuf.timestamp_pb2 import Timestamp
+
+expires_at = Timestamp()
+expires_at.FromDatetime(datetime.now(timezone.utc) + timedelta(hours=1))
+
+request = order_funding_pb2.CreateVendorOrderRequest(
+    order=trading_pb2.InsertOrderRequest(
+        type=trading_pb2.ORDER_TYPE_LIMIT,
+        side=trading_pb2.SIDE_BUY,
+        order_qty=10_000,  # 100.00 shares at fractionalQtyScale=100
+        symbol="<market-symbol>",
+        price=45,  # $0.45 at priceScale=100
+        time_in_force=trading_pb2.TIME_IN_FORCE_GOOD_TILL_TIME,
+        good_till_time=expires_at,
+        participate_dont_initiate=True,  # post-only; omit for a regular resting order
+        clord_id=f"order-{uuid.uuid4()}",
+        account="<participant-dcm-account>",
+        manual_order_indicator=trading_pb2.MANUAL_ORDER_INDICATOR_MANUAL,
+    ),
+    vendor_fee=order_funding_pb2.MoneyAmount(value="0.10", currency="USD"),
+    idempotency_key=str(uuid.uuid4()),
+)
+
+response = stub.CreateVendorOrder(request, metadata=metadata)
+```
+
+For a good-till-cancel order, set `time_in_force=trading_pb2.TIME_IN_FORCE_GOOD_TILL_CANCEL` and omit `good_till_time`. The response is `VENDOR_ORDER_STATUS_ACCEPTED` as soon as the order rests. Follow fills, expiry, and cancellation on Drop Copy, and cancel the order as described in [Cancelling an order](#cancelling-an-order).
+
+For an order that must not rest, use `TIME_IN_FORCE_IMMEDIATE_OR_CANCEL` to fill what is available and cancel the rest, or `TIME_IN_FORCE_FILL_OR_KILL` to fill in full or not at all.
+
 ## Buying power and previews
 
 The exchange validates buying power when the order is placed and rejects an order unless the participant account's available cash covers its worst-case collateral plus the applicable exchange fee. This authoritative placement check does not reserve accrued vendor fees. Before submission, you may provide client-side guidance by gating against:
@@ -248,7 +284,11 @@ The `idempotency_key` identifies one placement request for your authenticated fi
 
 ## Cancelling an order
 
-An order placed through this service is a standard exchange order. Cancel it through the standard [order entry cancel](https://docs.polymarket.us/institutional/trading/overview.md). Cancellation does not alter the recorded vendor fee: the platform records exactly what you declared at placement. If your fee policy waives fees on cancelled or unfilled orders, apply that policy in your books and in the amount you [collect](https://docs.polymarket.us/partners/funding/vendor-fees.md#collecting-the-fees).
+An order placed through this service is a standard exchange order. Cancel it through the standard [order entry cancel](https://docs.polymarket.us/institutional/trading/overview.md), `OrderEntryAPI/CancelOrder` or `CancelOrderList`, acting as the participant: send the participant's ID in the [`x-participant-id`](https://docs.polymarket.us/partners/get-connected/authentication#acting-on-behalf-of-a-participant) header and the exchange order `id` from the `CreateVendorOrder` response.
+
+The cancel request carries its own `clord_id`, and the exchange reports the cancelled order under that new client order ID, as in FIX. Correlate cancellation reports on Drop Copy by exchange order ID, and keep the original `clord_id` for `CreateVendorOrder` retries.
+
+Cancellation does not alter the recorded vendor fee: the platform records exactly what you declared at placement. If your fee policy waives fees on cancelled or unfilled orders, apply that policy in your books and in the amount you [collect](https://docs.polymarket.us/partners/funding/vendor-fees.md#collecting-the-fees).
 
 ## Errors
 

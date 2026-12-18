@@ -164,7 +164,7 @@ Response (Connect JSON representation):
 | - | - | - |
 | `INVALID_ARGUMENT` | `currency` does not match the currency configured for your funding relationship. | Send the configured currency (`USD`). Do not retry the unchanged request. |
 | `UNAUTHENTICATED` | Missing or invalid access token. | Refresh the token and retry. |
-| `PERMISSION_DENIED` | Your firm is not configured for transfers. | Contact [institutional@polymarket.us](mailto:institutional@polymarket.us). |
+| `PERMISSION_DENIED` | Your firm is not configured for transfers. | Contact [institutional@polymarket.com](mailto:institutional@polymarket.com). |
 | `UNAVAILABLE` | The upstream balance read failed. | Retry with backoff. |
 
 ## Insufficient funds
@@ -240,7 +240,7 @@ The following statuses apply to `CreateCashMovement` and `GetCashMovement`.
 | - | - | - |
 | `INVALID_ARGUMENT` | Malformed amount/currency, unknown reason, or missing required field. | Fix the request. Do not retry as-is. |
 | `UNAUTHENTICATED` | Missing or invalid access token. | Refresh the token and retry. |
-| `PERMISSION_DENIED` | Your firm is not configured for transfers, or the requested transfer reason is disabled. | Contact [institutional@polymarket.us](mailto:institutional@polymarket.us). |
+| `PERMISSION_DENIED` | Your firm is not configured for transfers, or the requested transfer reason is disabled. | Contact [institutional@polymarket.com](mailto:institutional@polymarket.com). |
 | `NOT_FOUND` | No customer relationship exists for your firm and `participant_account_id`. | Fix the request. |
 | `FAILED_PRECONDITION` | The customer relationship or resolved transfer-account configuration is unavailable. | Correct the relationship or account state before retrying. |
 | `ALREADY_EXISTS` | The `idempotency_key` was already used with a different request. | Replay the original request, or use a fresh key only for a genuinely new transfer. |

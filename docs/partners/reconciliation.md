@@ -126,7 +126,7 @@ The ledger subscription is **per-account** — one fully-qualified account per s
 
 > [!NOTE]
 >
-> **COMING SOON — firm-wide balance ledger subscription.** A firm-scoped subscription that delivers ledger entries for **all accounts under your Firm** on a single stream — with the same `resume_time` replay semantics and `entry.account` on every row for routing — is planned. The final consumption pattern will be documented when it ships; contact [institutional@polymarket.us](mailto:institutional@polymarket.us) if your rollout depends on it.
+> **COMING SOON — firm-wide balance ledger subscription.** A firm-scoped subscription that delivers ledger entries for **all accounts under your Firm** on a single stream — with the same `resume_time` replay semantics and `entry.account` on every row for routing — is planned. The final consumption pattern will be documented when it ships; contact [institutional@polymarket.com](mailto:institutional@polymarket.com) if your rollout depends on it.
 
 Until then, cover the firm-wide need with the surfaces that are already firm-scoped:
 

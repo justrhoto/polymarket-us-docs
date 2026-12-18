@@ -20,9 +20,9 @@ Onboarding is how your firm goes from "interested partner" to "able to call the 
 >
 > **Audience: business and technical leads.** Onboarding spans legal agreements and API credential setup, so expect both commercial and developer steps.
 
-> [card] [Start onboarding](mailto:institutional@polymarket.us)
+> [card] [Start onboarding](mailto:institutional@polymarket.com)
 >
-> Email **[institutional@polymarket.us](mailto:institutional@polymarket.us)** to kick off the process and get your onboarding folder set up.
+> Email **[institutional@polymarket.com](mailto:institutional@polymarket.com)** to kick off the process and get your onboarding folder set up.
 
 ## At a glance
 
@@ -73,7 +73,7 @@ Authentication uses Private Key JWT with RSA keys. Generate a key pair **per env
 
 1. Create a Google Drive folder containing your **public key file(s)** and your completed agreement(s).
 2. Grant access to the folder as directed by your Polymarket US contact.
-3. Email [institutional@polymarket.us](mailto:institutional@polymarket.us) with your firm name and a link to the folder.
+3. Email [institutional@polymarket.com](mailto:institutional@polymarket.com) with your firm name and a link to the folder.
 
 > [!NOTE]
 >

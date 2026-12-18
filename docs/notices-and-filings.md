@@ -132,5 +132,29 @@ New Exchange and Clearing notices, each tagged and linked to its PDF on polymark
 
 [Weekly Notification of Fee Schedule Change](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Weekly%20Notification%20of%20Fee%20Schedule%20Change%20\(2026.10.12\).pdf)
 
+**September 9, 2025**
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.7](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.7%20\(2025.09.09\).pdf)
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.8](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.8%20\(2025.09.09\).pdf)
+
+**August 11, 2025**
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.6](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.6%20\(2025.08.11\).pdf)
+
+**August 8, 2025**
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.2](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.2%20\(2025.08.08\).pdf)
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.3](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.3%20\(2025.08.08\).pdf)
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.4](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.4%20\(2025.08.08\).pdf)
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.5](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.5%20\(2025.08.08\).pdf)
+
+**February 3, 2025**
+
+[QC Clearing 40.6(a) Rule Submission QCC.2025.1](https://polymarketexchange.com/files/clearing-notices/QC%20Clearing%2040.6\(a\)%20Rule%20Submission%20QCC.2025.1%20\(2025.02.03\).pdf)
+
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

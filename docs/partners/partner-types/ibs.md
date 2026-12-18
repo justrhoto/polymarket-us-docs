@@ -26,7 +26,7 @@ Introducing Brokers (IBs) integrate with Polymarket US using the **same workflow
 >
 > Download the IB Participant Agreement for Polymarket Exchange
 
-Polymarket US partners with licensed Introducing Brokers (IBs) to provide customers access to prediction markets on our platform. Polymarket US reviews all IB applications and may approve, deny, or condition applications at its discretion in an impartial and transparent manner. Decisions are communicated in writing with specified rationale. IBs may request reconsideration within 28 business days. To learn more about becoming an Introducing Broker with Polymarket US, please contact **[institutional@polymarket.us](mailto:institutional@polymarket.us)**
+Polymarket US partners with licensed Introducing Brokers (IBs) to provide customers access to prediction markets on our platform. Polymarket US reviews all IB applications and may approve, deny, or condition applications at its discretion in an impartial and transparent manner. Decisions are communicated in writing with specified rationale. IBs may request reconsideration within 28 business days. To learn more about becoming an Introducing Broker with Polymarket US, please contact **[institutional@polymarket.com](mailto:institutional@polymarket.com)**
 
 ## How IBs integrate
 

@@ -222,13 +222,13 @@ result = order_stub.CreateVendorOrder(request, metadata=metadata)
 print(result.status, result.id, result.funding_request_id)
 ```
 
-The partner launch allowlist is intentionally narrow. Set only the fields shown for this use case; `order.user`, `order.session_id`, non-FOK time-in-force values, non-default `good_till_time`, and every unsupported feature are rejected with `INVALID_ARGUMENT` naming the offending field. See the [supported-fields table](https://docs.polymarket.us/partners/orders/data-model.md) and the [cash-order example](https://docs.polymarket.us/partners/orders/create-order.md#consumer-cash-order-spend-20).
+The partner launch allowlist is intentionally narrow. Set only the fields shown for this use case; `order.user`, `order.session_id`, a `good_till_time` without `TIME_IN_FORCE_GOOD_TILL_TIME`, and every unsupported feature are rejected with `INVALID_ARGUMENT` naming the offending field. See the [supported-fields table](https://docs.polymarket.us/partners/orders/data-model.md) and the [cash-order example](https://docs.polymarket.us/partners/orders/create-order.md#consumer-cash-order-spend-20).
 
 Handle all three durable outcomes:
 
 | Status | Meaning | What you do |
 | - | - | - |
-| `VENDOR_ORDER_STATUS_ACCEPTED` | The exchange durably accepted the order — including an order that matched immediately or was cancelled under fill-or-kill. Acceptance does not mean the order is resting or filled. | Learn execution outcomes from Drop Copy and add the declared fee to your accrual. |
+| `VENDOR_ORDER_STATUS_ACCEPTED` | The exchange durably accepted the order — including an order that is resting, matched immediately, or was cancelled under fill-or-kill. Acceptance does not mean the order is filled. | Learn execution outcomes from Drop Copy and add the declared fee to your accrual. |
 | `VENDOR_ORDER_STATUS_REJECTED` | The order was rejected. Nothing was recorded and no fee accrues. | Surface the rejection; nothing to clean up. |
 | `VENDOR_ORDER_STATUS_PENDING` | The durable exchange outcome was not confirmed within the deadline. | Retry the identical request with the **same** `idempotency_key` and `clord_id` until terminal. |
 
@@ -388,7 +388,7 @@ if __name__ == "__main__":
 pip install PyJWT cryptography requests grpcio
 ```
 
-The `polymarket.v1`, `polymarket.us.cashmovement.v1`, and `polymarket.us.orderfunding.v1` stubs are generated from API protos provided during beta enablement — contact [institutional@polymarket.us](mailto:institutional@polymarket.us) if you don't have them.
+The `polymarket.v1`, `polymarket.us.cashmovement.v1`, and `polymarket.us.orderfunding.v1` stubs are generated from API protos provided during beta enablement — contact [institutional@polymarket.com](mailto:institutional@polymarket.com) if you don't have them.
 
 ## Next steps
 
