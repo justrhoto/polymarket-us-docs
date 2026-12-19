@@ -20,6 +20,10 @@ New Exchange and Clearing notices, each tagged and linked to its PDF on polymark
 
 * Add the feed to any RSS reader: `https://docs.polymarket.us/notices-and-filings/rss.xml`
 
+**December 11, 2026**
+
+[Modifications to the Deposit and Trading Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Deposit%20and%20Trading%20Incentive%20Program%20\(2026.12.11\).pdf)
+
 **December 10, 2026**
 
 [Maintenance Window 12.10.2026](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Maintenance%20Window%2012.10.2026%20\(2026.12.10\).pdf)
