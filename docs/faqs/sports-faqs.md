@@ -291,9 +291,9 @@ All Winner, Spread, and Total markets include overtime unless explicitly stated.
 
 ### NBA player prop stat corrections
 
-NBA player prop Contracts settle on the first official game book the NBA releases after the game concludes. Stat corrections the NBA makes after that game book is released do not affect settlement.
+NBA player prop Contracts no longer settle on the first official game book. Stat corrections the NBA makes before a Contract settles are reflected in its settlement. Stat corrections made after settlement do not affect it. This applies to NBA player prop Contracts created on or after December 19, 2026 at 4:00 PM ET.
 
-This applies to Points, Assists, Rebounds, Points+Rebounds+Assists, Threes, Blocks, Steals, Double-Double, and Triple-Double markets on games played on or after November 16, 2026.
+NBA player prop Contracts created before that time settle under the rules they were created with: on the first official game book the NBA releases after the game concludes, and stat corrections made after that game book is released do not affect settlement. That rule covers Points, Assists, Rebounds, Points+Rebounds+Assists, Threes, Blocks, Steals, Double-Double, and Triple-Double markets on games played from November 16, 2026.
 
 ***
 
