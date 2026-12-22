@@ -507,10 +507,6 @@ Deposit fees apply to deposits made on or after December 1, 2026. The applicable
 
 Yes. Taker fees are deducted from your balance at the time of the trade. Maker rebates are credited to your balance at the time of the fill.
 
-### Can fees ever be zero?
-
-Yes. Fees are rounded to the nearest cent. On small trades (low quantity or prices near \$0.00 or \$1.00), the fee can round down to \$0.00.
-
 ### Do I pay fees when my order is canceled or expires?
 
 No. Fees are only charged when a trade executes. If your order is canceled, expires, or is rejected, no fee is charged.

@@ -20,9 +20,9 @@ Current incentive programs may include:
 
 | Program | Applies to | Requirement |
 | - | - | - |
-| **[Deposit Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Deposit%20Incentive%20Program%20\(2026.10.26\).pdf)** | Deposit-based credits | Make the applicable qualifying deposit |
+| **[Deposit Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Deposit%20Incentive%20Program%20\(2026.12.09\).pdf)** | Deposit-based credits | Make the applicable qualifying deposit |
 | **[Refer-A-Friend Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Refer-A-Friend%20Incentive%20Program%20\(2026.10.26\).pdf)** | Fixed referral credits | Referred friend onboards and makes a qualifying deposit; both Participants receive a credit |
-| **[Sequential Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Sequential%20Incentive%20Program%20\(2026.10.26\).pdf)** | Daily credits | Deposit and satisfy daily engagement requirements |
+| **[Sequential Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Sequential%20Incentive%20Program%20\(2026.12.09\).pdf)** | Daily credits | Deposit and satisfy daily engagement requirements |
 | **[Deposit and Trading Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Deposit%20and%20Trading%20Incentive%20Program%20\(2026.10.26\).pdf)** | Credits for qualifying deposit and trading activity | Make a qualifying deposit and/or satisfy trading activity requirements |
 
 Polymarket US may withhold, cancel, or reverse incentives in cases of suspected fraud, abuse, manipulation, self-dealing, self-referral, coordinated activity, or other activity inconsistent with the applicable program terms or Polymarket US rules.
@@ -63,7 +63,7 @@ Incentive credits will be credited within seven (7) days of all applicable campa
 
 ## Sequential Incentive Program
 
-Details for the Sequential Incentive Program will be published here once the program is live.
+Terms for the Sequential Incentive Program Campaign, live December 23, 2026, can be found [here](https://poly.market/polydaystc).
 
 ## Deposit and Trading Incentive Program
 
@@ -77,24 +77,24 @@ Incentive credits are subject to a maximum of \$1,000 per Participant per campai
 
 A Participant qualifies only for the campaign presented to them.
 
-Active campaigns:
+Live December 23 - 30, 2026:
 
-| Campaign | Qualifying Deposit | Incentive Credit |
+| Campaign | Qualifying Trading Amount | Incentive Credit |
 | - | - | - |
-| Campaign A | Deposit at least \$1,000 | Receive \$250 |
-| Campaign B | Deposit at least \$500 | Receive \$100 |
-| Campaign C | Deposit at least \$250 | Receive \$50 |
-| Campaign D | Deposit at least \$100 | Receive \$25 |
-| Campaign E | Deposit at least \$50 | Receive \$10 |
-| Campaign F | Deposit at least \$500 | Receive \$250 |
-| Campaign G | Deposit at least \$250 | Receive \$100 |
-| Campaign H | Deposit at least \$100 | Receive \$50 |
-| Campaign I | Deposit at least \$50 | Receive \$25 |
-| Campaign J | Deposit at least \$25 | Receive \$10 |
+| Campaign A | Trade at least \$500 | Receive \$100 |
+| Campaign B | Trade at least \$250 | Receive \$50 |
+| Campaign C | Trade at least \$100 | Receive \$20 |
+| Campaign D | Trade at least \$50 | Receive \$10 |
+| Campaign E | Trade at least \$25 | Receive \$5 |
+| Campaign F | Trade at least \$500 | Receive \$250 |
+| Campaign G | Trade at least \$100 | Receive \$50 |
+| Campaign H | Trade at least \$50 | Receive \$20 |
+| Campaign I | Trade at least \$25 | Receive \$10 |
+| Campaign J | Trade at least \$15 | Receive \$5 |
 
 Participants are eligible for a campaign based on their prior deposit and trading activity.
 
-Incentive credits will be credited within seven (7) days of all applicable campaign requirements being satisfied. Participants receive only the incentives they qualify for under the applicable campaign terms.
+Incentive credits will be credited within seven (7) days of all applicable campaign requirements being satisfied. Participants receive only the incentives they qualify for under the applicable campaign terms. Promotional trading credits issued under this Campaign expire thirty (30) days from issuance.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
