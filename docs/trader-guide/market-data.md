@@ -12,110 +12,99 @@ agent:
 
 # Market Data
 
-> Accessing market data and order books
+> Real-time institutional order books, best bid/offer, and gRPC streaming
 
 ## Available Market Data
 
-**Instrument Reference Data**: Symbols and metadata, trading state and limits, contract specifications, expiration dates
+* **Best bid/offer (BBO):** The best bid and offer for an instrument.
+* **Order books:** Aggregated price levels through REST, or aggregated and unaggregated books through gRPC streaming.
+* **Market statistics:** Fields such as last trade price and session volume in market data updates. These are not a tick-by-tick trade tape.
 
-**Order Book Data**: Aggregated order book depth, best bid and offer (BBO), multiple price levels
-
-**Trading State**: Market status (open, closed, halted), trading hours, circuit breakers
+Instrument listings, metadata, contract specifications, trading schedules, and instrument states are documented separately in [Reference Data](https://docs.polymarket.us/institutional/refdata/overview.md).
 
 ## Live Market Data Delivery
 
-Market data is delivered via the **Market Data Subscription API** over long-lived HTTP connections.
+Use the gRPC [Market Data Stream](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md) for real-time updates. gRPC is language agnostic; the reference includes Python and Go examples.
 
-**Key characteristics**: Server pushes updates over persistent connection; snapshot-style updates (each message is complete); treat each message as a full update unless documentation specifies delta semantics; no WebSockets (uses HTTP streaming).
+* **CreateMarketDataSubscription:** Subscribe to a fixed list of symbols or an all-instrument subscription. All-instrument subscriptions exclude combos.
+* **BiDirectionalStreamMarketData:** Add and remove symbols on an open stream.
+
+See the [streaming reference](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md) for request fields, response messages, subscription limits, and method-specific behavior.
 
 ## Order Books
 
-**Are order books aggregated?**
+REST [Order Book API](https://docs.polymarket.us/institutional/orderbook/overview.md) endpoints return aggregated depth: orders at the same price are combined into a single price level.
 
-Yes. REST order book endpoints return aggregated depth only. Multiple orders at the same price level are combined; individual order IDs are not visible in market data; only aggregate quantity is shown per price level.
+gRPC market data subscriptions support both formats:
 
-**Price levels available**: Multiple levels of depth (configurable), best bid/offer always included, deeper book available with appropriate scopes.
+* **Aggregated (default):** `unaggregated=false` combines quantity at each price level.
+* **Unaggregated (L3):** `unaggregated=true` requests the raw book instead of combining orders by price.
 
-## Price and Quantity Encoding
-
-**Are prices and quantities floating point?**
-
-No. All prices and quantities are **integer-encoded strings**.
-
-**Example:**
-
-```json theme={null}
-{
-  "price": "550",  // Divide by price_scale (e.g., 550 / 1000 = 0.55)
-  "quantity": "1000"  // Integer quantity
-}
-```
-
-Always use string parsing for prices and quantities. Never use floating-point math for price calculations.
-
-## Trade Tape
-
-**Is there a public trade tape?**
-
-No. Trades are not disseminated via market data APIs. You can only see your own trades via [Reporting APIs](https://docs.polymarket.us/trader-guide/reporting.md) and your own executions via [Order subscriptions](https://docs.polymarket.us/trader-guide/streaming-apis.md).
+The public streaming `BookEntry` contains price and quantity; it does not expose order IDs or participant identities. Unaggregated books therefore do not identify your own orders. Use [Order Management](https://docs.polymarket.us/trader-guide/order-management.md) or [Order Streaming](https://docs.polymarket.us/streaming-endpoints/order-stream.md) for your own order lifecycle and executions.
 
 ## Market Data Scopes
 
-**Basic market data** (`read:marketdata`): Best bid/offer, top-of-book snapshots, basic instrument data
+| Scope | Data Access |
+| - | - |
+| `read:marketdata` | REST BBO and `CreateMarketDataSubscription`, including unaggregated books |
+| `read:l2marketdata` | REST L2 order book depth |
 
-**Level 2 market data** (`read:l2marketdata`): Full order book depth, multiple price levels, aggregate depth
+There is no separate L3 scope. Request unaggregated streaming data using `unaggregated=true`; `read:l2marketdata` applies to the REST L2 endpoint, not to selecting the streaming book format.
 
-**Reference data** (`read:instruments`): Instrument listings, metadata and specifications, trading schedules
+Reference data uses `read:instruments`; see [Reference Data](https://docs.polymarket.us/institutional/refdata/overview.md).
 
 ## Subscribing to Market Data
 
-Use the Market Data Subscription API to receive updates:
+For example, send this request to `polymarket.v1.MarketDataSubscriptionAPI/CreateMarketDataSubscription`:
 
-```
-POST /v1/marketdata/subscribe
+```json theme={null}
 {
-  "instruments": ["tec-nfl-sbw-2026-02-08-kc", "aec-nfl-buf-nyj-2025-01-15", "cpc-btc-updown-15m-2026-09-21-0015z", "cpausp-gold-updown-15m-2026-10-22-1630z", "cpngf-natgas-updown-15m-2026-11-15-2315z", "ivcusfhmh-usa500-updown-15m-2026-11-30-1445z"],
-  "dataType": "orderbook"
+  "symbols": ["tec-nfl-sbw-2026-02-08-kc", "ivcusfhmh-usa500-updown-15m-2026-11-30-1445z"],
+  "unaggregated": true,
+  "depth": 10,
+  "snapshot_only": false
 }
 ```
 
-The connection remains open and the server pushes updates as market conditions change.
+Use a gRPC client with TLS and Auth0 bearer-token metadata. See [Getting Started with gRPC](https://docs.polymarket.us/streaming-endpoints/getting-started.md) for connection setup and the [Market Data Stream](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md) for complete examples.
 
 ## Update Frequency
 
-Market data updates are sent on every change to the order book, at regular intervals (even if no changes), and as snapshots (full book, not deltas).
+Book updates are snapshots of the requested book, not order-by-order deltas. Updates can be coalesced: when a newer book for a symbol replaces one waiting to be sent, the intermediate book is skipped. Do not expect a message for every order book change or use the stream as a lossless event history.
+
+Replace the local book for a symbol with each received book update. Heartbeats indicate stream liveness; they are not fresh book snapshots. See [subscription behavior](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md#create-subscription-behavior) for slow-reader and reconnection behavior specific to `CreateMarketDataSubscription`.
+
+## Price and Quantity Encoding
+
+REST JSON encodes `int64` price and quantity fields as strings; gRPC uses protobuf integer fields. Decode prices and quantities with the instrument's scaling factors rather than treating the raw values as decimal prices or whole contracts.
+
+See the [shared message reference](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md#shared-message-reference) for field definitions and scaling.
+
+## Trade Tape
+
+Market statistics are not a complete public trade tape. Use [Reporting APIs](https://docs.polymarket.us/trader-guide/reporting.md) for your own trades and [Order Streaming](https://docs.polymarket.us/streaming-endpoints/order-stream.md) for your own executions.
 
 ## Best Practices
 
-**Cache reference data**: Instrument metadata changes infrequently. Cache it locally and refresh periodically (every 5-15 minutes).
-
-**Use streaming for real-time data**: Don't poll market data endpoints repeatedly. Use the subscription API for live updates.
-
-**Handle reconnections**: Streaming connections can drop. Implement automatic reconnection with exponential backoff.
-
-**Process snapshots correctly**: Each market data message is a complete snapshot. Replace your local book state with each update.
+* Use streaming for continuous updates and REST for occasional snapshots.
+* Keep the receive loop running and process book snapshots promptly.
+* Implement reconnection with backoff and recreate subscriptions after a disconnect.
+* Monitor timestamps and heartbeats to detect stale data.
+* Cache instrument metadata separately using [Reference Data](https://docs.polymarket.us/institutional/refdata/overview.md).
 
 ## Troubleshooting
 
 **Market data seems stale**
 
-Check:
-
-* Is your subscription still active?
-* Has the connection dropped?
-* Is the market actually open?
+Check whether the connection and subscription are active, whether heartbeats are arriving, and whether the instrument is trading. A slow reader can skip intermediate updates because of coalescing.
 
 **Missing price levels**
 
-Check:
+For REST depth, check the `read:l2marketdata` scope. For streaming, check the requested `depth` and `unaggregated` options. Confirm there is liquidity at the requested levels.
 
-* Do you have the `read:l2marketdata` scope?
-* Are you requesting depth parameter correctly?
-* Is there actually liquidity at those levels?
+**Need to identify your own orders**
 
-**Can't see my own orders in the book**
-
-Correct behavior. Market data shows aggregated depth only. To see your own orders, use the [Order Management](https://docs.polymarket.us/trader-guide/order-management.md) APIs.
+Public book entries do not include order IDs, even in unaggregated mode. Use [Order Streaming](https://docs.polymarket.us/streaming-endpoints/order-stream.md) or [Order Management](https://docs.polymarket.us/trader-guide/order-management.md).
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

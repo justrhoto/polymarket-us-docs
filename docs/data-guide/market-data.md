@@ -12,14 +12,15 @@ agent:
 
 # Market Data
 
-> Access real-time and historical market data from the Polymarket Exchange
+> Access current institutional order book snapshots and real-time gRPC market data
 
 ## Overview
 
-Public market data available to all users:
+Market data available with the required API scopes:
 
 * **Best Bid/Offer (BBO)** - Current best prices
-* **L2 Order Book** - Full depth of market
+* **L2 Order Book** - Aggregated order book snapshots
+* **gRPC streams** - Aggregated or unaggregated order books
 
 Private trade data (requires account access):
 
@@ -29,8 +30,8 @@ Private trade data (requires account access):
 
 | Scope | Data Access |
 | - | - |
-| `read:marketdata` | BBO, streaming market data |
-| `read:l2marketdata` | Full L2 order book depth |
+| `read:marketdata` | BBO, streaming market data (including unaggregated books) |
+| `read:l2marketdata` | REST L2 order book depth |
 
 ## REST API Endpoints
 
@@ -106,7 +107,7 @@ For real-time updates, use the gRPC [Market Data Stream](https://docs.polymarket
 
 * REST endpoints are subject to [rate limits](https://docs.polymarket.us/trader-guide/rate-limits.md)
 * Use streaming (gRPC) for real-time data to reduce API calls
-* Cache reference data locally
+* Cache instrument metadata separately using [Reference Data](https://docs.polymarket.us/institutional/refdata/overview.md)
 
 ### Connection Management
 
@@ -117,8 +118,8 @@ For real-time updates, use the gRPC [Market Data Stream](https://docs.polymarket
 ### Data Handling
 
 * Validate timestamps to detect stale data
-* Handle gaps in sequence numbers appropriately
-* Store historical data locally for analysis
+* Replace the local book with each snapshot; intermediate updates can be skipped through coalescing
+* Store received snapshots locally if you need a record for analysis
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

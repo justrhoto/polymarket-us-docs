@@ -43,7 +43,7 @@ Use **long-lived gRPC streams** for continuous updates on Polymarket US. Keep th
 | `CreateDropCopySubscription` | **1** per firm per environment | Firm-wide executions. `symbols=[]` is all symbols. There is no order-id filter. |
 | `CreateTradeCaptureReportSubscription` | **1** | Same shape as Drop Copy. |
 | `CreatePositionChangeSubscription` | **1** | Firm-wide position changes. |
-| `CreateInstrumentStateChangeSubscription` | **1** | Live state transitions. Load initial state from `ListInstruments`; see [Snapshot vs resume](#snapshot-vs-resume). |
+| `CreateInstrumentStateChangeSubscription` | **1** | Instrument state updates. See [Snapshot vs resume](#snapshot-vs-resume). |
 | `CreateOrderSubscription` | **1** | Empty `symbols` is all symbols for the requested accounts. **No** per-stream symbol cap. |
 | `CreateMarketDataSubscription` | Based on symbol coverage and redundancy needs | Stay within the [symbol limit](https://docs.polymarket.us/streaming-endpoints/market-data-stream.md#symbol-limit) and shared concurrent-stream limit. See [Market data streams](#market-data-streams). |
 | `BiDirectionalStreamMarketData` | For frequently changing symbol sets | Add or remove symbols on the same connection; batch changes to reduce repeated books. |
@@ -79,7 +79,7 @@ Not every stream starts with a snapshot. Do not copy a snapshot client onto Drop
 | Drop Copy / trade capture / position change | **No snapshot.** Live (or replay from token). | Pass the last **committed** `resume_token`. Dedup `execution.id` / trade id. |
 | Order stream | Snapshot of open orders, then updates. No `resume_token`. | Reconnect. Take the new snapshot. |
 | Market data | Snapshot, then updates (`snapshot_only: false`). | Reconnect. Take the new snapshot. |
-| Instrument state change | **No snapshot.** Live state transitions (or replay from token or time). Get initial state from `ListInstruments`. | Pass the last applied `resume_token`. If it has expired, reload state from `ListInstruments` and reopen without a token. |
+| [Instrument state change](https://docs.polymarket.us/streaming-endpoints/dropcopy-stream.md#starting-and-resuming) | Instrument state updates; confirm snapshot and resume support for your endpoint. | Reconcile current states with `ListInstruments`; confirm resume support before using a checkpoint. |
 | Balance ledger | Replay from `resume_time`, then live. | Pass the last applied `update_time`. |
 
 Unary reads (`SearchExecutions`, `SearchTrades`, `GetOrderBook`) are **anchors**, not a substitute for the stream. See [Reconciliation](https://docs.polymarket.us/partners/reconciliation.md).
@@ -114,7 +114,7 @@ flowchart TD
 
 ## Knowing you are caught up
 
-A stream opened with a `resume_token` or `resume_time` delivers the backlog first. A fill for an order you just placed arrives only after the replay reaches it. The fill is not missing — it is queued behind older executions. If you do not need past executions, open the stream with neither field. See [Resume semantics](https://docs.polymarket.us/streaming-endpoints/dropcopy-stream.md#resume-semantics).
+An execution Drop Copy stream opened with a `resume_token` or `resume_time` delivers the backlog first. A fill for an order you just placed arrives only after the replay reaches it. The fill is not missing — it is queued behind older executions. If you do not need past executions, open the stream with neither field. See [Resume semantics](https://docs.polymarket.us/streaming-endpoints/dropcopy-stream.md#resume-semantics).
 
 The stream sends no explicit caught-up message. Use this heuristic:
 

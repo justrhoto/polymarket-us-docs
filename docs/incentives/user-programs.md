@@ -77,7 +77,7 @@ Incentive credits are subject to a maximum of \$1,000 per Participant per campai
 
 A Participant qualifies only for the campaign presented to them.
 
-Live December 23 - 30, 2026:
+Terms for the Deposit and Trading Incentive Program Campaign, live December 23-29, 2026, can be found [here](https://poly.market/polydaystermsandconditions-existingusers).
 
 | Campaign | Qualifying Trading Amount | Incentive Credit |
 | - | - | - |

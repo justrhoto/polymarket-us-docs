@@ -173,5 +173,11 @@ Below is a list of Business Message Reject (35=j) error strings produced by the 
 
 **Fix**: Restart your session with ResetSeqNumFlag (141=Y) on Logon to reset sequence numbers to 1, or manually resync sequence numbers with your FIX engine.
 
+### 11. Market Data Session Logged Out Right After Logon
+
+**Cause**: A market data gateway restarted unexpectedly and came back a few sequence numbers behind the messages your session already received. Your FIX engine rejects the lower numbers and logs out, typically with a Logout (35=5) text like `MsgSeqNum too low, expecting N but received M`, and it does the same on every reconnect.
+
+**Fix**: Log on once with ResetSeqNumFlag (141=Y) and MsgSeqNum (34) set to 1. Both sides restart at 1. No market data is lost; resubscribe as after any reconnect. If you do nothing, the session recovers at the daily session reset (17:01 ET).
+
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

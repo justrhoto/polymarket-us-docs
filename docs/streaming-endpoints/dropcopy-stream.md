@@ -298,30 +298,22 @@ Stream market state changes (halts, opens, closes).
 
 | Field | Type | Required | Description |
 | - | - | - | - |
-| `resume_token` | `bytes` | No | Resume from previous position |
-| `resume_time` | `Timestamp` | No | Resume from specific time |
-| `symbols` | `list[str]` | No | Filter by symbols |
+| `resume_token` | `bytes` | No | Optional resume field; confirm endpoint support before use. See [Starting and resuming](#starting-and-resuming). |
+| `resume_time` | `Timestamp` | No | Optional resume field; confirm endpoint support before use. See [Starting and resuming](#starting-and-resuming). |
+| `symbols` | `list[str]` | No | Filter instrument state updates by symbol. |
 
 ### Response Fields
 
 | Field | Type | Description |
 | - | - | - |
-| `resume_token` | `bytes` | Store for reconnection |
-| `instruments` | `list[Instrument]` | Updated instrument states |
+| `resume_token` | `bytes` | Checkpoint field; confirm replay support for your endpoint before using a returned token to reconnect. |
+| `instruments` | `list[Instrument]` | Instrument state updates. |
 
 ### Starting and resuming
 
-The stream sends state transitions only. It does not send a snapshot of current instrument states.
+This section describes `polymarket.v1.DropCopyAPI/CreateInstrumentStateChangeSubscription`. Confirm snapshot and resume support for your endpoint before relying on an initial snapshot or replaying missed transitions with `resume_token` or `resume_time`.
 
-| Request | What the stream delivers |
-| - | - |
-| No `resume_token` and no `resume_time` | Live state transitions, starting when the stream opens. Nothing earlier is replayed. |
-| `resume_token` | Every state transition after that token, then live transitions. |
-| `resume_time` | Every state transition from that time, then live transitions. |
-
-The two resume fields are mutually exclusive. Send one or neither.
-
-On first connect, call `ListInstruments` to load current states, then open the stream with neither resume field. Persist the latest `resume_token` you have applied, including tokens on responses with no instruments, and pass it on reconnect.
+Use `ListInstruments` to load or reconcile current instrument states. Keep the subscription open for state updates, and reconcile current states after a disconnect. Pass `symbols` if you only need specific instruments.
 
 ### Instrument States
 
@@ -431,7 +423,7 @@ def stream_position_changes(self, symbols: list = None):
 
 Keep **one** long-lived Drop Copy stream per environment. Do not open a stream per order, and do not cancel the RPC after a few seconds — that restarts replay and never catches up. See [Streaming Best Practices](https://docs.polymarket.us/streaming-endpoints/streaming-best-practices.md).
 
-Execution, trade-capture, position-change, and instrument-state-change streams carry `resume_token` for reconnect:
+Execution, trade-capture, and position-change streams carry `resume_token` for reconnect:
 
 ```python theme={null}
 # Store resume_token from each response

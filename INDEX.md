@@ -400,6 +400,15 @@
 | [Incentives API Overview](docs/institutional/incentives/overview.md) |  |  |  |
 | [Get Incentive Earnings](docs/api-reference/incentives/get-incentive-earnings.md) | GET | `/v1/incentives/earnings` | `https://api.prod.polymarketexchange.com` |
 
+### Reference Data
+
+| Page | Method | Path | Server |
+| --- | --- | --- | --- |
+| [Reference Data API Overview](docs/institutional/refdata/overview.md) |  |  |  |
+| [List instruments](docs/api-reference/referencedata/list-instruments.md) | POST | `/v1/refdata/instruments` | `https://api.prod.polymarketexchange.com` |
+| [Get instrument metadata](docs/api-reference/referencedata/get-instrument-metadata.md) | POST | `/v1/refdata/metadata` | `https://api.prod.polymarketexchange.com` |
+| [List symbols](docs/api-reference/referencedata/list-symbols.md) | POST | `/v1/refdata/symbols` | `https://api.prod.polymarketexchange.com` |
+
 ### Health
 
 | Page | Method | Path | Server |
@@ -493,15 +502,6 @@
 | [Tier API Overview](docs/institutional/tier/overview.md) |  |  |  |
 | [Get account tiers](docs/api-reference/tier/get-account-tiers.md) | GET | `/v1/tier/account-tiers` | `https://api.prod.polymarketexchange.com` |
 
-### Reference Data
-
-| Page | Method | Path | Server |
-| --- | --- | --- | --- |
-| [Reference Data API Overview](docs/institutional/refdata/overview.md) |  |  |  |
-| [List instruments](docs/api-reference/referencedata/list-instruments.md) | POST | `/v1/refdata/instruments` | `https://api.prod.polymarketexchange.com` |
-| [Get instrument metadata](docs/api-reference/referencedata/get-instrument-metadata.md) | POST | `/v1/refdata/metadata` | `https://api.prod.polymarketexchange.com` |
-| [List symbols](docs/api-reference/referencedata/list-symbols.md) | POST | `/v1/refdata/symbols` | `https://api.prod.polymarketexchange.com` |
-
 ### Accounts
 
 | Page | Method | Path | Server |
@@ -562,7 +562,7 @@
 | [Health Check](docs/trader-guide/health-check.md) | Monitor API service status |
 | [Accounts & Identity](docs/trader-guide/accounts-identity.md) | Understanding account hierarchy and identity resolution |
 | [Authentication](docs/trader-guide/authentication-troubleshooting.md) | Resolving authentication and authorization issues |
-| [Market Data](docs/trader-guide/market-data.md) | Accessing market data and order books |
+| [Market Data](docs/trader-guide/market-data.md) | Real-time institutional order books, best bid/offer, and gRPC streaming |
 | [Sports Schema](docs/trader-guide/sports-schema.md) | Common instrument fields for safely identifying sports markets |
 | [Crypto Schema](docs/trader-guide/crypto-schema.md) | Instrument fields for safely identifying crypto price markets |
 | [Metals Schema](docs/trader-guide/metals-schema.md) | Instrument fields for safely identifying gold and silver price markets |
@@ -591,7 +591,7 @@
 | [Getting Started with gRPC Streaming](docs/streaming-endpoints/getting-started.md) | Quick start guide for setting up gRPC streaming with Python |
 | [Authentication](docs/streaming-endpoints/authentication.md) | How to authenticate with the Polymarket Exchange API using Private Key JWT |
 | [Streaming Best Practices](docs/streaming-endpoints/streaming-best-practices.md) | Keep gRPC streams long-lived. One Drop Copy per firm. Persist resume_token after you apply. Do not cancel mid-replay. |
-| [Market Data Streaming](docs/streaming-endpoints/market-data-stream.md) | Real-time market data streaming via gRPC with Python |
+| [Market Data Streaming](docs/streaming-endpoints/market-data-stream.md) | Real-time market data streaming via gRPC |
 | [Order Execution Streaming](docs/streaming-endpoints/order-stream.md) | Real-time order and execution updates via gRPC with Python |
 | [RFQ Events Streaming](docs/streaming-endpoints/rfq-events-stream.md) | Live RFQ, quote, and trade events through RFQAPI |
 | [DropCopy & Trade Capture Streaming](docs/streaming-endpoints/dropcopy-stream.md) | Real-time execution reports and trade capture via gRPC |
@@ -617,7 +617,7 @@
 | --- | --- |
 | [Data Guide Overview](docs/data-guide/overview.md) | Explore market data, reference information, and reports, and choose the right access method |
 | [Candlestick Data](docs/data-guide/candlestick-data.md) | Generate candlestick data for market analysis and charting |
-| [Market Data](docs/data-guide/market-data.md) | Access real-time and historical market data from the Polymarket Exchange |
+| [Market Data](docs/data-guide/market-data.md) | Access current institutional order book snapshots and real-time gRPC market data |
 | [Reference Data](docs/data-guide/reference-data.md) | Query instruments, symbols, and metadata from the Polymarket Exchange |
 | [Sports Data](docs/data-guide/sports-data.md) | Sports players, teams, and league data available through the ISV gateway |
 | [Asset Master](docs/data-guide/asset-master.md) | Hierarchical structure of instruments on the Polymarket Exchange |

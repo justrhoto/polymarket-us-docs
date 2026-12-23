@@ -64,16 +64,11 @@ Orders in other buckets are not affected, including:
 
 ## Execution and Cancel Timing
 
-MQP is applied as part of the matching process:
-
-1. The execution that causes the bucket's traded quantity to reach or exceed the threshold is processed normally.
-2. Once MQP triggers, the matching engine cancels remaining eligible resting orders in that bucket.
-
-MQP does not prevent an aggressing order from matching against all eligible resting orders it can reach during that matching event. This means the traded quantity may exceed the configured threshold during a single aggressing order's sweep.
+When MQP triggers, the aggressing order can finish its sweep. Resting orders in the same bucket on other tickers can still fill before their cancellations take effect. Total fills can exceed the threshold.
 
 ## Reset Behavior
 
-After MQP triggers and cancels orders in a bucket, the bucket's rolling interval tracking is reset immediately. The account may reuse the same `clord_link_id` and continue trading without automatic cancellation unless and until the threshold is reached again in a new interval.
+The bucket's rolling fill count resets as soon as MQP triggers, even if cancellations are still pending. A new order with the same `clord_link_id` can also be canceled if it reaches the book before the exchange processes the cancellation for that ticker.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

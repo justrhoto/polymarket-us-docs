@@ -194,12 +194,6 @@ Fee = C × p × [Θ × (1 - p) + 0.06 × (1 - p)^4]
 
 `C` is the number of contracts and `p` is the decimal combo execution price. The current combo formula, price table and examples remain in effect until activation. See [Combo Taker Fees](https://docs.polymarket.us/fees.md#combo-taker-fees).
 
-**November 5, 2026**
-
-Instrument state change resume semantics
-
-* **Corrected:** the [instrument state change subscription](https://docs.polymarket.us/streaming-endpoints/dropcopy-stream.md#starting-and-resuming) does not send a current-state snapshot. Without a resume field it delivers live state transitions. With `resume_token` or `resume_time` it replays transitions from that position, then continues live. Load initial state from `ListInstruments`, persist the latest `resume_token`, and pass it on reconnect. [Streaming Best Practices](https://docs.polymarket.us/streaming-endpoints/streaming-best-practices.md#snapshot-vs-resume) previously described a snapshot on connect.
-
 **October 22, 2026**
 
 Gold and silver Up/Down markets

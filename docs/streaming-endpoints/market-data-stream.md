@@ -12,9 +12,9 @@ agent:
 
 # Market Data Streaming
 
-> Real-time market data streaming via gRPC with Python
+> Real-time market data streaming via gRPC
 
-Subscribe to real-time market data updates including order book depth, instrument states, and trade statistics using Python and gRPC.
+Subscribe to real-time order book and market statistics updates over gRPC. Use any language with gRPC support; Python and Go examples are included below.
 
 > [!NOTE]
 >
@@ -33,7 +33,11 @@ The service provides two streaming methods.
 | [`CreateMarketDataSubscription`](#createmarketdatasubscription) | A fixed list of symbols, or all instruments with new listings picked up automatically (excluding combos) |
 | [`BiDirectionalStreamMarketData`](#bidirectionalstreammarketdata) | Adding and removing symbols on an open stream without reconnecting |
 
+Both methods support aggregated books (default) and unaggregated books via `unaggregated=true`. No separate L3 scope is required. See [Market Data Scopes](https://docs.polymarket.us/trader-guide/market-data.md#market-data-scopes).
+
 Both methods use the [shared message reference](#shared-message-reference) for update fields, book entries, price and quantity encoding, statistics, and instrument states.
+
+Book updates are snapshots. Updates for the same symbol can be coalesced while waiting to be sent, so intermediate books may be skipped. Neither method guarantees a message for every order book change.
 
 ```protobuf theme={null}
 service MarketDataSubscriptionAPI {
@@ -637,12 +641,12 @@ Both streaming methods deliver book and statistics updates using `MarketDataUpda
 
 #### BookEntry Structure
 
-Each price level in the order book contains:
+With aggregation enabled, each entry represents a price level. With `unaggregated=true`, entries represent the raw book rather than combined price levels. The public `BookEntry` exposes price and quantity, not order IDs or participant identities.
 
 | Field | Type | Description |
 | - | - | - |
 | `px` | `int64` | **Price as integer** (divide by price\_scale) |
-| `qty` | `int64` | Aggregate quantity at this price level |
+| `qty` | `int64` | Quantity for this entry; aggregated by price level unless `unaggregated=true` |
 
 > [!WARNING]
 >

@@ -20,6 +20,10 @@ New Exchange and Clearing notices, each tagged and linked to its PDF on polymark
 
 * Add the feed to any RSS reader: `https://docs.polymarket.us/notices-and-filings/rss.xml`
 
+**December 22, 2026**
+
+[Tick Size Modification for Certain Contracts](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Tick%20Size%20Modification%20for%20Certain%20Contracts%20\(2026.12.22\).pdf)
+
 **December 11, 2026**
 
 [Modifications to the Deposit and Trading Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Deposit%20and%20Trading%20Incentive%20Program%20\(2026.12.11\).pdf)
