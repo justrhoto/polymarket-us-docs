@@ -37,15 +37,7 @@ Polymarket US may modify, suspend, or terminate any incentive program or campaig
 
 ## Deposit Incentive Program
 
-Eligible Participants may receive an incentive credit after onboarding as a new user and making a qualifying deposit within the deposit timeframe for an applicable Deposit Incentive Program campaign.
-
-A Participant qualifies for the campaign tied to the code or link used at onboarding or, if none is used, the campaign in effect when the Participant completes onboarding. Only the Participant's first deposit after onboarding counts as a qualifying deposit. Each Participant may only receive one (1) incentive credit under the Deposit Incentive Program.
-
-| Campaign | Qualifying Deposit | Deposit Timeframe | Incentive Credit |
-| - | - | - | - |
-| Campaign A (from October 16, 2026) | Deposit at least \$10 | 7 days | Receive \$25 |
-
-Incentive credits are applied within 24 hours after Polymarket US confirms the Participant's deposit satisfies the applicable campaign requirements. Participants receive only the incentives they qualify for under the applicable campaign terms.
+There are no active Deposit Incentive Campaigns.
 
 ## Refer-A-Friend Incentive Program
 
@@ -66,16 +58,6 @@ Incentive credits will be credited within seven (7) days of all applicable campa
 Terms for the Sequential Incentive Program Campaign, live December 23, 2026, can be found [here](https://poly.market/polydaystc).
 
 ## Deposit and Trading Incentive Program
-
-Eligible Participants may receive incentive credits for qualifying deposit and trading activity under an applicable Deposit and Trading Incentive Program campaign. Each campaign may offer a deposit incentive, a trading incentive, or a combination of the two, and campaign terms are posted here for the duration of the campaign.
-
-A Participant qualifies for a deposit incentive by making one qualifying deposit that meets the campaign's minimum during the campaign period. Each Participant may receive up to one (1) deposit incentive and one (1) trading incentive per campaign, and may enroll once per campaign.
-
-Where a campaign includes a trading incentive, a Participant qualifies when the aggregate collateral for bona fide executed trades that enter or increase positions in eligible contracts meets the campaign's minimum trading amount. Only fills executed at a price of \$0.10 through \$0.90 per contract count toward the qualifying amount. The eligible contracts for a trading incentive are announced before the campaign launches and remain posted for its duration.
-
-Incentive credits are subject to a maximum of \$1,000 per Participant per campaign and \$2,000 per Participant across the Program. Promotional trading credits issued under this Program expire within the period disclosed for the campaign.
-
-A Participant qualifies only for the campaign presented to them.
 
 Terms for the Deposit and Trading Incentive Program Campaign, live December 23-29, 2026, can be found [here](https://poly.market/polydaystermsandconditions-existingusers).
 
