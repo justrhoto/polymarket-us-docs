@@ -85,6 +85,11 @@ components:
           type: string
         openOrders:
           type: string
+          description: >-
+            Amount reserved for working orders in this balance calculation. On
+            accounts with per-symbol risk checks, this can be `"0"` even with
+            working orders because the request has no symbol parameter. Use `GET
+            /v1/trading/orders/open` to list working orders.
         alternateCapitalRequirementCurrency:
           type: string
         alternateCapitalRequirement:

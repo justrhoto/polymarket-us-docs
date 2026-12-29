@@ -104,19 +104,19 @@ If you attempt a trade that would cause your buying power to fall below zero, th
 
 ## Open Orders and Order Collateralization
 
-Open orders consume buying power before they fill, and the risk check is **scoped per instrument**: when you submit an order, its worst-case loss is checked against your buying power counting your open orders in that same instrument only, not across your whole account. Open orders in other instruments do not reduce the buying power available to a new order.
+For accounts with **per-symbol risk checks**, the exchange evaluates each new order together with your working orders on the same symbol. Orders on other symbols don't count toward this check. The check still applies when [your account balance](https://docs.polymarket.us/institutional/positions/overview.md#balance-data) shows `"0"` for `openOrders`.
 
-Worked example, with \$10 of buying power:
+The exchange compares the loss if all bids fill with the loss if all offers fill. It accounts for any existing position the orders would close and uses the larger loss.
 
-| Order | Result |
+For example, suppose you have no position in a market that pays \$1 per contract. Ignoring fees, a bid for 10 contracts at \$0.40 risks \$4. An offer for 10 at \$0.70 risks \$3 (10 × \$0.30). If you quote both sides, the exchange checks **\$4** against your buying power.
+
+Each example below starts with \$10 of buying power and no orders or positions.
+
+| Orders | Result |
 | - | - |
-| One order with \$11 of worst-case loss | **Rejected** - exceeds buying power on its own |
-| Two \$10 orders on the **same** instrument, same side | **Rejected** - orders in one instrument aggregate |
-| One \$10 order on instrument A and one \$10 order on instrument B | **Both accepted** - each instrument is checked independently |
-
-This scoping is deliberate: it lets liquidity providers quote across many markets without fully funding every resting quote simultaneously.
-
-Within a single instrument, open orders are assessed at the worst case across your resting interest: the greater of the loss if all your bids fill or the loss if all your offers fill, with offsets for any existing position the orders would close. Quoting both sides of one order book therefore consumes only the riskier side, not the sum.
+| One order risking \$11 | Rejected because the risk exceeds \$10. |
+| Two bids on the same symbol, each risking \$10 | The first is accepted. The second is rejected because the combined risk is \$20. |
+| Two bids on different symbols, each risking \$10 | Both are accepted because the exchange checks each symbol separately. |
 
 ### Automatic cancellation of unfunded orders
 

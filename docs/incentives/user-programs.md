@@ -23,7 +23,7 @@ Current incentive programs may include:
 | **[Deposit Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Deposit%20Incentive%20Program%20\(2026.12.09\).pdf)** | Deposit-based credits | Make the applicable qualifying deposit |
 | **[Refer-A-Friend Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Refer-A-Friend%20Incentive%20Program%20\(2026.10.26\).pdf)** | Fixed referral credits | Referred friend onboards and makes a qualifying deposit; both Participants receive a credit |
 | **[Sequential Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Sequential%20Incentive%20Program%20\(2026.12.09\).pdf)** | Daily credits | Deposit and satisfy daily engagement requirements |
-| **[Deposit and Trading Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Amended%20Deposit%20and%20Trading%20Incentive%20Program%20\(2026.10.26\).pdf)** | Credits for qualifying deposit and trading activity | Make a qualifying deposit and/or satisfy trading activity requirements |
+| **[Deposit and Trading Incentive Program](https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Modifications%20to%20the%20Deposit%20and%20Trading%20Incentive%20Program%20\(2026.12.11\).pdf)** | Credits for qualifying deposit and trading activity | Make a qualifying deposit and/or satisfy trading activity requirements |
 
 Polymarket US may withhold, cancel, or reverse incentives in cases of suspected fraud, abuse, manipulation, self-dealing, self-referral, coordinated activity, or other activity inconsistent with the applicable program terms or Polymarket US rules.
 

@@ -52,8 +52,14 @@ Account balances include:
 | `excessCapital` | Capital above requirements |
 | `marginRequirement` | Margin required for open positions |
 | `unsettledFunds` | Funds pending settlement |
-| `openOrders` | Worst-case value of open orders (see [Open Orders and Order Collateralization](https://docs.polymarket.us/market-structure/collateral-and-margin.md#open-orders-and-order-collateralization) for how open orders are risk-checked) |
+| `openOrders` | Amount reserved for working orders in this balance calculation. Can be `"0"` even with working orders. |
 | `updateTime` | Last update timestamp |
+
+### Why can `openOrders` be zero?
+
+`POST /v1/positions/balance` takes an account (`name`) and a `currency`. It has no symbol parameter. For accounts with [per-symbol risk checks](https://docs.polymarket.us/market-structure/collateral-and-margin.md#open-orders-and-order-collateralization), the exchange doesn't add up working orders across symbols for this response.
+
+An order can therefore leave `buyingPower` unchanged in the response while still reducing how much you can order on that symbol. To see which orders are working, use [`GET /v1/trading/orders/open`](https://docs.polymarket.us/api-reference/trading/get-open-orders). You can filter by `accounts` and `symbols`.
 
 ## Historical Position Queries
 

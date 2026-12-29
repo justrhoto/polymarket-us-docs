@@ -12,9 +12,9 @@ agent:
 
 # Overview
 
-> Polymarket operates a variety of incentive programs for all traders.
+> Polymarket operates a variety of incentive programs for Participants.
 
-Polymarket US offers incentive programs that pay you for trading activity and providing liquidity. Some programs are open to everyone, others require approval.
+Polymarket US offers incentive programs that grant qualifying Participants incentives for qualifying activity designed to achieve program-specific objectives. Some programs are open to everyone, some are open to an objective subset of Participants, and some require approval.
 
 <table>
   <thead>
@@ -44,8 +44,8 @@ Polymarket US offers incentive programs that pay you for trading activity and pr
 
     <tr>
       <td>**Sequential Incentive Program**</td>
-      <td>Coming Soon</td>
-      <td>Earn daily credits for qualifying deposit and engagement activity</td>
+      <td>Open</td>
+      <td>Earn incentive credits for qualifying deposit and engagement activity</td>
     </tr>
 
     <tr>
@@ -83,12 +83,12 @@ Polymarket US offers incentive programs that pay you for trading activity and pr
     <tr>
       <td>**Referral Incentive Program**</td>
       <td>Application</td>
-      <td>Rewards for referring new traders to Polymarket US</td>
+      <td>Earn incentives for referring new traders to Polymarket US</td>
     </tr>
   </tbody>
 </table>
 
-**Open** programs are live right now. No signup or application needed.
+**Open** programs are live right now.
 
 **Application** programs are formal arrangements with contractual obligations and require approval before you can participate.
 

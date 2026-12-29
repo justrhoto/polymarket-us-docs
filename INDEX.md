@@ -604,7 +604,7 @@
 
 | Page | Description |
 | --- | --- |
-| [Overview](docs/incentives/overview.md) | Polymarket operates a variety of incentive programs for all traders. |
+| [Overview](docs/incentives/overview.md) | Polymarket operates a variety of incentive programs for Participants. |
 | [User Incentive Programs](docs/incentives/user-programs.md) | Deposit, Refer-A-Friend, Sequential, and Deposit and Trading Incentive Programs for Polymarket US Participants. |
 | [Volume Incentive Program](docs/incentives/volume.md) | Earn rewards based on your share of trading volume on eligible contracts. |
 | [Liquidity Incentive Program](docs/incentives/liquidity.md) | Earn rewards for placing resting orders close to the best price. |
