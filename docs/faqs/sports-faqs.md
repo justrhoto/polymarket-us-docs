@@ -24,7 +24,7 @@ Polymarket US offers several types of sports Contracts:
 | - | - | - |
 | **Winner (w/o ties)** | Which team or player wins a game | “Which team will win, Lakers vs Celtics?” |
 | **Winner (w/ ties)** | Which team or player wins a game or match where a draw is a standard outcome (e.g. soccer) | “Will Man City vs Arsenal end in a draw?” |
-| **Spread** | Whether a team wins by a certain margin | “Will the Chiefs win by more than 7?” |
+| **Spread** | Whether a team wins by a certain margin | “Will the Chiefs win by more than 7.5?” |
 | **Total** | Whether the combined score is over or under a threshold | “Will the total score in Patriots vs Chiefs be over 47.5?” |
 | **Future** | Who will win a championship, award, or tournament | “Will the Lakers win the 2026 NBA Championship?” |
 | **Qualifier** | Whether a team or player qualifies for an event | “Will Duke make the NCAA Tournament Final Four?” |
@@ -42,7 +42,7 @@ Settlement is delayed if the official result is under review. If no official res
 
 ### What is “last fair market price” and how does it differ from the last traded price?
 
-Last fair market price (LFMP) is what the market was worth just before the event that triggered LFMP became known, such as a cancellation, walkover, or no-contest. It is **not** the last traded price at market close. See [Last Fair Market Price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md) for how it is set, with examples. Markets may remain open for a period after an announcement, and trades that occur during this window are executed at the trader’s own risk. The settlement price reflects LFMP as of just before the news, not any prices that print afterward. Traders are responsible for monitoring official announcements prior to and during trading.
+Last fair market price (LFMP) is what the market was worth just before the event that triggered LFMP became known, such as a cancellation or walkover. It is **not** the last traded price at market close. See [Last Fair Market Price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md) for how it is set, with examples. Markets may remain open for a period after an announcement, and trades that occur during this window are executed at the trader’s own risk. The settlement price reflects LFMP as of just before the news, not any prices that print afterward. Traders are responsible for monitoring official announcements prior to and during trading.
 
 ### How do ties and draws work?
 
@@ -82,8 +82,6 @@ Some sports set their own postponement window, described in that sport’s secti
 
 Postponed games do not automatically carry over to the rescheduled date.
 
-For soccer specifically, if a postponed match is rescheduled with the home and away team designations reversed, the original Contract settles at LFMP because the nature of the match has fundamentally changed.
-
 ### What if a game is suspended, abandoned, or shortened mid-play?
 
 Settlement depends on whether the game has reached the **official game threshold** required by the governing body to declare a result (each sport defines its own threshold):
@@ -95,6 +93,12 @@ Settlement depends on whether the game has reached the **official game threshold
 ### What if a game is canceled and never replayed?
 
 If a game is canceled and not rescheduled before the Contract’s expiration date, the Contract settles at last fair market prices, as of just before the cancellation first became known. This includes games abandoned or suspended mid-play without the governing body declaring an official result; for those, the price is taken from the moment play stopped. See [Last Fair Market Price](https://docs.polymarket.us/learn/markets/last-fair-market-price.md).
+
+Fights are different. Once the opening bell sounds, a fight never settles at last fair market prices. See [MMA](#mma).
+
+### What if a player doesn’t play?
+
+For player props, if the player does not take part in the game at all, the Contract settles at last fair market prices. If the player takes part and then leaves, the Contract settles on the official stats. For protected player props in combos, see [Combos FAQs](https://docs.polymarket.us/faqs/combos-faqs.md).
 
 ### What if a participant withdraws?
 
@@ -111,9 +115,7 @@ The participant awarded the forfeit is the winner. For Spread and Total Contract
 
 ### What if there’s a no contest?
 
-If the governing body declares the event a no contest, the Contract settles at last fair market prices as of the announcement.
-
-Example: an MMA fight or boxing match ends in a no contest. The Contract settles at LFMP at the time the no contest was announced.
+If the governing body declares a no contest, each market settles under its own rules. For fights, see [No contest](#no-contest) in the MMA section.
 
 ### What about replayed or protested games?
 
@@ -158,7 +160,7 @@ All game-level rules in *General Rules* apply to both pregame and in-game tradin
 
 ### When does a match officially begin?
 
-A tennis match officially begins when the first serve is struck. Anything happening before the first serve (cancellation, walkover, withdrawal) is treated as a pre-event scenario and Contracts settle at last fair market prices as of the official announcement. This applies to all tennis, including ITF and UTR matches, for matches originally scheduled to start on or after November 22, 2026.
+A tennis match officially begins when the first serve is struck. Anything happening before the first serve (cancellation, walkover, withdrawal) is treated as a pre-event scenario and Contracts settle at last fair market prices as of just before the news. This applies to all tennis, including ITF and UTR matches, for matches originally scheduled to start on or after November 22, 2026.
 
 On ITF Men’s and Women’s and UTR matches originally scheduled to start before November 22, 2026, a cancellation, walkover, or withdrawal settles at \$0.50 per Contract.
 
@@ -168,7 +170,24 @@ If a match is postponed and not completed within two weeks of its originally sch
 
 ### Mid-match retirement, default, or disqualification
 
-If a player retires after the first serve, defaults for a code violation, or is disqualified, the market resolves on the official result declared by the governing body. Whoever is awarded the win settles at \$1.00, regardless of how many games or sets were completed.
+If a player retires, defaults or is disqualified after the first serve, the winner market settles on the official result: whoever is awarded the win settles at \$1.00.
+
+Other markets settle on the play already completed, but only if no possible finish to the match could change the answer. If any finish could, they settle at last fair market prices.
+
+Example: Player A leads 6-4, 2-1 when Player B retires, so 13 games have been played.
+
+| Market | Settles | Why |
+| - | - | - |
+| Player A to win | \$1.00 | Player A is awarded the match |
+| Over 15.5 total games | Yes | The shortest possible finish, 6-4, 6-1, is 17 games |
+| Under 15.5 total games | No | Same reason |
+| Over 17.5 total games | LFMP | The match could have ended on exactly 17 or gone longer |
+| Player A to win the first set | Yes | The first set was completed |
+| Player A to win the second set | LFMP | The second set was not finished |
+| Player B to win 2-0 in sets | No | Player B already lost the first set |
+| Player A to win 2-0 in sets | LFMP | Depends on the unfinished second set |
+| Over 2.5 total sets | LFMP | The match could have ended in two sets or gone to three |
+| Player A −1.5 games | LFMP | Player B could still have won sets 2 and 3 and led on games |
 
 ### Untraditional format
 
@@ -200,7 +219,7 @@ If the player doesn’t participate at all, the Contract settles at LFMP.
 
 ### Player leaves the game early
 
-Stats accumulated up to that point count per the official box score. If the threshold was already crossed, the Contract settles at \$1.00. If it can no longer be met, it settles at \$0.00. If the outcome is unclear, the final official stats determine settlement.
+Stats accumulated up to that point count per the official box score. If the threshold was already crossed, the Contract settles at \$1.00. If it can no longer be met, it settles at \$0.00.
 
 ### Settlement source for awards
 
@@ -250,21 +269,33 @@ If a tournament is not completed within two weeks of the originally scheduled da
 
 ## MMA
 
+### When does a fight settle at last fair market price?
+
+Only if it never starts. A fight settles at last fair market prices if it is cancelled before the opening bell, or not held within 48 hours of its scheduled time. Once the opening bell sounds, every market settles on the official result, whether that is a win, a draw or a no contest.
+
 ### Draws and technical draws
 
-A draw occurs when the judges’ scorecards are equal at the end of the bout. A technical draw occurs when a fight is stopped before the scheduled distance due to an accidental foul and the scorecards are used to determine the result. Both are treated identically for settlement: all Contracts settle at \$0.50.
+A draw occurs when the judges’ scorecards are equal at the end of the bout. A technical draw occurs when a fight is stopped before the scheduled distance due to an accidental foul and the scorecards are used to determine the result. Both are treated the same way: the winner market settles at \$0.50 for each fighter.
+
+### No contest
+
+If a bout is declared a no contest, each market settles under its own rules. In a typical UFC fight:
+
+* **Winner:** each fighter’s Contract settles at \$0.50, the same as a draw.
+* **Markets that need a fighter to win**, such as method of victory, round of victory, or goes the distance: No.
+* **Markets that name a no contest**, such as “Will the fight end in a draw or no contest?”: Yes.
+* **Timing markets**, such as “Will the fight end before Round 3?”: settle on when the fight stopped.
+* **Stat markets**, such as significant strikes: settle on the official stats.
+
+Example: Fighter A vs Fighter B is stopped in Round 2 after an accidental low blow and declared a no contest. Fighter A had landed 23 significant strikes. The winner market settles at \$0.50 each. “Fighter A wins by KO” settles No. “Ends in a draw or no contest” settles Yes. “Ends before Round 3” settles Yes. “Fighter A lands 13+ significant strikes” settles Yes.
 
 ### Disqualification or retirement between rounds
 
 If a fighter is disqualified during a bout, the opponent is declared the winner and the opponent’s Contract settles at \$1.00. If a fighter retires between rounds and does not answer the bell for the next round, the bout is deemed to have ended at the conclusion of the previous round and the opponent wins.
 
-### Mid-fight no contest
-
-If a bout is declared a no contest during the fight (e.g. due to an accidental foul or headbutt), all Contracts settle at LFMP regardless of how many rounds were completed.
-
 ### Substitutions and bout changes
 
-* **Fighter substitution.** Orders on the original contest settle at LFMP and a new market is created for the new fight.
+* **Fighter substitution.** Contracts on the original fight settle at last fair market prices and a new market is created for the new fight.
 * **Round count change** (3 ↔ 5). All existing Winner Contracts remain active and settle on the official result declared by the promotion or sanctioning body.
 * **Weight miss or catchweight.** All existing Contracts remain active and settle on the official result declared by the promotion or sanctioning body.
 

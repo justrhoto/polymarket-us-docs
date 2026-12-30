@@ -37,7 +37,17 @@ Polymarket US may modify, suspend, or terminate any incentive program or campaig
 
 ## Deposit Incentive Program
 
-There are no active Deposit Incentive Campaigns.
+Eligible Participants may receive a promotional trading credit after onboarding as a new Participant and making a qualifying deposit for the applicable Deposit Incentive Program campaign.
+
+A Participant qualifies for the campaign tied to the code used at onboarding. Only the Participant's first deposit after onboarding counts as a qualifying deposit. Each Participant may only receive one (1) promotional trading credit under the Deposit Incentive Program.
+
+| Campaign | Qualifying Deposit | Promotional Trading Credit |
+| - | - | - |
+| Campaign A (from December 30, 2026, 12:00pm ET) | Deposit at least \$10 | Receive \$25 |
+
+Promotional trading credits are applied within 24 hours after Polymarket US confirms the Participant's deposit satisfies the applicable campaign requirements. Participants receive only the incentives they qualify for under the applicable campaign terms.
+
+Promotional trading credits issued under this campaign expire thirty (30) days from issuance.
 
 ## Refer-A-Friend Incentive Program
 
@@ -59,24 +69,24 @@ Terms for the Sequential Incentive Program Campaign, live December 23, 2026, can
 
 ## Deposit and Trading Incentive Program
 
-Terms for the Deposit and Trading Incentive Program Campaign, live December 23-29, 2026, can be found [here](https://poly.market/polydaystermsandconditions-existingusers).
+Live December 31, 2026 - January 4, 2027.
 
-| Campaign | Qualifying Trading Amount | Incentive Credit |
+| Campaign | Qualifying Deposit Amount | Promotional Trading Credit |
 | - | - | - |
-| Campaign A | Trade at least \$500 | Receive \$100 |
-| Campaign B | Trade at least \$250 | Receive \$50 |
-| Campaign C | Trade at least \$100 | Receive \$20 |
-| Campaign D | Trade at least \$50 | Receive \$10 |
-| Campaign E | Trade at least \$25 | Receive \$5 |
-| Campaign F | Trade at least \$500 | Receive \$250 |
-| Campaign G | Trade at least \$100 | Receive \$50 |
-| Campaign H | Trade at least \$50 | Receive \$20 |
-| Campaign I | Trade at least \$25 | Receive \$10 |
-| Campaign J | Trade at least \$15 | Receive \$5 |
+| Campaign A | Deposit at least \$1,000 | Receive \$250 |
+| Campaign B | Deposit at least \$500 | Receive \$100 |
+| Campaign C | Deposit at least \$250 | Receive \$50 |
+| Campaign D | Deposit at least \$100 | Receive \$25 |
+| Campaign E | Deposit at least \$50 | Receive \$10 |
+| Campaign F | Deposit at least \$500 | Receive \$250 |
+| Campaign G | Deposit at least \$250 | Receive \$100 |
+| Campaign H | Deposit at least \$100 | Receive \$50 |
+| Campaign I | Deposit at least \$50 | Receive \$25 |
+| Campaign J | Deposit at least \$25 | Receive \$10 |
 
 Participants are eligible for a campaign based on their prior deposit and trading activity.
 
-Incentive credits will be credited within seven (7) days of all applicable campaign requirements being satisfied. Participants receive only the incentives they qualify for under the applicable campaign terms. Promotional trading credits issued under this Campaign expire thirty (30) days from issuance.
+Promotional trading credits will be credited within seven (7) days of all applicable campaign requirements being satisfied. Participants receive only the incentives they qualify for under the applicable campaign terms. Promotional trading credits issued under this Campaign expire thirty (30) days from issuance.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

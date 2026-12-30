@@ -12,13 +12,14 @@ agent:
 
 # Positions API Overview
 
-> Query account balances and positions
+> Query account balances, positions, and mark-to-market valuations
 
 ## Endpoints
 
 | Method | Endpoint | Description |
 | - | - | - |
 | `GET` | `/v1/positions` | Get current positions |
+| `GET` | [`/v1/valuations/positions`](https://docs.polymarket.us/api-reference/positions/list-position-valuations) | Get mark prices, market values, and unrealized P\&L. See [Mark price fallback](#mark-price-fallback). |
 | `POST` | `/v1/positions/balance` | Get single account balance |
 | `POST` | `/v1/positions/balances` | Get multiple account balances |
 | `GET` | `/v1/positions/ledger` | Query historical position changes. See [Position Ledger](#position-ledger). |
@@ -39,6 +40,50 @@ Each position includes:
 | `realized` | Realized profit/loss (scaled integer) |
 | `bodPosition` | Beginning-of-day position |
 | `updateTime` | Last update timestamp |
+
+## Position valuations
+
+Use [`GET /v1/valuations/positions`](https://docs.polymarket.us/api-reference/positions/list-position-valuations) with the `read:positions` scope. Set `name` to the full account name. By default, the response includes open positions. Add `symbol` to query one instrument.
+
+### Mark price fallback
+
+For a current valuation, the default mark is the last trade since midnight UTC. If the instrument hasn't traded today, this request looks back up to seven previous UTC days.
+
+```http theme={null}
+GET /v1/valuations/positions?name=firms/ISV-Alice/accounts/trading&mark_lookback_days=7
+```
+
+The lookback is off by default (`0`). The exchange caps it at 90 days. Check `priceSource` on each row in `positions` before using the mark.
+
+| `priceSource` | What it means |
+| - | - |
+| `TradeStats` | The instrument traded on the valuation day. |
+| `TradeStats:prior` | The exchange used the most recent earlier day with a trade in the lookback window. |
+| `MarketData` | With `combo_marks_from_market_data=true`, the mark came from a combo snapshot. Lookback doesn't apply to snapshot marks. |
+| `no_data` | No trade was found in the requested window. |
+| `unavailable` | The exchange couldn't retrieve the mark. |
+
+With lookback enabled, `markTime` gives the start of the selected UTC day for `TradeStats` and `TradeStats:prior`. It doesn't give the exact trade time.
+
+For `no_data` or `unavailable`, `markPrice` is `"0"`. Treat the mark and the resulting `marketValue` and `unrealizedPnl` as missing.
+
+### Reading a valuation
+
+Suppose you request a valuation on November 20, 2026, and the last trade was on November 18 at \$0.70. For two contracts bought at \$0.50, the market value is \$1.40 and unrealized P\&L is \$0.40 before fees. With both scales set to `100`, the position row includes these fields.
+
+```json theme={null}
+{
+  "netPosition": "200",
+  "cost": "-10000",
+  "markPrice": "70",
+  "marketValue": "14000",
+  "unrealizedPnl": "4000",
+  "priceSource": "TradeStats:prior",
+  "markTime": "2026-11-18T00:00:00Z"
+}
+```
+
+Divide `markPrice` by `priceScale` and `netPosition` by `fractionalQtyScale`. Divide `cost`, `marketValue`, and `unrealizedPnl` by `priceScale × fractionalQtyScale`. Read both scales from [instrument reference data](https://docs.polymarket.us/institutional/refdata/overview.md#price-scale).
 
 ## Balance Data
 

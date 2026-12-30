@@ -16,7 +16,7 @@ agent:
 
 > [card] [View polymarket.us/rewards](https://polymarket.us/rewards)
 >
-> **The live rewards schedule is published at polymarket.us/rewards.** Search and filter rewards on every market — current reward pools, discount factors, target sizes, max spreads, and eligible markets, always up to date.
+> **The live rewards schedule is published at polymarket.us/rewards.** Search and filter rewards on every market — current reward pools, discount factors, target sizes, and eligible markets, always up to date.
 
 This program rewards traders for placing resting limit orders. The closer your orders are to the best price and the larger they are, the more you earn. Every second, the Exchange scores each trader's resting orders based on price and size, and rewards are split proportionally.
 
@@ -25,7 +25,6 @@ This program rewards traders for placing resting limit orders. The closer your o
 | **Time Period** | A window during the event lifecycle (e.g., pre-event, event day, mid-event) with its own reward pool |
 | **Discount Factor** | How much orders further from the best price are penalized; closer orders score higher |
 | **Target Size** | The minimum number of contracts that must exist on each side of the book for that side to qualify for rewards |
-| **Max Spread** | Optional. How far each side's size-adjusted price (where the walk to Target Size lands) may sit from the midpoint for a second to pay. A 3.5¢ Max Spread is 3.5¢ from mid, so a 7¢ gap between the two sides. polymarket.us/rewards shows cents; a dash means the program has none. The API field `maxSpread` is the same value in dollars (`0.035`) and is omitted when there is no Max Spread |
 | **Time Period Reward** | The total reward pool for each time period |
 
 ## FAQ
@@ -47,11 +46,11 @@ If these are the only orders on this side, the trader at the best price earns 1,
 
 With a higher Discount Factor like 0.90 (MLB futures), the penalty is gentler: 1,000 at best price scores **1,000**, one tick away scores **900**, two ticks away scores **810**.
 
-Each side of the book is scored independently, and the formula works the same regardless of tick size (1c or 0.1c); a "tick" is always one minimum price increment. Where a program sets a Max Spread, the book as a whole must also qualify that second — see "What is Max Spread?" below. You do not have to quote both sides yourself; once a second qualifies, a one-sided quote still earns on the side it rests on. Programs without a Max Spread score each side on its own, even if the other side is empty.
+Each side of the book is scored independently, and the formula works the same regardless of tick size (1c or 0.1c); a "tick" is always one minimum price increment. You do not have to quote both sides yourself; once a second qualifies, a one-sided quote still earns on the side it rests on. Each side is scored on its own, even if the other side is empty.
 
 ### How are snapshots weighted?
 
-Each snapshot is normalized; the bid side and ask side are each independently normalized to 1.0 per snapshot, provided Target Size is met on that side. Where a program sets a Max Spread, both sides must reach Target Size with each size-adjusted price within the Max Spread of the midpoint, or neither side is paid. Every second of the time period is weighted equally regardless of how much liquidity is on the book. A second during halftime with 1M contracts counts the same as a second during live play with 2K contracts, so long as that second qualifies. A second that fails the Max Spread check still counts toward the time period, so its share of the pool is forfeited rather than redistributed.
+Each snapshot is normalized; the bid side and ask side are each independently normalized to 1.0 per snapshot, provided Target Size is met on that side. Every second of the time period is weighted equally regardless of how much liquidity is on the book. A second during halftime with 1M contracts counts the same as a second during live play with 2K contracts, so long as that second qualifies.
 
 ### How does Target Size work?
 
@@ -61,17 +60,7 @@ If Target Size is reached before your price level, your order will not score, re
 
 Target Size isn't a per-person cap. Once the threshold is met, all qualifying orders score proportionally. Bigger orders earn more. There's no ceiling on how much size you can have scored.
 
-The price at which the walk reaches Target Size is that side's size-adjusted price. A Max Spread is measured from the midpoint of the two size-adjusted prices, not from the best bid and offer. A small order at the best price does not set that price on its own.
-
-### What is Max Spread?
-
-Max Spread is an optional per-program parameter that requires two-sided liquidity near the midpoint. It is a test of the book, not of each trader: you do not have to quote both sides yourself. Where a program sets one, every second the exchange walks both sides of the book to Target Size, takes each side's size-adjusted price, and computes the midpoint between them. If either size-adjusted price sits more than the Max Spread from that midpoint (equivalently, if the two size-adjusted prices are more than twice the Max Spread apart), nobody is paid for that second. If either side never reaches Target Size, there is no midpoint and the second is forfeited as well — including a side that did reach Target Size.
-
-For example, with a Max Spread of 3.5¢ (so the two size-adjusted prices may be up to 7¢ apart) and a Target Size of 1,000: if bids reach 1,000 contracts by 49¢ and asks reach 1,000 contracts by 51¢, the midpoint is 50¢ and each side sits 1¢ from it, so the second pays and is split as usual. If the asks only reach 1,000 contracts by 57¢, the midpoint is 53¢ and each side sits 4¢ from it — more than 3.5¢ — so nobody is paid for that second. Sitting exactly on the limit still pays: bids by 47¢ and asks by 54¢ put the midpoint at 50.5¢ and each side exactly 3.5¢ from it (a 7¢ gap).
-
-* Max Spread is a price distance, not a number of ticks, so 3.5¢ means the same on a 1c and a 0.1c market. This page and [polymarket.us/rewards](https://polymarket.us/rewards) show cents; the [incentives API](https://docs.polymarket.us/api-reference/incentives/overview.md) returns the same value as `timePeriods[].maxSpread` in dollars (`0.035` = 3.5¢), omitted when a program has no Max Spread. A program with no Max Spread shows a dash on the rewards page.
-* Forfeited seconds still count toward the time period and are not redistributed.
-* Programs without a Max Spread score each side on its own, so a side that reaches Target Size still pays even if the other side does not.
+The price at which the walk reaches Target Size is that side's size-adjusted price. A small order at the best price does not set that price on its own.
 
 ### Can size compensate for the Discount Factor?
 
@@ -79,11 +68,11 @@ Yes; a larger order further from the best price can still earn meaningful reward
 
 ### Can the parameters change?
 
-Yes. Target Size, Discount Factor, Max Spread, and Time Period Reward may be adjusted between time periods as liquidity conditions change. The current schedule for every market is published live at [polymarket.us/rewards](https://polymarket.us/rewards).
+Yes. Target Size, Discount Factor, and Time Period Reward may be adjusted between time periods as liquidity conditions change. The current schedule for every market is published live at [polymarket.us/rewards](https://polymarket.us/rewards).
 
 ### Is there a cap on how much one person can earn?
 
-No. Your payout is purely proportional to your share of the total score. If you're the only one providing liquidity on a second that qualifies, you earn that second's full share of the pool. Seconds that fail a Max Spread check still count toward the period and pay nobody.
+No. Your payout is purely proportional to your share of the total score. If you're the only one providing liquidity on a second that qualifies, you earn that second's full share of the pool.
 
 ### When are rewards paid out?
 
