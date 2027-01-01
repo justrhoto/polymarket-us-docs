@@ -56,14 +56,6 @@ Copy prompt
 
 [Build with AI](https://docs.polymarket.us/getting-started/build-with-ai.md)
 
-> [!TIP]
->
-> **Now through EOY, get a 70% taker rebate and our lowest API pricing**
->
-> Through December 31, 2026, API traders have access to:
->
-> * **70% taker rebate.** All API taker trades use the standard taker fee coefficient Θ = 0.0695 in both the [straight](https://docs.polymarket.us/fees.md#standard-trading) and [combo fee equation](https://docs.polymarket.us/fees.md#taker-fees). 70% of the taker fees you pay on all API taker trades (straight and combos) will be rebated back.
-
 ## Before you start
 
 You'll need a Polymarket US account with [identity verification](https://docs.polymarket.us/learn/get-started/signup.md) complete. [Fund your account](https://docs.polymarket.us/learn/get-started/fund-account.md) before running the live order example.

@@ -69,7 +69,7 @@ Terms for the Sequential Incentive Program Campaign, live December 23, 2026, can
 
 ## Deposit and Trading Incentive Program
 
-Live December 31, 2026 - January 4, 2027.
+Live December 31, 2026 - January 4, 2027. Please see the complete terms and conditions, available [here](https://drive.google.com/file/d/1zr9VT4sU0jUCXQo9AY-7QdApvTEVIeKU/view?dub_id=5GqjN4wwrQ4nBwTF).
 
 | Campaign | Qualifying Deposit Amount | Promotional Trading Credit |
 | - | - | - |

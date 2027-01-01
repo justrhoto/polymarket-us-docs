@@ -14,16 +14,6 @@ agent:
 
 > Trading fee schedule, rebates, and examples
 
-> [!TIP]
->
-> **70% taker rebates for API traders**
->
-> Starting at 12:01 AM ET on Saturday, November 21, 2026, all taker trades placed through the Polymarket US API (straight and combos) will be charged a standard taker fee coefficient of **0.0695** and receive a **70% rebate on those fees**.
->
-> * **70% taker rebate.** All API taker trades use the standard taker fee coefficient Θ = 0.0695 in both the [straight](#standard-trading) and [combo fee equation](#taker-fees). 70% of the taker fees you pay on all API taker trades (straight and combos) will be rebated back.
-> * **Maker rebates still apply on straights.** When your resting order on a straight is filled, you continue to earn a tiered rebate up to \~15% of the standard fee on that fill. Combo fills do not earn maker rebates. More on tiered rebates [here](#maker-rebate-tiers).
-> * **Runs through December 31, 2026.**
-
 ## Taker fee rates
 
 Taker fees differ based on how you trade:
@@ -96,7 +86,7 @@ Maker rebates apply to standard trades and are credited at the fill. Combo fills
 
 #### Taker rebate tiers
 
-Taker rebates are a percentage of the taker fees you paid, including combo taker fees, and are paid daily. This includes the 70% API taker rebate. Your taker rebate tier is set by your qualifying taker volume. See [How tiers are set](#how-tiers-are-set) for the calculation window.
+Taker rebates are a percentage of the taker fees you paid, including combo taker fees, and are paid daily. Your taker rebate tier is set by your qualifying taker volume. See [How tiers are set](#how-tiers-are-set) for the calculation window.
 
 | Taker tier | Qualifying taker volume | % Taker fee rebate |
 | - | - | - |
@@ -341,7 +331,7 @@ Fee = C × x × [Θ × (1 - x) + 0.06 × (1 - x)^4] + 0.60 × p^8 × C × p × (
 
 The last term uses the execution price `p` for both buys and sells at every tier. For a single fill, add the terms before rounding the total to the nearest cent using banker's rounding (round half to even).
 
-Taker rebates, including the [API taker rebate](#api-taker-rebate-program), apply to the full fee and are paid daily. Combo fills carry no maker rebate.
+Taker rebates apply to the full fee and are paid daily. Combo fills carry no maker rebate.
 
 ### Combo Fee Schedule by Price
 
